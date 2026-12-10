@@ -192,13 +192,13 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center center;
+            object-position: center 15%;
             will-change: transform;
         }
         @media (max-width: 900px) and (orientation: portrait) {
             .hero-image video {
-                object-fit: contain;
-                object-position: center center;
+                object-fit: cover;
+                object-position: center 15%;
                 background: #000;
             }
         }
@@ -629,14 +629,16 @@
             overflow: hidden;
             cursor: pointer;
         }
-        .gallery-item img {
+        .gallery-item img,
+        .gallery-item video {
             height: 100%;
             width: auto;
             min-width: 100%;
             object-fit: cover;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .gallery-item:hover img {
+        .gallery-item:hover img,
+        .gallery-item:hover video {
             transform: scale(1.05);
         }
         .gallery-item.tall {
@@ -1755,7 +1757,7 @@
             <a href="https://ra.co/dj/cenkk/past-events" target="_blank" class="shows-ra-link reveal">Full history on Resident Advisor →</a>
 
             <p class="shows-note reveal">
-                For booking enquiries, please contact <a href="mailto:alexandra@joystick-agency.com">Joystick Agency</a>.
+                For booking enquiries, please contact <a href="mailto:conor@nd-mg.com">NEO Digital</a>.
             </p>
         </div>
     </section>
@@ -1776,6 +1778,11 @@
                     </div>
                     <div class="gallery-item tall">
                         <img src="photo-transmission.jpg" alt="CENKK transmission incoming">
+                    </div>
+                    <div class="gallery-item tall">
+                        <video autoplay muted loop playsinline>
+                            <source src="cenkk-video-2.mp4" type="video/mp4">
+                        </video>
                     </div>
                     <div class="gallery-item">
                         <img src="photo-corridor.jpg" alt="CENKK walking through corridor">
@@ -1885,13 +1892,13 @@
 
             <div class="contact-grid reveal">
                 <div class="contact-block">
-                    <h3>Joystick Agency</h3>
-                    <div class="contact-role">Booking &amp; Management</div>
+                    <h3>NEO Digital</h3>
+                    <div class="contact-role">Management &amp; Booking</div>
                     <div class="contact-detail">
-                        <a href="mailto:alexandra@joystick-agency.com">alexandra@joystick-agency.com</a>
+                        <a href="mailto:conor@nd-mg.com">conor@nd-mg.com</a>
                     </div>
                     <div class="contact-detail">
-                        <a href="https://www.joystick-agency.com/cenkk" target="_blank">joystick-agency.com</a>
+                        <a href="https://neodigitalmusic.com" target="_blank">neodigitalmusic.com</a>
                     </div>
                 </div>
                 <div class="contact-block">
