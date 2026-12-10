@@ -489,7 +489,7 @@
             height: 100%;
             object-fit: cover;
             object-position: center top;
-            opacity: 0.2;
+            opacity: 0.3;
         }
         .shows-video-bg::after {
             content: '';
@@ -1999,6 +1999,46 @@
             } else {
                 video.addEventListener('canplay', tryPlay, { once: true });
             }
+        })();
+
+        // ===== SHOWS VIDEO BACKGROUND AUTOPLAY =====
+        (function() {
+            const showsVideo = document.querySelector('.shows-video-bg video');
+            if (!showsVideo) return;
+
+            function tryPlayShows() {
+                const p = showsVideo.play();
+                if (p !== undefined) {
+                    p.catch(() => {
+                        // Autoplay blocked — try on user interaction
+                        const events = ['touchstart', 'click', 'scroll'];
+                        function playOnInteraction() {
+                            showsVideo.play();
+                            events.forEach(e => document.removeEventListener(e, playOnInteraction));
+                        }
+                        events.forEach(e => document.addEventListener(e, playOnInteraction, { once: true, passive: true }));
+                    });
+                }
+            }
+
+            // Use IntersectionObserver to play when visible, pause when not
+            const showsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        tryPlayShows();
+                    } else {
+                        showsVideo.pause();
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            showsObserver.observe(showsVideo.parentElement);
+
+            // Also try on first scroll as fallback
+            document.addEventListener('scroll', function onScroll() {
+                tryPlayShows();
+                document.removeEventListener('scroll', onScroll);
+            }, { once: true, passive: true });
         })();
 
         // ===== PARTICLE CANVAS (Hero) =====
