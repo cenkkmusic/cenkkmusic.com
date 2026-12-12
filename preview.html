@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="font-nero.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="font-stress-mood.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="font-daisyogre.woff" as="font" type="font/woff" crossorigin>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
@@ -55,14 +55,14 @@
 </script>
 <style>
 @font-face{font-family:'Nero';src:url(font-nero.woff) format('woff');font-display:swap}
-@font-face{font-family:'Stress Mood';src:url(font-stress-mood.woff) format('woff');font-display:swap;unicode-range:U+0020,U+0022-002A,U+003C-003F,U+0041-005B,U+005D,U+005F,U+0061-007A,U+00C0-00D6,U+00D8-00F6,U+00F8-024F}
+@font-face{font-family:'Daisyogre';src:url(font-daisyogre.woff) format('woff');font-display:swap}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#050406;--bg2:#0b0807;--panel:rgba(18,12,9,.72);
   --ink:#f6f1ec;--text:#c2b9b2;--dim:#7d746e;--mute:#3b3430;
   --o:#ff5a00;--o2:#ff8a2a;--o3:#ffc58f;--hot:#ff3d00;
   --line:rgba(255,90,0,.16);--line2:rgba(255,90,0,.42);
-  --nero:'Nero','Space Mono',monospace;--display:'Stress Mood','Space Mono',monospace;--sans:'Space Mono',ui-monospace,monospace;--mono:'Space Mono',ui-monospace,monospace;
+  --nero:'Nero','Space Mono',monospace;--display:'Daisyogre','Space Mono',monospace;--sans:'Space Mono',ui-monospace,monospace;--mono:'Space Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 html{background:var(--bg);color:var(--text)}
@@ -508,7 +508,7 @@ body{font-size:15px}
 .mega{letter-spacing:.03em;font-size:clamp(4.2rem,18.5vw,19rem)}
 .foot-mega{letter-spacing:.02em}
 .mq-band.a .mq-track{font-size:clamp(1.6rem,3vw,2.8rem);letter-spacing:.08em}
-.stat-v,.up-d,.gal-idx,.sec-num,.yr{font-family:var(--mono);font-weight:700}
+.stat-v,.up-d,.gal-idx,.sec-num,.yr{font-family:var(--display);font-weight:400}
 .sec-num{letter-spacing:-.06em}
 .bio-text p.lead{font-family:var(--mono);font-weight:400;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.75;letter-spacing:-.01em}
 .bio-text p{font-size:clamp(13.5px,.95vw,15px)}
@@ -536,6 +536,21 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
 .ch-box.left{top:44%}
 .ch-p{font-size:14px;max-width:520px}
 @media (min-width:701px){.ch1 ~ .hud .hud-read{opacity:1}}
+.feat-info{position:relative;z-index:2}
+
+/* ---------- DAISYOGRE sizing ---------- */
+.sec-title{font-size:clamp(2.6rem,7vw,6.8rem);line-height:1.02;letter-spacing:.01em}
+.gal-head .sec-title{font-size:clamp(2.2rem,5vw,4.6rem)}
+.ch-h{font-size:clamp(1.9rem,3.9vw,4rem);line-height:1.06}
+.clash-l,.clash-r{font-size:clamp(1.9rem,6.2vw,7rem);line-height:1.04}
+.ch-big{font-size:clamp(2.8rem,8vw,8.4rem);line-height:1}
+.feat-t{font-size:clamp(2.2rem,4.6vw,4.4rem);line-height:1.04}
+.up-v{font-size:clamp(1.2rem,2.1vw,2rem)}
+.fi-o{font-size:clamp(1.3rem,2.6vw,2.3rem)}
+.sec-num{letter-spacing:0}
+/* second video: brighter behind shows */
+.shows-bg video{opacity:.5;filter:saturate(.7) contrast(1.1)}
+.shows-bg::after{background:linear-gradient(180deg,#050406 0%,rgba(5,4,6,.62) 14%,rgba(5,4,6,.72) 86%,#050406 100%)}
 
 </style>
 </head>
@@ -598,7 +613,7 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
       <div class="ch-box left">
         <div class="ch-tag">01 / Arrival</div>
         <h2 class="ch-h">Classical discipline.<em>Forward-thinking electronics.</em></h2>
-        <p class="ch-p">Melodic techno with releases on Simulate, Kinetika, Borders of Light, Radikon, Automatik, Multinotes &amp; Renaissance.</p>
+        <p class="ch-p">Releases on Simulate, Kinetika, Borders of Light, Radikon, Automatik, Multinotes &amp; Renaissance.</p>
       </div>
     </div>
 
@@ -1753,8 +1768,13 @@ function videoScreen(src, w, h, boost) {
   const L2 = LANDMARKS[1];
   const s2 = imgScreen('photo-mesh-jacket.jpg', 17, 26, 1.3);
   s2.position.set(L2.x + 3, L2.h + 15, L2.z); s2.rotation.y = Math.PI / 2 - 0.7; scene.add(s2);
-  const s3 = imgScreen('photo-dystopian-city.jpg', 26, 16, 1.25);
-  s3.position.set(-34, 58, -345); s3.rotation.y = 0.55; s3.userData.float = { ph: 0.3, amp: 3 }; scene.add(s3);
+  // second video — giant floating portrait screen in the ruins (800x1088, uncropped)
+  const V2H = 44, V2W = V2H * (800 / 1088);
+  const s3 = videoScreen('cenkk-video-2.mp4', V2W, V2H, 1.3);
+  s3.position.set(-30, 54, -352); s3.rotation.y = 0.5; s3.userData.float = { ph: 0.3, amp: 3 }; scene.add(s3);
+  [V2H / 2 + 1.1, -V2H / 2 - 1.1].forEach(y => { const cap = new THREE.Mesh(new THREE.BoxGeometry(V2W + 2.4, 0.35, 0.5), new THREE.MeshBasicMaterial({ color: HDR(3.0, 0.85, 0.12) })); cap.position.set(0, y, -0.3); s3.add(cap); });
+  const s6 = imgScreen('photo-dystopian-city.jpg', 24, 15, 1.25);
+  s6.position.set(42, 96, -470); s6.rotation.y = -0.45; s6.userData.float = { ph: 5.1, amp: 3 }; scene.add(s6);
   const s4 = imgScreen('photo-transmission.jpg', 15, 22, 1.25);
   s4.position.set(36, 70, -410); s4.rotation.y = -0.6; s4.userData.float = { ph: 2.1, amp: 4 }; scene.add(s4);
   const s5 = imgScreen('photo-dark-stairs.jpg', 14, 20, 1.2);
