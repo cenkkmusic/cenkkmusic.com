@@ -573,6 +573,11 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
 .js .q.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .up-empty{display:none;padding:30px 28px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);color:var(--text);font-size:14px}
 .up-empty a{color:var(--o2);border-bottom:1px solid var(--line2)}
+@media (max-width:700px){
+  .hb-m{display:none}
+  .ch3 .support{display:none}
+  .ch3 .ch-box{bottom:130px}
+}
 
 </style>
 </head>
@@ -769,7 +774,7 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
 
 <!-- ================= SHOWS ================= -->
 <section id="shows" class="sec shows">
-  <div class="shows-bg"><video muted loop playsinline preload="metadata" id="showsVideo"><source src="cenkk-video-2.mp4" type="video/mp4"></video></div>
+  <div class="shows-bg"><video muted loop playsinline preload="none" id="showsVideo"><source src="cenkk-video-2.mp4" type="video/mp4"></video></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">03</div>
@@ -974,7 +979,7 @@ window.CENKK_CFG = { c0: 0.22, c1: 0.52, impact: 0.47 };
     bootBar.style.width = shown + '%';
     bootPct.textContent = String(Math.round(shown)).padStart(3, '0');
     bootMsg.textContent = msgs[Math.min(msgs.length - 1, Math.floor(shown / 26))];
-    if (done && shown > 98.5 && performance.now() - t0 > 900) finishBoot();
+    if (done && performance.now() - t0 > 900) { if (shown > 97) { bootBar.style.width = '100%'; bootPct.textContent = '100'; finishBoot(); } else if (document.hidden) finishBoot(); }
   }, 50);
   function finishBoot() {
     if (bootDone) return; bootDone = true; clearInterval(bootTimer);

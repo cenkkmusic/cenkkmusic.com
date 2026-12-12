@@ -37,7 +37,7 @@
             "https://ra.co/dj/cenkk",
             "https://open.spotify.com/artist/7is6F8lENDaS4DaNGFXSeu",
             "https://www.beatport.com/artist/cenkk/1018195",
-            "https://music.apple.com/artist/cenkk/1667791581"
+            "https://music.apple.com/us/artist/cenkk/1522091676"
         ]
     }
     </script>
@@ -47,6 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="font-nero.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="font-daisyogre.woff" as="font" type="font/woff" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
@@ -74,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (pointer:fine){body.cur-on,body.cur-on *{cursor:none!important}}
 
 /* ---------- BOOT ---------- */
-.boot{position:fixed;inset:0;z-index:20000;background:#030203;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s var(--ease),visibility .9s}
+.boot{position:fixed;inset:0;z-index:20000;background:#030203;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s var(--ease),visibility .9s}
 .boot.done{opacity:0;visibility:hidden}
 .boot-logo{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8vw,5.5rem);letter-spacing:.04em;color:var(--ink);text-shadow:0 0 50px rgba(255,90,0,.55);animation:bootPulse 1.6s ease-in-out infinite}
 .boot-logo span{color:var(--o)}
@@ -164,7 +165,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .ch0{align-items:center;justify-content:center;flex-direction:column;text-align:center}
 .mega-wrap{perspective:1000px}
 .mega{font-family:var(--display);font-weight:400;font-size:clamp(4.2rem,17.5vw,18rem);line-height:.86;letter-spacing:-.015em;color:var(--ink);display:flex;justify-content:center;transform-style:preserve-3d;transform:rotateX(var(--mrx,0deg)) rotateY(var(--mry,0deg));--sx:.4;--sy:1}
-.mega span{display:inline-block;opacity:0;transform-origin:50% 100%;
+.mega span{display:inline-block;transform-origin:50% 100%;
   text-shadow:
     calc(var(--sx)*1px) calc(var(--sy)*1px) 0 #ff6a12,calc(var(--sx)*2px) calc(var(--sy)*2px) 0 #f65f0a,calc(var(--sx)*3px) calc(var(--sy)*3px) 0 #e95506,
     calc(var(--sx)*4px) calc(var(--sy)*4px) 0 #d84b03,calc(var(--sx)*5px) calc(var(--sy)*5px) 0 #c44102,calc(var(--sx)*6px) calc(var(--sy)*6px) 0 #ad3801,
@@ -174,10 +175,10 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .go .mega span{animation:dropIn 1.3s var(--ease) both;animation-delay:calc(var(--i) * 95ms + .15s)}
 @keyframes dropIn{0%{opacity:0;transform:translateY(-70%) rotateX(85deg) scale(1.25);filter:blur(12px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 .mega span:hover{color:var(--o);transition:color .2s}
-.ch0-sub{font-family:var(--mono);font-size:clamp(11px,1.1vw,14px);letter-spacing:.7em;text-transform:uppercase;color:var(--ink);margin-top:34px;opacity:0}
+.ch0-sub{font-family:var(--mono);font-size:clamp(11px,1.1vw,14px);letter-spacing:.7em;text-transform:uppercase;color:var(--ink);margin-top:34px}
 .ch0-sub em{color:var(--o);font-style:normal}
 .go .ch0-sub{animation:fadeUp 1s var(--ease) .9s both}
-.chip{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:11px 18px 11px 14px;border:1px solid var(--line2);background:rgba(10,6,4,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:0;transition:background .3s,border-color .3s}
+.chip{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:11px 18px 11px 14px;border:1px solid var(--line2);background:rgba(10,6,4,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);transition:background .3s,border-color .3s}
 .chip b{background:var(--o);color:#000;padding:3px 8px;font-weight:700;letter-spacing:.2em}
 .chip i{font-style:normal;color:var(--o2)}
 .chip:hover{background:rgba(255,90,0,.2);border-color:var(--o)}
@@ -248,11 +249,12 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .sec-kick b{color:var(--dim);font-weight:400}
 .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,8.4vw,8rem);line-height:.92;letter-spacing:-.025em;color:var(--ink);text-transform:uppercase}
 .sec-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .06em}
-.sec-title .c{display:inline-block;transform:translateY(115%) rotate(10deg);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 32ms)}
-.sec-head.in .sec-title .c{transform:none}
+.sec-title .c{display:inline-block}
+.js .sec-title .c{transform:translateY(115%) rotate(10deg);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 32ms)}
+.js .sec-head.in .sec-title .c{transform:none}
 .sec-title .o{color:var(--o)}
-.reveal{opacity:0;transform:perspective(1000px) translateY(70px) rotateX(-14deg);transform-origin:50% 0;transition:opacity 1.1s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--d,0) * 70ms)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:perspective(1000px) translateY(70px) rotateX(-14deg);transform-origin:50% 0;transition:opacity 1.1s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--d,0) * 70ms)}
+.js .reveal.in{opacity:1;transform:none}
 .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,90,0,.22),transparent 65%)}
 
 /* ---------- BIO ---------- */
@@ -564,6 +566,19 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
 .hb-fs{font:inherit;letter-spacing:inherit;text-transform:uppercase;color:var(--o2);border:1px solid var(--line2);padding:4px 10px;transition:background .3s,color .3s}
 .hb-fs:hover{background:var(--o);color:#000;border-color:var(--o)}
 
+/* hidden-until-animated states only apply when JS is running */
+.js .boot{display:flex}
+.js .mega span,.js .ch0-sub,.js .chip{opacity:0}
+.js .go .mega span,.js .go .ch0-sub,.js .go .chip{opacity:1}
+.js .q.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.up-empty{display:none;padding:30px 28px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);color:var(--text);font-size:14px}
+.up-empty a{color:var(--o2);border-bottom:1px solid var(--line2)}
+@media (max-width:700px){
+  .hb-m{display:none}
+  .ch3 .support{display:none}
+  .ch3 .ch-box{bottom:130px}
+}
+
 </style>
 </head>
 <body>
@@ -594,7 +609,7 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
 <!-- ================= HERO: 3D CITY ================= -->
 <section id="hero" aria-label="CENKK">
   <div class="hero-stage">
-    <div class="hero-fallback"><video autoplay muted loop playsinline preload="auto" id="heroVideo" poster="photo-dystopian-city.jpg"><source src="cenkk-video-1.mp4" type="video/mp4"></video></div>
+    <div class="hero-fallback"><video muted loop playsinline preload="none" id="heroVideo" poster="photo-dystopian-city.jpg"><source src="cenkk-video-1.mp4" type="video/mp4"></video></div>
     <canvas id="city" aria-hidden="true"></canvas>
     <div class="hero-veil"></div>
 
@@ -759,7 +774,7 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
 
 <!-- ================= SHOWS ================= -->
 <section id="shows" class="sec shows">
-  <div class="shows-bg"><video muted loop playsinline preload="metadata" id="showsVideo"><source src="cenkk-video-2.mp4" type="video/mp4"></video></div>
+  <div class="shows-bg"><video muted loop playsinline preload="none" id="showsVideo"><source src="cenkk-video-2.mp4" type="video/mp4"></video></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">03</div>
@@ -768,7 +783,8 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
     </div>
     <div class="grp reveal">Upcoming</div>
     <div class="up-list">
-      <a class="up-row reveal" href="https://ra.co/events/2537715" target="_blank" rel="noopener"><div class="up-date"><span class="up-d">18</span><span class="up-my">Fri &middot; Dec<br>2026</span></div><div class="up-main"><div class="up-v">E1</div><div class="up-c">London, UK</div><div class="up-e">The Menendez Brothers &amp; Friends w/ JAYDAA, I Like Wires, DeSilva, ALADAG, Nowa</div></div><div class="up-cta">Tickets &#8599;</div></a>
+      <a class="up-row reveal" data-date="2026-12-18" href="https://ra.co/events/2537715" target="_blank" rel="noopener"><div class="up-date"><span class="up-d">18</span><span class="up-my">Fri &middot; Dec<br>2026</span></div><div class="up-main"><div class="up-v">E1</div><div class="up-c">London, UK</div><div class="up-e">The Menendez Brothers &amp; Friends w/ JAYDAA, I Like Wires, DeSilva, ALADAG, Nowa</div></div><div class="up-cta">Tickets &#8599;</div></a>
+      <p class="up-empty">New dates coming soon &mdash; follow CENKK on <a href="https://ra.co/dj/cenkk" target="_blank" rel="noopener">Resident Advisor</a> for announcements.</p>
     </div>
     <div class="past reveal">
       <button class="past-toggle" aria-expanded="false">Past shows archive <span>(45)</span><i>+</i></button>
@@ -911,7 +927,7 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
 
 <footer class="foot">
   <div class="foot-mega" aria-hidden="true">CENKK</div>
-  <div class="foot-row"><span>[ CENKK ] // V.2026</span><span>&copy; 2026 CENKK. All rights reserved.</span><a href="#hero">Back to top &uarr;</a></div>
+  <div class="foot-row"><span>[ CENKK ] // V.2026</span><span>&copy; <span id="yr">2026</span> CENKK. All rights reserved.</span><a href="#hero">Back to top &uarr;</a></div>
 </footer>
 
 <div class="hud-bar">
@@ -924,7 +940,7 @@ a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
   <button class="lb-x" id="lbX" aria-label="Close">&times;</button>
   <button class="lb-p" id="lbP" aria-label="Previous">&lsaquo;</button>
   <button class="lb-n" id="lbN" aria-label="Next">&rsaquo;</button>
-  <img id="lbImg" src="" alt="">
+  <img id="lbImg" alt="">
   <div class="lb-c" id="lbC"></div>
 </div>
 
@@ -946,9 +962,16 @@ window.CENKK_CFG = { c0: 0.22, c1: 0.52, impact: 0.47 };
   var msgs = ['Loading city grid', 'Raising structures', 'Calibrating optics', 'Syncing 124 BPM'];
   if (!window.WebGL2RenderingContext) cityFail = true;
   window.CENKK_READY = function () { if (!cityFail) { cityOk = true; body.classList.add('city-ready'); var fv = $('#heroVideo'); if (fv) try { fv.pause(); } catch (e) {} } };
-  window.CENKK_FAIL = function (e) { if (cityOk) return; cityFail = true; body.classList.add('no-webgl'); if (e) console.warn('[CENKK] 3D city unavailable:', e); };
+  window.CENKK_FAIL = function (e, force) { if (cityOk && !force) return; if (cityFail) return; cityOk = false; cityFail = true; body.classList.remove('city-ready'); body.classList.add('no-webgl'); var hv = $('#heroVideo'); if (hv && bootDone) { var hp = hv.play(); if (hp) hp.catch(function () {}); } if (e) console.warn('[CENKK] 3D city unavailable:', e); };
   if (cityFail) body.classList.add('no-webgl');
-  setTimeout(function () { if (!cityOk) window.CENKK_FAIL('timeout'); }, 12000);
+  // Fall back only if the 3D engine never starts (e.g. CDN blocked). Time only counts while the tab is visible.
+  var waited = 0, failTimer = setInterval(function () {
+    if (cityOk || cityFail) { clearInterval(failTimer); return; }
+    if (document.hidden) return;
+    waited += 500;
+    if ((waited >= 12000 && !window.__cityStarted) || waited >= 40000) { clearInterval(failTimer); window.CENKK_FAIL('timeout'); }
+  }, 500);
+  window.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'SCRIPT' && !cityOk) window.CENKK_FAIL('script load error'); }, true);
   var bootTimer = setInterval(function () {
     var done = cityOk || cityFail;
     target = Math.min(done ? 100 : 92, target + Math.random() * 7);
@@ -956,7 +979,7 @@ window.CENKK_CFG = { c0: 0.22, c1: 0.52, impact: 0.47 };
     bootBar.style.width = shown + '%';
     bootPct.textContent = String(Math.round(shown)).padStart(3, '0');
     bootMsg.textContent = msgs[Math.min(msgs.length - 1, Math.floor(shown / 26))];
-    if (done && shown > 98.5 && performance.now() - t0 > 900) finishBoot();
+    if (done && performance.now() - t0 > 900) { if (shown > 97) { bootBar.style.width = '100%'; bootPct.textContent = '100'; finishBoot(); } else if (document.hidden) finishBoot(); }
   }, 50);
   function finishBoot() {
     if (bootDone) return; bootDone = true; clearInterval(bootTimer);
@@ -1162,6 +1185,18 @@ window.CENKK_CFG = { c0: 0.22, c1: 0.52, impact: 0.47 };
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, fsLabel); });
   if (fsBtn) { if (fsOK) fsBtn.addEventListener('click', toggleFs); else fsBtn.style.display = 'none'; }
 
+  /* ---------- AUTO-EXPIRE UPCOMING SHOWS ---------- */
+  (function () {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var left = 0;
+    $$('.up-row[data-date]').forEach(function (r) {
+      var d = new Date(r.getAttribute('data-date') + 'T23:59:59');
+      if (d < today) r.style.display = 'none'; else left++;
+    });
+    var empty = $('.up-empty'); if (empty && left === 0) empty.style.display = 'block';
+  })();
+  var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+
   /* ---------- CLOCK ---------- */
   var clk = $('#hbTime');
   function tickClock() { var d = new Date(); clk.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); }
@@ -1189,6 +1224,7 @@ try { init(); } catch (e) { console.error(e); window.CENKK_FAIL && window.CENKK_
 }
 
 function init() {
+window.__cityStarted = true;
 const CFG = window.CENKK_CFG || { c0: 0.22, c1: 0.52, impact: 0.47 };
 const canvas = document.getElementById('city');
 const stage = canvas.parentElement;
@@ -2028,11 +2064,13 @@ function frame() {
 }
 
 let running = false;
-function setRunning(on) { if (on === running) return; running = on; renderer.setAnimationLoop(on ? frame : null); if (on) clock.getDelta(); }
+function safeFrame() { try { frame(); } catch (e) { console.error(e); renderer.setAnimationLoop(null); running = false; window.CENKK_FAIL && window.CENKK_FAIL(e, true); } }
+function setRunning(on) { if (on === running) return; running = on; renderer.setAnimationLoop(on ? safeFrame : null); if (on) clock.getDelta(); }
 const io = new IntersectionObserver(es => es.forEach(e => setRunning(e.isIntersecting)), { threshold: 0 });
 io.observe(document.getElementById('hero'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) setRunning(false); else { const r = document.getElementById('hero').getBoundingClientRect(); setRunning(r.bottom > 0); } });
 setRunning(true);
+safeFrame(); // draw the first frame now, even if the tab is in the background
 
 window.__city = { renderer, scene, camera, composer, get dpr() { return DPR; } };
 }
