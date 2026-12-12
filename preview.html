@@ -186,8 +186,8 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .ch-box{position:absolute;top:50%;transform:translateY(-50%);max-width:min(640px,86vw)}
 .ch-box.left{left:clamp(24px,7vw,120px)}
 .ch-box.right{right:clamp(24px,7vw,120px)}
-.ch-h{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,4.8vw,4.8rem);line-height:1.02;letter-spacing:-.01em;color:var(--ink);text-shadow:0 4px 40px rgba(0,0,0,.6)}
-.ch-h em{font-style:normal;display:block;background:linear-gradient(90deg,var(--hot),var(--o2) 60%,var(--o3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,90,0,.45))}
+.ch-h{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.3vw,4.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--ink);text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.ch-h em{font-style:normal;display:block;width:fit-content;max-width:100%;background:linear-gradient(90deg,var(--hot),var(--o2) 60%,var(--o3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,90,0,.45))}
 .ch-p{margin-top:22px;font-size:clamp(15px,1.2vw,18px);color:var(--text);max-width:480px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
 
 .ch2{align-items:center;justify-content:center}
@@ -200,7 +200,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .ch2.impact .clash-l,.ch2.impact .clash-r{animation:glitch .5s steps(2) 1}
 .ch2.impact .clash-r{color:var(--o);-webkit-text-stroke:0}
 @keyframes glitch{0%{transform:translate(0)}20%{transform:translate(-14px,4px);clip-path:inset(10% 0 55% 0)}40%{transform:translate(12px,-3px);clip-path:inset(60% 0 8% 0)}60%{transform:translate(-6px,2px);clip-path:inset(30% 0 30% 0)}80%{transform:translate(4px,0);clip-path:none}100%{transform:translate(0)}}
-.integrity{margin-top:30px;font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.integrity{display:inline-block;padding:10px 18px;background:rgba(5,4,6,.7);border:1px solid var(--line2);margin-top:30px;font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 .integrity b{color:var(--o2);font-weight:700;font-size:15px;display:inline-block;min-width:4ch;text-align:left}
 .ch2.impact .integrity b{color:#ff2a00;animation:blink .35s steps(1) infinite}
 
@@ -216,7 +216,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 
 .ch4{align-items:center;justify-content:center;text-align:center}
 .ch-big{font-family:var(--display);font-weight:900;font-size:clamp(3rem,9vw,9.5rem);line-height:.9;color:var(--ink);letter-spacing:-.02em;margin-bottom:38px;text-shadow:0 0 80px rgba(255,90,0,.4)}
-.ch-big span{color:transparent;-webkit-text-stroke:2px var(--o2);display:block}
+.ch-big span{color:var(--o);display:block;text-shadow:0 0 60px rgba(255,90,0,.55)}
 
 .no-webgl #hero{height:100vh;height:100svh}
 .no-webgl .ch:not(.ch0),.no-webgl .rail,.no-webgl .hud-read,.no-webgl .hud-read2,.no-webgl .skip,.no-webgl #city{display:none}
@@ -267,7 +267,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,220,190,.28),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;mix-blend-mode:overlay;z-index:3}
 .tilt:hover .glare{opacity:1}
 .bio-text p{font-size:clamp(15px,1.1vw,17px);line-height:1.85;color:var(--text);margin-bottom:22px}
-.bio-text p.lead{font-family:var(--display);font-weight:500;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.4;color:var(--ink);margin-bottom:34px;letter-spacing:-.005em}
+.bio-text p.lead{font-family:var(--display);font-weight:500;font-size:clamp(1.08rem,1.45vw,1.38rem);line-height:1.5;color:var(--ink);margin-bottom:34px;letter-spacing:-.005em}
 .bio-text p.lead strong{color:var(--o);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:26px 0 22px;border-right:1px solid var(--line);padding-left:22px}
@@ -367,11 +367,12 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 /* ---------- GALLERY (3D prism) ---------- */
 .gal{position:relative;height:330vh;background:#060405}
 .gal-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
-.gal-head{padding:110px 0 0}
+.gal-head{position:absolute;top:0;left:0;right:0;padding:96px 0 0;z-index:3;pointer-events:none}
+.gal-head .sec-title{font-size:clamp(2.2rem,5.6vw,5.2rem)}
 .gal-head .sec-head{margin-bottom:0}
 .gal-ghost{position:absolute;top:50%;left:0;transform:translate(var(--gx,0px),-50%);font-family:var(--display);font-weight:900;font-size:clamp(8rem,24vw,26rem);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.13);pointer-events:none;z-index:0}
-.prism-wrap{flex:1;display:flex;align-items:center;justify-content:center;perspective:1900px;position:relative;z-index:2}
-.prism{--w:min(400px,62vw);--h:min(540px,54vh);width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:translateZ(calc(var(--w) / -2)) rotateX(-5deg) rotateY(var(--rot,0deg))}
+.prism-wrap{flex:1;display:flex;align-items:center;justify-content:center;perspective:1900px;position:relative;z-index:2;padding-top:90px}
+.prism{--w:min(380px,60vw);--h:min(500px,50vh);width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:translateZ(calc(var(--w) / -2)) rotateX(-5deg) rotateY(var(--rot,0deg))}
 .face{position:absolute;inset:0;transform:rotateY(calc(var(--i) * 90deg)) translateZ(calc(var(--w) / 2));backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--line2);box-shadow:0 0 80px rgba(255,90,0,.18);background:#000;cursor:pointer}
 .face img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
 .face::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.6));pointer-events:none}
@@ -387,9 +388,9 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .press{background:linear-gradient(180deg,#060405,#0a0705)}
 .press .glow{width:700px;height:700px;left:30%;top:-200px}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:90px}
-.q{position:relative;padding:46px 34px 34px;background:linear-gradient(160deg,rgba(255,90,0,.08),rgba(255,90,0,0) 60%),#0e0907;border:1px solid var(--line);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),border-color .3s;overflow:hidden}
+.q{position:relative;padding:86px 34px 34px;background:linear-gradient(160deg,rgba(255,90,0,.08),rgba(255,90,0,0) 60%),#0e0907;border:1px solid var(--line);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),border-color .3s;overflow:hidden}
 .q:hover{border-color:var(--o)}
-.q::before{content:'\201C';position:absolute;top:-28px;right:16px;font-family:var(--display);font-weight:900;font-size:11rem;line-height:1;color:var(--o);opacity:.9;text-shadow:0 0 40px rgba(255,90,0,.5)}
+.q::before{content:'\201C';position:absolute;top:6px;left:28px;font-family:var(--sans);font-weight:700;font-size:7.5rem;line-height:1;color:var(--o);text-shadow:0 0 40px rgba(255,90,0,.5)}
 .q p{position:relative;font-family:var(--display);font-weight:500;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink);margin-bottom:26px}
 .q cite{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--o2)}
 .feats h3{font-family:var(--mono);font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--o2);margin-bottom:12px;font-weight:400}
@@ -424,7 +425,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 
 /* ---------- FOOTER ---------- */
 .foot{position:relative;padding:60px 0 90px;border-top:1px solid var(--line);overflow:hidden;background:#050406}
-.foot-mega{font-family:var(--display);font-weight:900;font-size:clamp(5rem,27vw,30rem);line-height:.82;letter-spacing:-.03em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.45);transition:color .6s,text-shadow .6s;user-select:none}
+.foot-mega{font-family:var(--display);font-weight:900;font-size:clamp(4rem,21.5vw,24rem);line-height:.82;letter-spacing:-.03em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.45);transition:color .6s,text-shadow .6s;user-select:none}
 .foot-mega:hover{color:var(--o);text-shadow:0 0 120px rgba(255,90,0,.5)}
 .foot-row{width:min(1240px,90vw);margin:40px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .foot-row a{color:var(--o2)}
@@ -491,6 +492,10 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 }
 .q.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity 1.1s var(--ease),transform .5s var(--ease),border-color .3s}
 
+.ch-box::before,.clash::before,.ch4>div::before{content:'';position:absolute;inset:-28% -22%;background:radial-gradient(closest-side,rgba(5,4,6,.74),rgba(5,4,6,0));z-index:-1;pointer-events:none}
+.clash,.ch4>div{position:relative}
+.ch3 .ch-box::before{display:none}
+
 </style>
 </head>
 <body>
@@ -551,7 +556,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
     <div class="ch ch1">
       <div class="ch-box left">
         <div class="ch-tag">01 / Arrival</div>
-        <h2 class="ch-h">Classical discipline.<em>Forward&#8209;thinking electronics.</em></h2>
+        <h2 class="ch-h">Classical discipline.<em>Forward-thinking electronics.</em></h2>
         <p class="ch-p">Melodic techno with releases on Automatik, BAU_HAUS, Multinotes, Radikon &amp; Borders of Light.</p>
       </div>
     </div>
@@ -1088,7 +1093,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPrefer
 let DPR = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.2 : 1.5);
 renderer.setPixelRatio(DPR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
 const FOG_COLOR = new THREE.Color(0x170b07);
@@ -1162,8 +1167,8 @@ void main(){
     float dens = 0.07 + 0.33 * fract(vI.x * 7.31);
     float on = step(1.0 - dens, rnd);
     float fl = 0.8 + 0.2 * sin(uTime * (1.0 + rnd * 4.0) + rnd * 50.0);
-    vec3 warm = mix(vec3(1.0, 0.34, 0.05), vec3(1.0, 0.74, 0.48), step(0.8, h21(id * 1.31 + vI.x)));
-    col += win * on * warm * 1.7 * fl;
+    vec3 warm = mix(vec3(1.0, 0.34, 0.05), vec3(1.0, 0.7, 0.45), step(0.88, h21(id * 1.31 + vI.x)));
+    col += win * on * warm * 1.3 * fl;
     col += win * (1.0 - on) * vec3(0.02, 0.019, 0.025);
     float de = faceW * 0.5 - abs(u);
     edge = exp(-de * 5.0) * tEdge;
@@ -1220,7 +1225,7 @@ void main(){
   vec3 d = normalize(vDir);
   float h = d.y;
   vec3 col = mix(uFogColor, vec3(0.0006, 0.0004, 0.0009), smoothstep(0.0, 0.5, h));
-  col += vec3(0.34, 0.08, 0.012) * exp(-max(h, 0.0) * 8.0) * 0.6;
+  col += vec3(0.34, 0.08, 0.012) * exp(-max(h, 0.0) * 8.0) * 0.45;
   vec3 sd = normalize(vec3(0.0, 0.11, -1.0));
   float ang = acos(clamp(dot(d, sd), -1.0, 1.0));
   float R = 0.19;
@@ -1229,8 +1234,8 @@ void main(){
   float stripes = step(0.0, sin(sy * 44.0 - uTime * 0.8));
   float cut = sy < 0.15 ? mix(1.0, stripes, smoothstep(0.15, -0.35, sy)) : 1.0;
   vec3 sunCol = mix(vec3(1.0, 0.14, 0.015), vec3(1.0, 0.6, 0.2), clamp(sy * 0.5 + 0.5, 0.0, 1.0));
-  col += sunCol * disc * cut * (1.5 + 0.3 * uBeat);
-  col += vec3(1.0, 0.24, 0.03) * exp(-max(ang - R, 0.0) * 6.0) * 0.25;
+  col += sunCol * disc * cut * (0.95 + 0.2 * uBeat);
+  col += vec3(1.0, 0.24, 0.03) * exp(-max(ang - R, 0.0) * 6.0) * 0.13;
   vec3 sp = floor(d * 380.0);
   float st = step(0.9965, h31(sp)) * smoothstep(0.08, 0.35, h);
   col += vec3(0.9, 0.8, 0.75) * st * 0.7;
@@ -1327,7 +1332,7 @@ varying vec3 vN; varying vec3 vV;
 void main(){
   float f = abs(dot(normalize(vN), normalize(vV)));
   float rim = pow(1.0 - f, 2.2);
-  vec3 c = vec3(1.0, 0.3, 0.04) * (0.6 + rim * 4.0) * (1.0 + uBeat * 1.5);
+  vec3 c = vec3(1.0, 0.3, 0.04) * (0.5 + rim * 3.0) * (1.0 + uBeat * 1.2);
   c += vec3(1.0, 0.8, 0.6) * pow(f, 6.0) * (1.2 + uBeat * 2.0);
   gl_FragColor = vec4(c, 1.0);
 }`;
@@ -1435,7 +1440,7 @@ sky.renderOrder = -10; sky.frustumCulled = false;
 scene.add(sky);
 
 /* searchlights */
-const beamMat = new THREE.ShaderMaterial({ uniforms: { uColor: { value: HDR(1.0, 0.5, 0.16) }, uAmp: { value: 0.2 } }, vertexShader: BEAMV, fragmentShader: BEAMF, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+const beamMat = new THREE.ShaderMaterial({ uniforms: { uColor: { value: HDR(1.0, 0.5, 0.16) }, uAmp: { value: 0.15 } }, vertexShader: BEAMV, fragmentShader: BEAMF, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
 const beamGeo = new THREE.CylinderGeometry(16, 0.8, 340, 32, 1, true); beamGeo.translate(0, 170, 0);
 const beams = [];
 tallSpots.sort((a, b) => b.h - a.h).slice(0, MOBILE ? 4 : 7).forEach((s, i) => {
@@ -1627,7 +1632,7 @@ const eq = new THREE.InstancedMesh(eqGeo, new THREE.MeshBasicMaterial({ color: 0
 eq.frustumCulled = false;
 for (let i = 0; i < EQN; i++) { const f = i / EQN; eq.setColorAt(i, HDR(2.6 + f * 0.8, 0.5 + 0.5 * Math.sin(f * 6.28) * 0.4, 0.06)); }
 scene.add(eq);
-const coreBeam = new THREE.Mesh(new THREE.CylinderGeometry(26, 3, 900, 32, 1, true).translate(0, 450, 0), new THREE.ShaderMaterial({ uniforms: { uColor: { value: HDR(1.0, 0.45, 0.12) }, uAmp: { value: 0.45 } }, vertexShader: BEAMV, fragmentShader: BEAMF, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+const coreBeam = new THREE.Mesh(new THREE.CylinderGeometry(26, 3, 900, 32, 1, true).translate(0, 450, 0), new THREE.ShaderMaterial({ uniforms: { uColor: { value: HDR(1.0, 0.45, 0.12) }, uAmp: { value: 0.26 } }, vertexShader: BEAMV, fragmentShader: BEAMF, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
 coreBeam.position.set(0, 0, -580); coreBeam.frustumCulled = false; scene.add(coreBeam);
 
 /* =====================================================================
@@ -1709,7 +1714,7 @@ const neon = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 36.5), neonMat);
 const composer = new EffectComposer(renderer);
 composer.setPixelRatio(DPR);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), MOBILE ? 0.95 : 1.15, 0.7, 0.78);
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), MOBILE ? 0.75 : 0.9, 0.55, 0.86);
 composer.addPass(bloom);
 const finalPass = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uFlash: { value: 0 }, uAberr: { value: 0.0016 } },
@@ -1725,7 +1730,7 @@ const finalPass = new ShaderPass({
       col.r = texture2D(tDiffuse, vUv + off).r;
       col.g = texture2D(tDiffuse, vUv).g;
       col.b = texture2D(tDiffuse, vUv - off).b;
-      col += vec3(1.0, 0.45, 0.15) * uFlash * 1.6;
+      col += vec3(1.0, 0.45, 0.15) * uFlash * 1.1;
       col *= 1.0 - smoothstep(0.12, 0.6, r2) * 0.7;
       col += (hash(vUv * 1000.0 + fract(uTime * 7.0) * 100.0) - 0.5) * 0.008;
       col *= 0.97 + 0.03 * sin(vUv.y * 900.0);
@@ -1814,8 +1819,8 @@ function frame() {
   if (lastC < CFG.impact && c >= CFG.impact && it > 1) flashT = now;
   lastC = c;
   const sinceFlash = now - flashT;
-  const flash = REDUCED ? 0 : Math.exp(-sinceFlash * 3.2) * (sinceFlash >= 0 ? 1 : 0);
-  finalPass.uniforms.uFlash.value = flash * 0.9;
+  const flash = REDUCED ? 0 : Math.exp(-sinceFlash * 4.2) * (sinceFlash >= 0 ? 1 : 0);
+  finalPass.uniforms.uFlash.value = flash * 0.5;
   updateTowers(c, t, towerRise);
   updateShards(c, t);
   const s1 = clamp((c - CFG.impact) / 0.22, 0, 1);
@@ -1892,7 +1897,7 @@ function frame() {
   if ((frames++ & 7) === 0) {
     if (hud.alt) hud.alt.textContent = camPos.y.toFixed(1).padStart(5, '0');
     if (hud.vel) hud.vel.textContent = Math.round(vel * 3.6).toString().padStart(3, '0');
-    if (hud.sec) hud.sec.textContent = String(Math.min(9, Math.floor(-camPos.z / 70) + 1)).padStart(2, '0');
+    if (hud.sec) hud.sec.textContent = String(clamp(Math.floor(-camPos.z / 70) + 1, 1, 9)).padStart(2, '0');
     if (hud.fps) hud.fps.textContent = Math.round(1 / Math.max(dt, 0.001));
   }
 
