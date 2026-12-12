@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>CENKK — Producer &amp; DJ | Melodic Techno &amp; Electronic Music</title>
-<meta name="description" content="CENKK is a classically trained countertenor, electronic music producer and DJ. Releases on Automatik, BAU_HAUS, Multinotes, Radikon, Borders of Light and more.">
+<meta name="description" content="CENKK is a classically trained countertenor, electronic music producer and DJ. Releases on Simulate, Kinetika, Borders of Light, Radikon, Automatik, Multinotes and Renaissance.">
 <meta name="keywords" content="CENKK, Cenk Karaferya, melodic techno, electronic music, DJ, producer, countertenor, Automatik, BAU_HAUS, Multinotes, Radikon, melodic house">
 <meta name="author" content="CENKK">
 <meta name="robots" content="noindex, nofollow">
@@ -44,7 +44,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="font-nero.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="font-stress-mood.woff" as="font" type="font/woff" crossorigin>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
@@ -52,13 +54,15 @@
 } }
 </script>
 <style>
+@font-face{font-family:'Nero';src:url(font-nero.woff) format('woff');font-display:swap}
+@font-face{font-family:'Stress Mood';src:url(font-stress-mood.woff) format('woff');font-display:swap;unicode-range:U+0020,U+0022-002A,U+003C-003F,U+0041-005B,U+005D,U+005F,U+0061-007A,U+00C0-00D6,U+00D8-00F6,U+00F8-024F}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#050406;--bg2:#0b0807;--panel:rgba(18,12,9,.72);
   --ink:#f6f1ec;--text:#c2b9b2;--dim:#7d746e;--mute:#3b3430;
   --o:#ff5a00;--o2:#ff8a2a;--o3:#ffc58f;--hot:#ff3d00;
   --line:rgba(255,90,0,.16);--line2:rgba(255,90,0,.42);
-  --display:'Unbounded',system-ui,sans-serif;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --nero:'Nero','Space Mono',monospace;--display:'Stress Mood','Space Mono',monospace;--sans:'Space Mono',ui-monospace,monospace;--mono:'Space Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 html{background:var(--bg);color:var(--text)}
@@ -72,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- BOOT ---------- */
 .boot{position:fixed;inset:0;z-index:20000;background:#030203;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s var(--ease),visibility .9s}
 .boot.done{opacity:0;visibility:hidden}
-.boot-logo{font-family:var(--display);font-weight:900;font-size:clamp(2.6rem,8vw,5.5rem);letter-spacing:.04em;color:var(--ink);text-shadow:0 0 50px rgba(255,90,0,.55);animation:bootPulse 1.6s ease-in-out infinite}
+.boot-logo{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8vw,5.5rem);letter-spacing:.04em;color:var(--ink);text-shadow:0 0 50px rgba(255,90,0,.55);animation:bootPulse 1.6s ease-in-out infinite}
 .boot-logo span{color:var(--o)}
 @keyframes bootPulse{0%,100%{opacity:1}50%{opacity:.75}}
 .boot-bar{width:min(340px,64vw);height:2px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -97,7 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- NAV ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:1100;display:flex;align-items:center;justify-content:space-between;padding:22px 36px;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
 nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:13px 36px;border-color:var(--line)}
-.logo{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.34em;color:var(--ink);display:flex;align-items:center;gap:12px}
+.logo{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:.34em;color:var(--ink);display:flex;align-items:center;gap:12px}
 .logo i{width:8px;height:8px;background:var(--o);box-shadow:0 0 12px var(--o);display:inline-block;animation:blink 1.6s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 .nav-links{display:flex;gap:30px;list-style:none;align-items:center}
@@ -159,7 +163,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 
 .ch0{align-items:center;justify-content:center;flex-direction:column;text-align:center}
 .mega-wrap{perspective:1000px}
-.mega{font-family:var(--display);font-weight:900;font-size:clamp(4.2rem,17.5vw,18rem);line-height:.86;letter-spacing:-.015em;color:var(--ink);display:flex;justify-content:center;transform-style:preserve-3d;transform:rotateX(var(--mrx,0deg)) rotateY(var(--mry,0deg));--sx:.4;--sy:1}
+.mega{font-family:var(--display);font-weight:400;font-size:clamp(4.2rem,17.5vw,18rem);line-height:.86;letter-spacing:-.015em;color:var(--ink);display:flex;justify-content:center;transform-style:preserve-3d;transform:rotateX(var(--mrx,0deg)) rotateY(var(--mry,0deg));--sx:.4;--sy:1}
 .mega span{display:inline-block;opacity:0;transform-origin:50% 100%;
   text-shadow:
     calc(var(--sx)*1px) calc(var(--sy)*1px) 0 #ff6a12,calc(var(--sx)*2px) calc(var(--sy)*2px) 0 #f65f0a,calc(var(--sx)*3px) calc(var(--sy)*3px) 0 #e95506,
@@ -186,13 +190,13 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .ch-box{position:absolute;top:50%;transform:translateY(-50%);max-width:min(640px,86vw)}
 .ch-box.left{left:clamp(24px,7vw,120px)}
 .ch-box.right{right:clamp(24px,7vw,120px)}
-.ch-h{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.3vw,4.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--ink);text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.ch-h{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.3vw,4.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--ink);text-shadow:0 4px 40px rgba(0,0,0,.6)}
 .ch-h em{font-style:normal;display:block;width:fit-content;max-width:100%;background:linear-gradient(90deg,var(--hot),var(--o2) 60%,var(--o3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,90,0,.45))}
 .ch-p{margin-top:22px;font-size:clamp(15px,1.2vw,18px);color:var(--text);max-width:480px;text-shadow:0 2px 20px rgba(0,0,0,.8)}
 
 .ch2{align-items:center;justify-content:center}
 .clash{text-align:center;width:100%}
-.clash-l,.clash-r{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,7.6vw,8.4rem);line-height:.95;letter-spacing:-.02em;white-space:nowrap;will-change:transform}
+.clash-l,.clash-r{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,7.6vw,8.4rem);line-height:.95;letter-spacing:-.02em;white-space:nowrap;will-change:transform}
 .clash-l{color:var(--ink);text-shadow:0 0 60px rgba(255,90,0,.35)}
 .clash-r{color:transparent;-webkit-text-stroke:2px var(--o);text-shadow:0 0 40px rgba(255,90,0,.25)}
 .clash-x{font-family:var(--display);font-size:clamp(2rem,4vw,4rem);color:var(--o);line-height:1;margin:6px 0;opacity:0;transition:opacity .2s}
@@ -207,7 +211,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .rel-card{display:flex;gap:22px;align-items:center;padding:18px;background:rgba(10,6,4,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(255,90,0,.12)}
 .rel-card img{width:clamp(120px,14vw,190px);aspect-ratio:1;object-fit:cover;box-shadow:0 0 40px rgba(255,90,0,.25)}
 .rel-k{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--o2);text-transform:uppercase}
-.rel-t{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2vw,1.9rem);color:var(--ink);line-height:1.1;margin:8px 0}
+.rel-t{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,2vw,1.9rem);color:var(--ink);line-height:1.1;margin:8px 0}
 .rel-m{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:16px}
 .rel-btns{display:flex;gap:10px;flex-wrap:wrap}
 .rel-btns .btn{padding:12px 18px;font-size:11px}
@@ -215,7 +219,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .support span{color:var(--ink);border:1px solid rgba(255,255,255,.18);padding:6px 10px;background:rgba(5,4,6,.45)}
 
 .ch4{align-items:center;justify-content:center;text-align:center}
-.ch-big{font-family:var(--display);font-weight:900;font-size:clamp(3rem,9vw,9.5rem);line-height:.9;color:var(--ink);letter-spacing:-.02em;margin-bottom:38px;text-shadow:0 0 80px rgba(255,90,0,.4)}
+.ch-big{font-family:var(--display);font-weight:400;font-size:clamp(3rem,9vw,9.5rem);line-height:.9;color:var(--ink);letter-spacing:-.02em;margin-bottom:38px;text-shadow:0 0 80px rgba(255,90,0,.4)}
 .ch-big span{color:var(--o);display:block;text-shadow:0 0 60px rgba(255,90,0,.55)}
 
 .no-webgl #hero{height:100vh;height:100svh}
@@ -227,7 +231,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .mq-band{position:absolute;left:-5%;width:110%;overflow:hidden;white-space:nowrap;padding:16px 0}
 .mq-band.a{top:30px;background:var(--o);transform:rotate(-2.2deg);box-shadow:0 0 60px rgba(255,90,0,.35);z-index:2}
 .mq-band.b{top:52px;background:#0d0907;transform:rotate(1.6deg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mq-track{display:inline-flex;gap:34px;align-items:center;animation:mq 34s linear infinite;font-family:var(--display);font-weight:900;font-size:clamp(1.4rem,2.6vw,2.4rem);letter-spacing:.02em;text-transform:uppercase}
+.mq-track{display:inline-flex;gap:34px;align-items:center;animation:mq 34s linear infinite;font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,2.6vw,2.4rem);letter-spacing:.02em;text-transform:uppercase}
 .mq-band.a .mq-track{color:#0a0503}
 .mq-band.b .mq-track{animation-direction:reverse;animation-duration:44s;color:transparent;-webkit-text-stroke:1px var(--o2)}
 .mq-track i{font-style:normal;font-size:.7em}
@@ -238,11 +242,11 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .sec{position:relative;padding:150px 0 140px;overflow:hidden}
 .wrap{width:min(1240px,90vw);margin:0 auto;position:relative;z-index:2}
 .sec-head{position:relative;margin-bottom:70px}
-.sec-num{position:absolute;right:-1vw;top:-60px;font-family:var(--display);font-weight:900;font-size:clamp(9rem,22vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.16);pointer-events:none;user-select:none}
+.sec-num{position:absolute;right:-1vw;top:-60px;font-family:var(--display);font-weight:400;font-size:clamp(9rem,22vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.16);pointer-events:none;user-select:none}
 .sec-kick{font-family:var(--mono);font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--o2);display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .sec-kick::before{content:'';width:44px;height:1px;background:var(--o);box-shadow:0 0 10px var(--o)}
 .sec-kick b{color:var(--dim);font-weight:400}
-.sec-title{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,8.4vw,8rem);line-height:.92;letter-spacing:-.025em;color:var(--ink);text-transform:uppercase}
+.sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,8.4vw,8rem);line-height:.92;letter-spacing:-.025em;color:var(--ink);text-transform:uppercase}
 .sec-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .06em}
 .sec-title .c{display:inline-block;transform:translateY(115%) rotate(10deg);transition:transform 1s var(--ease);transition-delay:calc(var(--i) * 32ms)}
 .sec-head.in .sec-title .c{transform:none}
@@ -267,17 +271,17 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,220,190,.28),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;mix-blend-mode:overlay;z-index:3}
 .tilt:hover .glare{opacity:1}
 .bio-text p{font-size:clamp(15px,1.1vw,17px);line-height:1.85;color:var(--text);margin-bottom:22px}
-.bio-text p.lead{font-family:var(--display);font-weight:500;font-size:clamp(1.08rem,1.45vw,1.38rem);line-height:1.5;color:var(--ink);margin-bottom:34px;letter-spacing:-.005em}
+.bio-text p.lead{font-family:var(--display);font-weight:400;font-size:clamp(1.08rem,1.45vw,1.38rem);line-height:1.5;color:var(--ink);margin-bottom:34px;letter-spacing:-.005em}
 .bio-text p.lead strong{color:var(--o);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:26px 0 22px;border-right:1px solid var(--line);padding-left:22px}
 .stat:first-child{padding-left:0}
 .stat:last-child{border-right:0}
-.stat-v{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:1;color:var(--o);text-shadow:0 0 40px rgba(255,90,0,.45)}
+.stat-v{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:1;color:var(--o);text-shadow:0 0 40px rgba(255,90,0,.45)}
 .stat-l{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-top:10px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:center}
 .pills .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-right:6px}
-.pill{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--ink);border:1px solid rgba(255,255,255,.16);padding:9px 16px;transition:all .3s}
+.pill{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--ink);border:1px solid rgba(255,255,255,.16);padding:9px 16px;transition:all .3s}
 .pill:hover{border-color:var(--o);color:#000;background:var(--o)}
 
 /* ---------- MUSIC ---------- */
@@ -294,7 +298,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .feat-cover img{width:100%;height:100%;object-fit:cover}
 .feat-k{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#000;background:var(--o);padding:7px 12px;font-weight:700;margin-bottom:26px}
 .feat-k i{width:7px;height:7px;border-radius:50%;background:#000;animation:blink 1s infinite}
-.feat-t{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.2vw,5rem);line-height:.98;color:var(--ink);letter-spacing:-.02em;text-transform:uppercase}
+.feat-t{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5.2vw,5rem);line-height:.98;color:var(--ink);letter-spacing:-.02em;text-transform:uppercase}
 .feat-t span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--o2)}
 .feat-m{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--dim);margin:24px 0 34px;text-transform:uppercase}
 .feat-m b{color:var(--ink);font-weight:500}
@@ -305,19 +309,19 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .rc-art img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s;filter:saturate(.9)}
 .rc-art:hover{border-color:var(--o);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 50px rgba(255,90,0,.3)}
 .rc-art:hover img{transform:scale(1.08);filter:saturate(1.15)}
-.rc-art .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;color:var(--o);font-size:1.4rem;background:linear-gradient(135deg,#140c08,#2a1206)}
+.rc-art .fb{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-family:var(--display);font-weight:400;color:var(--o);font-size:1.4rem;background:linear-gradient(135deg,#140c08,#2a1206)}
 .rc-play{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--o);color:#000;display:flex;align-items:center;justify-content:center;font-size:16px;transform:scale(0) rotate(-90deg);transition:transform .5s var(--ease);box-shadow:0 0 30px rgba(255,90,0,.6);z-index:2}
 .rc-art:hover .rc-play{transform:scale(1) rotate(0)}
 .rc-info{padding-top:16px}
 .rc-y{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--o2)}
-.rc-t{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.25;color:var(--ink);margin:6px 0 4px;letter-spacing:-.005em}
+.rc-t{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.25;color:var(--ink);margin:6px 0 4px;letter-spacing:-.005em}
 .rc-l{font-family:var(--mono);font-size:11px;color:var(--dim)}
 .rc-links{display:flex;gap:14px;margin-top:10px}
 .rc-links a{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);border-bottom:1px solid var(--line2);padding-bottom:2px;transition:color .3s,border-color .3s}
 .rc-links a:hover{color:var(--o);border-color:var(--o)}
 .plats{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:90px;padding-top:40px;border-top:1px solid var(--line)}
 .plats .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-right:12px}
-.plat{font-family:var(--display);font-weight:700;font-size:clamp(14px,1.3vw,18px);color:var(--ink);padding:14px 24px;border:1px solid rgba(255,255,255,.15);transition:all .35s var(--ease);display:inline-flex;gap:10px}
+.plat{font-family:var(--display);font-weight:400;font-size:clamp(14px,1.3vw,18px);color:var(--ink);padding:14px 24px;border:1px solid rgba(255,255,255,.15);transition:all .35s var(--ease);display:inline-flex;gap:10px}
 .plat i{font-style:normal;color:var(--o);transition:transform .3s}
 .plat:hover{background:var(--o);border-color:var(--o);color:#000;transform:translateY(-4px)}
 .plat:hover i{color:#000;transform:translate(2px,-2px)}
@@ -334,16 +338,16 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .up-row::before{content:'';position:absolute;inset:0;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);z-index:-1}
 .up-row:hover::before{transform:scaleX(1)}
 .up-date{display:flex;align-items:center;gap:14px}
-.up-d{font-family:var(--display);font-weight:900;font-size:clamp(2.8rem,4.6vw,4.4rem);line-height:.9;color:var(--o);transition:color .4s}
+.up-d{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,4.6vw,4.4rem);line-height:.9;color:var(--o);transition:color .4s}
 .up-my{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;line-height:1.5;color:var(--text);transition:color .4s}
-.up-v{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.4vw,2.2rem);color:var(--ink);line-height:1.1;transition:color .4s}
+.up-v{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.4vw,2.2rem);color:var(--ink);line-height:1.1;transition:color .4s}
 .up-c{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--o2);margin-top:6px;transition:color .4s}
 .up-e{font-size:14px;color:var(--dim);margin-top:4px;transition:color .4s}
 .up-cta{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--o);color:var(--o);padding:14px 22px;transition:all .4s;white-space:nowrap}
 .up-row:hover .up-d,.up-row:hover .up-v,.up-row:hover .up-my,.up-row:hover .up-c,.up-row:hover .up-e{color:#000}
 .up-row:hover .up-cta{background:#000;color:var(--o);border-color:#000}
 .past{margin-top:70px}
-.past-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:clamp(1.1rem,2vw,1.6rem);color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
+.past-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--display);font-weight:400;font-size:clamp(1.1rem,2vw,1.6rem);color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
 .past-toggle span{color:var(--o)}
 .past-toggle i{font-style:normal;width:44px;height:44px;border:1px solid var(--o);display:flex;align-items:center;justify-content:center;color:var(--o);font-size:22px;transition:transform .5s var(--ease),background .3s,color .3s}
 .past-toggle:hover i{background:var(--o);color:#000}
@@ -351,11 +355,11 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .past-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--ease)}
 .past.open .past-body{grid-template-rows:1fr}
 .past-inner{overflow:hidden}
-.yr{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,5vw,4.4rem);color:transparent;-webkit-text-stroke:1px rgba(255,138,42,.5);margin:40px 0 8px;line-height:1}
+.yr{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,4.4rem);color:transparent;-webkit-text-stroke:1px rgba(255,138,42,.5);margin:40px 0 8px;line-height:1}
 .pr{display:grid;grid-template-columns:150px 1.1fr 1.6fr auto;gap:24px;align-items:baseline;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s,padding .3s}
 .pr:hover{background:rgba(255,90,0,.06);padding-left:14px}
 .pr-d{font-family:var(--mono);font-size:12px;color:var(--dim)}
-.pr-v{font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink)}
+.pr-v{font-family:var(--display);font-weight:400;font-size:16px;color:var(--ink)}
 .pr-v small{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--o2);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
 .pr-e{font-size:13px;color:var(--dim)}
 .pr-t{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);border:1px solid rgba(255,255,255,.08);padding:4px 10px}
@@ -370,7 +374,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .gal-head{position:absolute;top:0;left:0;right:0;padding:96px 0 0;z-index:3;pointer-events:none}
 .gal-head .sec-title{font-size:clamp(2.2rem,5.6vw,5.2rem)}
 .gal-head .sec-head{margin-bottom:0}
-.gal-ghost{position:absolute;top:50%;left:0;transform:translate(var(--gx,0px),-50%);font-family:var(--display);font-weight:900;font-size:clamp(8rem,24vw,26rem);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.13);pointer-events:none;z-index:0}
+.gal-ghost{position:absolute;top:50%;left:0;transform:translate(var(--gx,0px),-50%);font-family:var(--display);font-weight:400;font-size:clamp(8rem,24vw,26rem);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.13);pointer-events:none;z-index:0}
 .prism-wrap{flex:1;display:flex;align-items:center;justify-content:center;perspective:1900px;position:relative;z-index:2;padding-top:90px}
 .prism{--w:min(380px,60vw);--h:min(500px,50vh);width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:translateZ(calc(var(--w) / -2)) rotateX(-5deg) rotateY(var(--rot,0deg))}
 .face{position:absolute;inset:0;transform:rotateY(calc(var(--i) * 90deg)) translateZ(calc(var(--w) / 2));backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid var(--line2);box-shadow:0 0 80px rgba(255,90,0,.18);background:#000;cursor:pointer}
@@ -379,7 +383,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .face span{position:absolute;left:16px;bottom:14px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
 .prism-floor{position:absolute;left:50%;bottom:8%;width:min(700px,90vw);height:120px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,90,0,.28),transparent 65%);filter:blur(20px);z-index:1}
 .gal-meta{position:absolute;left:5vw;bottom:70px;z-index:3;font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
-.gal-idx{font-family:var(--display);font-weight:900;font-size:clamp(3rem,6vw,5.5rem);color:var(--o);line-height:1;letter-spacing:-.02em}
+.gal-idx{font-family:var(--display);font-weight:400;font-size:clamp(3rem,6vw,5.5rem);color:var(--o);line-height:1;letter-spacing:-.02em}
 .gal-idx small{font-size:.4em;color:var(--dim);margin-left:6px}
 .gal-cap{color:var(--ink);margin-top:10px}
 .gal-hint{position:absolute;right:5vw;bottom:76px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
@@ -391,14 +395,14 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .q{position:relative;padding:86px 34px 34px;background:linear-gradient(160deg,rgba(255,90,0,.08),rgba(255,90,0,0) 60%),#0e0907;border:1px solid var(--line);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),border-color .3s;overflow:hidden}
 .q:hover{border-color:var(--o)}
 .q::before{content:'\201C';position:absolute;top:6px;left:28px;font-family:var(--sans);font-weight:700;font-size:7.5rem;line-height:1;color:var(--o);text-shadow:0 0 40px rgba(255,90,0,.5)}
-.q p{position:relative;font-family:var(--display);font-weight:500;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink);margin-bottom:26px}
+.q p{position:relative;font-family:var(--display);font-weight:400;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink);margin-bottom:26px}
 .q cite{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--o2)}
 .feats h3{font-family:var(--mono);font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--o2);margin-bottom:12px;font-weight:400}
 .fi{position:relative;display:grid;grid-template-columns:1fr auto 60px;gap:24px;align-items:center;padding:28px 10px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
 .fi:first-of-type{border-top:1px solid var(--line)}
 .fi::before{content:'';position:absolute;inset:0;background:var(--o);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
 .fi:hover::before{transform:none}
-.fi-o{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3vw,2.6rem);color:var(--ink);letter-spacing:-.01em;transition:color .4s,transform .5s var(--ease)}
+.fi-o{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,3vw,2.6rem);color:var(--ink);letter-spacing:-.01em;transition:color .4s,transform .5s var(--ease)}
 .fi-t{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);transition:color .4s}
 .fi-a{font-size:26px;color:var(--o);text-align:right;transition:color .4s,transform .5s var(--ease)}
 .fi:hover .fi-o{color:#000;transform:translateX(12px)}
@@ -415,7 +419,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .ct:hover{transform:translateY(-8px);border-color:var(--o);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(255,90,0,.2)}
 .ct:hover::before{transform:scaleX(1)}
 .ct-r{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--o2);margin-bottom:16px}
-.ct h3{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,1.9vw,1.75rem);color:var(--ink);line-height:1.15;margin-bottom:28px}
+.ct h3{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.9vw,1.75rem);color:var(--ink);line-height:1.15;margin-bottom:28px}
 .ct a{display:block;font-family:var(--mono);font-size:14px;color:var(--text);margin-top:8px;word-break:break-all;transition:color .3s}
 .ct a:hover{color:var(--o)}
 .ct a.em{font-family:var(--sans);font-weight:500;font-size:clamp(15px,1.25vw,18px);color:var(--ink)}
@@ -425,7 +429,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 
 /* ---------- FOOTER ---------- */
 .foot{position:relative;padding:60px 0 90px;border-top:1px solid var(--line);overflow:hidden;background:#050406}
-.foot-mega{font-family:var(--display);font-weight:900;font-size:clamp(4rem,21.5vw,24rem);line-height:.82;letter-spacing:-.03em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.45);transition:color .6s,text-shadow .6s;user-select:none}
+.foot-mega{font-family:var(--display);font-weight:400;font-size:clamp(4rem,21.5vw,24rem);line-height:.82;letter-spacing:-.03em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,90,0,.45);transition:color .6s,text-shadow .6s;user-select:none}
 .foot-mega:hover{color:var(--o);text-shadow:0 0 120px rgba(255,90,0,.5)}
 .foot-row{width:min(1240px,90vw);margin:40px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .foot-row a{color:var(--o2)}
@@ -496,6 +500,31 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 .clash,.ch4>div{position:relative}
 .ch3 .ch-box::before{display:none}
 
+/* ---------- FONT ROLES ---------- */
+body{font-size:15px}
+.logo,.boot-logo,.mega,.foot-mega,.mq-band.a .mq-track,.rc-art .fb{font-family:var(--nero);font-weight:400}
+.logo{font-size:20px;letter-spacing:.18em}
+.boot-logo{letter-spacing:.08em}
+.mega{letter-spacing:.03em;font-size:clamp(4.2rem,18.5vw,19rem)}
+.foot-mega{letter-spacing:.02em}
+.mq-band.a .mq-track{font-size:clamp(1.6rem,3vw,2.8rem);letter-spacing:.08em}
+.stat-v,.up-d,.gal-idx,.sec-num,.yr{font-family:var(--mono);font-weight:700}
+.sec-num{letter-spacing:-.06em}
+.bio-text p.lead{font-family:var(--mono);font-weight:400;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.75;letter-spacing:-.01em}
+.bio-text p{font-size:clamp(13.5px,.95vw,15px)}
+.q p{font-family:var(--mono);font-weight:400;font-size:clamp(.95rem,1.1vw,1.08rem);line-height:1.7}
+.rc-t,.pr-v{font-family:var(--mono);font-weight:700;letter-spacing:-.01em}
+.rc-t{font-size:15px}
+.pill,.plat{font-family:var(--mono);font-weight:700;letter-spacing:.02em}
+.sec-title{letter-spacing:.01em}
+.ch-h,.ch-big,.clash-l,.clash-r,.feat-t,.up-v,.fi-o,.ct h3,.rel-t,.past-toggle{letter-spacing:.005em}
+.feat-tracks{list-style:none;margin:-8px 0 34px;display:grid;gap:0;max-width:420px}
+.feat-tracks li{display:flex;gap:16px;align-items:baseline;font-family:var(--mono);font-size:14px;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line)}
+.feat-tracks b{color:var(--o);font-size:11px}
+a.pr{color:inherit}
+.pr-t{white-space:nowrap}
+a.pr:hover .pr-t:not(.so){color:var(--o);border-color:var(--o)}
+
 </style>
 </head>
 <body>
@@ -518,7 +547,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
     <li><a href="#shows"><span>03</span>Shows</a></li>
     <li><a href="#gallery"><span>04</span>Gallery</a></li>
     <li><a href="#press"><span>05</span>Press</a></li>
-    <li><a href="#contact" class="nav-cta">Book CENKK</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -549,7 +578,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
     <div class="ch ch0" style="opacity:1">
       <div class="mega-wrap"><h1 class="mega" aria-label="CENKK"><span style="--i:0">C</span><span style="--i:1">E</span><span style="--i:2">N</span><span style="--i:3">K</span><span style="--i:4">K</span></h1></div>
       <div class="ch0-sub">Producer <em>&middot;</em> DJ</div>
-      <a class="chip pe" href="https://www.beatport.com/release/freaky-people/5631666" target="_blank" rel="noopener"><b>New</b>Freaky People / In Rio <i>&#8599;</i></a>
+      <a class="chip pe" href="https://www.beatport.com/release/every-night/7361997" target="_blank" rel="noopener"><b>New</b>Every Night EP <i>&#8599;</i></a>
       <div class="cue"><span>Scroll to enter</span><i></i></div>
     </div>
 
@@ -557,7 +586,7 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
       <div class="ch-box left">
         <div class="ch-tag">01 / Arrival</div>
         <h2 class="ch-h">Classical discipline.<em>Forward-thinking electronics.</em></h2>
-        <p class="ch-p">Melodic techno with releases on Automatik, BAU_HAUS, Multinotes, Radikon &amp; Borders of Light.</p>
+        <p class="ch-p">Melodic techno with releases on Simulate, Kinetika, Borders of Light, Radikon, Automatik, Multinotes &amp; Renaissance.</p>
       </div>
     </div>
 
@@ -575,12 +604,12 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
       <div class="ch-box right">
         <div class="ch-tag">03 / Transmission</div>
         <div class="rel-card pe">
-          <img src="https://geo-media.beatport.com/image_size/1400x1400/7c943dee-428a-4090-b172-5082a758c4fd.jpg" alt="Freaky People / In Rio">
+          <img src="https://geo-media.beatport.com/image_size/1400x1400/575de9b9-4129-42fc-b29a-ecafee63910e.jpg" alt="Every Night EP">
           <div>
             <div class="rel-k">Latest release</div>
-            <div class="rel-t">Freaky People / In Rio</div>
-            <div class="rel-m">Moodyverse &middot; Dec 2025</div>
-            <div class="rel-btns"><a class="btn" href="https://www.beatport.com/release/freaky-people/5631666" target="_blank" rel="noopener">Beatport <i>&#8599;</i></a><a class="btn ghost" href="https://open.spotify.com/album/4oZXvj1VXOZ2fTKfRk4tpJ" target="_blank" rel="noopener">Spotify <i>&#8599;</i></a></div>
+            <div class="rel-t">Every Night EP</div>
+            <div class="rel-m">Astral Records &middot; Sep 2026</div>
+            <div class="rel-btns"><a class="btn" href="https://www.beatport.com/release/every-night/7361997" target="_blank" rel="noopener">Beatport <i>&#8599;</i></a><a class="btn ghost" href="https://open.spotify.com/artist/7is6F8lENDaS4DaNGFXSeu" target="_blank" rel="noopener">Spotify <i>&#8599;</i></a></div>
           </div>
         </div>
         <div class="support">Supported by <span>Solomun</span><span>Adriatique</span><span>CamelPhat</span><span>BLOND:ISH</span><span>Innellea</span></div>
@@ -600,8 +629,8 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
 </section>
 
 <div class="mq" aria-hidden="true">
-  <div class="mq-band a"><div class="mq-track"><span>CENKK</span><i>&#10022;</i><span>Melodic Techno</span><i>&#10022;</i><span>Producer</span><i>&#10022;</i><span>DJ</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>Cinematic Electronic</span><i>&#10022;</i><span>Live</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>Melodic Techno</span><i>&#10022;</i><span>Producer</span><i>&#10022;</i><span>DJ</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>Cinematic Electronic</span><i>&#10022;</i><span>Live</span><i>&#10022;</i></div></div>
-  <div class="mq-band b"><div class="mq-track"><span>Moodyverse</span><i>&#10022;</i><span>Automatik</span><i>&#10022;</i><span>Terranova</span><i>&#10022;</i><span>Radikon</span><i>&#10022;</i><span>Multinotes</span><i>&#10022;</i><span>Black Rose Recordings</span><i>&#10022;</i><span>BAU_HAUS</span><i>&#10022;</i><span>Awen Records</span><i>&#10022;</i><span>Borders Of Light</span><i>&#10022;</i><span>DESSERT</span><i>&#10022;</i><span>OMENI</span><i>&#10022;</i><span>Moodyverse</span><i>&#10022;</i><span>Automatik</span><i>&#10022;</i><span>Terranova</span><i>&#10022;</i><span>Radikon</span><i>&#10022;</i><span>Multinotes</span><i>&#10022;</i><span>Black Rose Recordings</span><i>&#10022;</i><span>BAU_HAUS</span><i>&#10022;</i><span>Awen Records</span><i>&#10022;</i><span>Borders Of Light</span><i>&#10022;</i><span>DESSERT</span><i>&#10022;</i><span>OMENI</span><i>&#10022;</i></div></div>
+  <div class="mq-band a"><div class="mq-track"><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i><span>CENKK</span><i>&#10022;</i></div></div>
+  <div class="mq-band b"><div class="mq-track"><span>Simulate</span><i>&#10022;</i><span>Kinetika</span><i>&#10022;</i><span>Borders of Light</span><i>&#10022;</i><span>Radikon</span><i>&#10022;</i><span>Automatik</span><i>&#10022;</i><span>Multinotes</span><i>&#10022;</i><span>Renaissance</span><i>&#10022;</i><span>Simulate</span><i>&#10022;</i><span>Kinetika</span><i>&#10022;</i><span>Borders of Light</span><i>&#10022;</i><span>Radikon</span><i>&#10022;</i><span>Automatik</span><i>&#10022;</i><span>Multinotes</span><i>&#10022;</i><span>Renaissance</span><i>&#10022;</i></div></div>
 </div>
 
 <!-- ================= BIO ================= -->
@@ -628,9 +657,9 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
         <p class="reveal">Beyond music, CENKK's artistic practice extends into visual and cinematic work. He appeared in the award-winning German short film Icebergs, reinforcing his cross-disciplinary creative identity.</p>
         <p class="reveal">Combining classical discipline with forward-thinking electronic production, CENKK offers a singular artistic profile positioned at the intersection of club culture, contemporary art, and fashion.</p>
         <div class="stats reveal">
-          <div class="stat"><div class="stat-v" data-count="16">0</div><div class="stat-l">Releases</div></div>
-          <div class="stat"><div class="stat-v" data-count="6" data-suf="+">0</div><div class="stat-l">Labels</div></div>
-          <div class="stat"><div class="stat-v" data-count="4" data-suf="+">0</div><div class="stat-l">Countries</div></div>
+          <div class="stat"><div class="stat-v" data-count="20">0</div><div class="stat-l">Releases</div></div>
+          <div class="stat"><div class="stat-v" data-count="15" data-suf="+">0</div><div class="stat-l">Labels</div></div>
+          <div class="stat"><div class="stat-v" data-count="6">0</div><div class="stat-l">Countries</div></div>
         </div>
         <div class="pills reveal"><span class="lbl">Supported by</span><span class="pill">Solomun</span><span class="pill">Adriatique</span><span class="pill">CamelPhat</span><span class="pill">BLOND:ISH</span><span class="pill">Innellea</span></div>
       </div>
@@ -648,15 +677,20 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
       <h2 class="sec-title" data-split>Selected Works</h2>
     </div>
     <div class="feat">
-      <div class="feat-art tilt"><div class="vinyl"></div><div class="feat-cover tilt-t"><img src="https://geo-media.beatport.com/image_size/1400x1400/7c943dee-428a-4090-b172-5082a758c4fd.jpg" alt="Freaky People / In Rio"><span class="glare"></span></div></div>
+      <div class="feat-art tilt"><div class="vinyl"></div><div class="feat-cover tilt-t"><img src="https://geo-media.beatport.com/image_size/1400x1400/575de9b9-4129-42fc-b29a-ecafee63910e.jpg" alt="Every Night EP"><span class="glare"></span></div></div>
       <div class="feat-info reveal">
         <div class="feat-k"><i></i>Latest release</div>
-        <h3 class="feat-t">Freaky People<span>/ In Rio</span></h3>
-        <div class="feat-m"><b>Moodyverse</b> &middot; Dec 2025</div>
-        <div class="feat-btns"><a class="btn" href="https://www.beatport.com/release/freaky-people/5631666" target="_blank" rel="noopener">Beatport <i>&#8599;</i></a><a class="btn ghost" href="https://open.spotify.com/album/4oZXvj1VXOZ2fTKfRk4tpJ" target="_blank" rel="noopener">Spotify <i>&#8599;</i></a></div>
+        <h3 class="feat-t">Every Night<span>EP</span></h3>
+        <div class="feat-m"><b>Astral Records</b> &middot; Sep 2026</div>
+        <ol class="feat-tracks"><li><b>01</b>Every Night</li><li><b>02</b>I Don&#x27;t Care</li><li><b>03</b>Ain&#x27;t Nobody</li></ol>
+        <div class="feat-btns"><a class="btn" href="https://www.beatport.com/release/every-night/7361997" target="_blank" rel="noopener">Beatport <i>&#8599;</i></a><a class="btn ghost" href="https://open.spotify.com/artist/7is6F8lENDaS4DaNGFXSeu" target="_blank" rel="noopener">Spotify <i>&#8599;</i></a></div>
       </div>
     </div>
     <div class="rel-grid">
+      <article class="rc reveal" style="--d:0"><a class="rc-art tilt" href="https://www.beatport.com/release/smoke-talk-ep/7175813" target="_blank" rel="noopener" aria-label="Smoke Talk (CENKK Remix)"><img src="https://geo-media.beatport.com/image_size/1400x1400/638743e2-5450-4515-9e05-da7eb62917fd.jpg" alt="Smoke Talk (CENKK Remix)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">CENKK</span><span class="rc-play">&#9654;</span><span class="glare"></span></a><div class="rc-info"><div class="rc-y">Jul 2026</div><h3 class="rc-t">Smoke Talk (CENKK Remix)</h3><div class="rc-l">Kinetika Music &middot; Mauez &amp; Mike Gannu</div><div class="rc-links"><a href="https://www.beatport.com/release/smoke-talk-ep/7175813" target="_blank" rel="noopener">Beatport</a></div></div></article>
+      <article class="rc reveal" style="--d:1"><a class="rc-art tilt" href="https://www.beatport.com/release/the-infrastructure-40/7150473" target="_blank" rel="noopener" aria-label="Rockin' Beats"><img src="https://geo-media.beatport.com/image_size/1400x1400/2130a197-fa96-42e5-abcc-4af6aaa8cae1.jpg" alt="Rockin' Beats" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">CENKK</span><span class="rc-play">&#9654;</span><span class="glare"></span></a><div class="rc-info"><div class="rc-y">Jul 2026</div><h3 class="rc-t">Rockin' Beats</h3><div class="rc-l">Simulate Recordings &middot; VA &ldquo;The Infrastructure 4.0&rdquo;</div><div class="rc-links"><a href="https://www.beatport.com/release/the-infrastructure-40/7150473" target="_blank" rel="noopener">Beatport</a></div></div></article>
+      <article class="rc reveal" style="--d:2"><a class="rc-art tilt" href="https://www.beatport.com/release/seiryuu-remixes/6851085" target="_blank" rel="noopener" aria-label="Seiryuu (CENKK Remix)"><img src="https://geo-media.beatport.com/image_size/1400x1400/1ad824cd-dc9b-44a0-91ba-a223ee74e534.jpg" alt="Seiryuu (CENKK Remix)" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">CENKK</span><span class="rc-play">&#9654;</span><span class="glare"></span></a><div class="rc-info"><div class="rc-y">May 2026</div><h3 class="rc-t">Seiryuu (CENKK Remix)</h3><div class="rc-l">Urge To Dance &middot; Tear of Joy</div><div class="rc-links"><a href="https://www.beatport.com/release/seiryuu-remixes/6851085" target="_blank" rel="noopener">Beatport</a></div></div></article>
+      <article class="rc reveal" style="--d:3"><a class="rc-art tilt" href="https://www.beatport.com/release/freaky-people/5631666" target="_blank" rel="noopener" aria-label="Freaky People / In Rio"><img src="https://geo-media.beatport.com/image_size/1400x1400/7c943dee-428a-4090-b172-5082a758c4fd.jpg" alt="Freaky People / In Rio" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">CENKK</span><span class="rc-play">&#9654;</span><span class="glare"></span></a><div class="rc-info"><div class="rc-y">Dec 2025</div><h3 class="rc-t">Freaky People / In Rio</h3><div class="rc-l">Moodyverse</div><div class="rc-links"><a href="https://www.beatport.com/release/freaky-people/5631666" target="_blank" rel="noopener">Beatport</a><a href="https://open.spotify.com/album/4oZXvj1VXOZ2fTKfRk4tpJ" target="_blank" rel="noopener">Spotify</a></div></div></article>
       <article class="rc reveal" style="--d:0"><a class="rc-art tilt" href="https://www.beatport.com/release/get-together/5312597" target="_blank" rel="noopener" aria-label="Get Together"><img src="https://geo-media.beatport.com/image_size/1400x1400/ef8ac760-f4a1-4e80-ac3e-8904d5e0fdbc.jpg" alt="Get Together" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">CENKK</span><span class="rc-play">&#9654;</span><span class="glare"></span></a><div class="rc-info"><div class="rc-y">Sep 2025</div><h3 class="rc-t">Get Together</h3><div class="rc-l">Automatik &middot; w/ Henri Bergmann</div><div class="rc-links"><a href="https://www.beatport.com/release/get-together/5312597" target="_blank" rel="noopener">Beatport</a><a href="https://open.spotify.com/album/0jVG0suPDGpQnrKgdPgCKm" target="_blank" rel="noopener">Spotify</a></div></div></article>
       <article class="rc reveal" style="--d:1"><a class="rc-art tilt" href="https://www.beatport.com/release/closer/5033024" target="_blank" rel="noopener" aria-label="Closer"><img src="https://geo-media.beatport.com/image_size/1400x1400/94ccf21d-ede4-4fcb-b8ea-b3f49fe08036.jpg" alt="Closer" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">CENKK</span><span class="rc-play">&#9654;</span><span class="glare"></span></a><div class="rc-info"><div class="rc-y">May 2025</div><h3 class="rc-t">Closer (CENKK Rework)</h3><div class="rc-l">Terranova &middot; Rework of soloiist</div><div class="rc-links"><a href="https://www.beatport.com/release/closer/5033024" target="_blank" rel="noopener">Beatport</a><a href="https://open.spotify.com/album/63yS13j6V64NOZEGYcRApA" target="_blank" rel="noopener">Spotify</a></div></div></article>
       <article class="rc reveal" style="--d:2"><a class="rc-art tilt" href="https://www.beatport.com/release/nokta-ii-phase-2/4681049" target="_blank" rel="noopener" aria-label="By My Side"><img src="https://geo-media.beatport.com/image_size/1400x1400/36ead7a4-d018-4bd6-8e6b-d5a549fca22f.jpg" alt="By My Side" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="fb">CENKK</span><span class="rc-play">&#9654;</span><span class="glare"></span></a><div class="rc-info"><div class="rc-y">Aug 2024</div><h3 class="rc-t">By My Side</h3><div class="rc-l">Radikon</div><div class="rc-links"><a href="https://www.beatport.com/release/nokta-ii-phase-2/4681049" target="_blank" rel="noopener">Beatport</a><a href="https://open.spotify.com/album/0Ktswf9nySpFW2RxxBa7SP" target="_blank" rel="noopener">Spotify</a></div></div></article>
@@ -695,38 +729,61 @@ nav.scrolled{background:rgba(5,4,6,.8);backdrop-filter:blur(16px);-webkit-backdr
     </div>
     <div class="grp reveal">Upcoming</div>
     <div class="up-list">
-      <a class="up-row reveal" href="https://ra.co/events/2359474" target="_blank" rel="noopener"><div class="up-date"><span class="up-d">06</span><span class="up-my">Fri &middot; Mar<br>2026</span></div><div class="up-main"><div class="up-v">Village Underground</div><div class="up-c">London, UK</div><div class="up-e">Henri Bergmann Invites: Sainte Vie (Live), CENKK, Pattn</div></div><div class="up-cta">Tickets &#8599;</div></a>
-      <a class="up-row reveal" href="https://ra.co/events/2357757" target="_blank" rel="noopener"><div class="up-date"><span class="up-d">04</span><span class="up-my">Sat &middot; Apr<br>2026</span></div><div class="up-main"><div class="up-v">Ritter Butzke</div><div class="up-c">Berlin, DE</div><div class="up-e">Avaion w/ AVAION, Jil Tanner, CENKK</div></div><div class="up-cta">Tickets &#8599;</div></a>
-      <a class="up-row reveal" href="https://ra.co/events/2363270" target="_blank" rel="noopener"><div class="up-date"><span class="up-d">30</span><span class="up-my">Sat &middot; May<br>2026</span></div><div class="up-main"><div class="up-v">E1</div><div class="up-c">London, UK</div><div class="up-e">Recondite (live) w/ Recondite, Lehar, CENKK</div></div><div class="up-cta">Tickets &#8599;</div></a>
+      <a class="up-row reveal" href="https://ra.co/events/2537715" target="_blank" rel="noopener"><div class="up-date"><span class="up-d">18</span><span class="up-my">Fri &middot; Dec<br>2026</span></div><div class="up-main"><div class="up-v">E1</div><div class="up-c">London, UK</div><div class="up-e">The Menendez Brothers &amp; Friends w/ JAYDAA, I Like Wires, DeSilva, ALADAG, Nowa</div></div><div class="up-cta">Tickets &#8599;</div></a>
     </div>
     <div class="past reveal">
-      <button class="past-toggle" aria-expanded="false">Past shows archive <span>(22)</span><i>+</i></button>
+      <button class="past-toggle" aria-expanded="false">Past shows archive <span>(45)</span><i>+</i></button>
       <div class="past-body"><div class="past-inner">
+        <div class="yr">2026</div>
+        <a class="pr" href="https://ra.co/events/2538403" target="_blank" rel="noopener"><div class="pr-d">Sun 25 Oct 2026</div><div class="pr-v">Bar Feijoa<small>Amsterdam, NL</small></div><div class="pr-e">Urge To Dance x Reconsider: ADE &rsquo;26 Showcase</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2417957" target="_blank" rel="noopener"><div class="pr-d">Fri 26 Jun 2026</div><div class="pr-v">Else<small>Berlin, DE</small></div><div class="pr-e">E1 pres. Mind Against (Open Air)</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2363270" target="_blank" rel="noopener"><div class="pr-d">Sat 30 May 2026</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Recondite (live) w/ Lehar, VNTM</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2414708" target="_blank" rel="noopener"><div class="pr-d">Fri 8 May 2026</div><div class="pr-v">Aldea Club<small>Bratislava, SK</small></div><div class="pr-e">SPEKTRAAL w. CENKK, Denes Toth &amp; Enyta</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2395163" target="_blank" rel="noopener"><div class="pr-d">Sat 4 Apr 2026</div><div class="pr-v">Ritter Butzke<small>Berlin, DE</small></div><div class="pr-e">Markus Kavka &amp; Babette Conrady w/ Jil Tanner</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2359474" target="_blank" rel="noopener"><div class="pr-d">Fri 6 Mar 2026</div><div class="pr-v">Village Underground<small>London, UK</small></div><div class="pr-e">Henri Bergmann Invites: Sainte Vie (Live), CENKK, Pattn</div><div class="pr-t">RA &#8599;</div></a>
         <div class="yr">2025</div>
-        <div class="pr"><div class="pr-d">Fri 5 Dec 2025</div><div class="pr-v">MODULE<small>Copenhagen, DK</small></div><div class="pr-e">CIRCUIT presents Enai (Afterlife, Siamese)</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 22 Nov 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">KAS:ST (Afterlife)</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 15 Aug 2025</div><div class="pr-v">KOKO<small>London, UK</small></div><div class="pr-e">KOKO Electronic: Summer Party w/ Cedric Gervais</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 9 Aug 2025</div><div class="pr-v">The Cross<small>London, UK</small></div><div class="pr-e">Secret Encounters</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 11 Jul 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">19:26 (Afterlife)</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 3 May 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Lilly Palmer</div><div class="pr-t so">Sold Out</div></div>
-        <div class="pr"><div class="pr-d">Fri 21 Feb 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Deborah De Luca (Extended Set)</div><div class="pr-t">Past</div></div>
+        <a class="pr" href="https://ra.co/events/2307614" target="_blank" rel="noopener"><div class="pr-d">Fri 5 Dec 2025</div><div class="pr-v">MODULE<small>Copenhagen, DK</small></div><div class="pr-e">CIRCUIT presents Enai (Afterlife, Siamese)</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2260507" target="_blank" rel="noopener"><div class="pr-d">Sat 22 Nov 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">KAS:ST (Afterlife)</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2198998" target="_blank" rel="noopener"><div class="pr-d">Fri 15 Aug 2025</div><div class="pr-v">KOKO<small>London, UK</small></div><div class="pr-e">KOKO Electronic: Summer Party w/ Cedric Gervais</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2221396" target="_blank" rel="noopener"><div class="pr-d">Sat 9 Aug 2025</div><div class="pr-v">The Cross<small>London, UK</small></div><div class="pr-e">Secret Encounters</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2146783" target="_blank" rel="noopener"><div class="pr-d">Fri 11 Jul 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">19:26 (Afterlife)</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2127713" target="_blank" rel="noopener"><div class="pr-d">Sat 10 May 2025</div><div class="pr-v">Colours Hoxton<small>London, UK</small></div><div class="pr-e">HOMOSTASH Kinky Rave</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2097654" target="_blank" rel="noopener"><div class="pr-d">Sat 3 May 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Lilly Palmer</div><div class="pr-t so">Sold Out</div></a>
+        <a class="pr" href="https://ra.co/events/2045935" target="_blank" rel="noopener"><div class="pr-d">Fri 21 Feb 2025</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Deborah De Luca (Extended Set)</div><div class="pr-t">RA &#8599;</div></a>
         <div class="yr">2024</div>
-        <div class="pr"><div class="pr-d">Sat 23 Nov 2024</div><div class="pr-v">Culture Box<small>Copenhagen, DK</small></div><div class="pr-e">Automatik</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 18 Oct 2024</div><div class="pr-v">TBA — Eivissa Boat Venue<small>Amsterdam, NL</small></div><div class="pr-e">Multinotes Showcase ADE — Boat Party w/ Lehar, Musumeci</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 31 Aug 2024</div><div class="pr-v">Basing House<small>London, UK</small></div><div class="pr-e">MIND HOUSE presents CENKK, Kate Moss, Yashar</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 22 Jun 2024</div><div class="pr-v">MODULE<small>Copenhagen, DK</small></div><div class="pr-e">CIRCUIT</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 7 Jun 2024</div><div class="pr-v">Ritter Butzke<small>Berlin, DE</small></div><div class="pr-e">House of Shimmy &amp; Friends</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 31 May 2024</div><div class="pr-v">Colours Hoxton<small>London, UK</small></div><div class="pr-e">Parable presents: Leblanc (UK debut)</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 20 Apr 2024</div><div class="pr-v">The Ton of Brix<small>London, UK</small></div><div class="pr-e">Mischief Managed presents: CENKK, Abstraal</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 22 Mar 2024</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Stella Bossi, Simina Grigoriu, Lino Fuso</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 9 Mar 2024</div><div class="pr-v">Ritter Butzke<small>Berlin, DE</small></div><div class="pr-e">biskuwi w/ biskuwi, CENKK, Carl Berg&eacute;</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 8 Mar 2024</div><div class="pr-v">MODULE<small>Copenhagen, DK</small></div><div class="pr-e">Boombastic X CENKK X Cipy X Baime</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 3 Feb 2024</div><div class="pr-v">://about blank<small>Berlin, DE</small></div><div class="pr-e">DESSERT</div><div class="pr-t">Past</div></div>
+        <a class="pr" href="https://ra.co/events/2043307" target="_blank" rel="noopener"><div class="pr-d">Sat 23 Nov 2024</div><div class="pr-v">Do Not Sit On The Furniture<small>Miami, US</small></div><div class="pr-e">CENKK</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/2000386" target="_blank" rel="noopener"><div class="pr-d">Fri 18 Oct 2024</div><div class="pr-v">Eivissa Boat Venue<small>Amsterdam, NL</small></div><div class="pr-e">Multinotes Showcase ADE &mdash; Boat Party</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1991131" target="_blank" rel="noopener"><div class="pr-d">Fri 6 Sep 2024</div><div class="pr-v">Kater<small>Berlin, DE</small></div><div class="pr-e">Kurzstrecke mit Cr&eacute;pite</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1956760" target="_blank" rel="noopener"><div class="pr-d">Sat 31 Aug 2024</div><div class="pr-v">Basing House<small>London, UK</small></div><div class="pr-e">MIND HOUSE presents CENKK, Kate Moss, Yashar</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1982592" target="_blank" rel="noopener"><div class="pr-d">Sat 17 Aug 2024</div><div class="pr-v">Lock Inn Camden<small>London, UK</small></div><div class="pr-e">Rooftop Party w/ Carina Lawrence, Innerstice, Secret Encounters</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1843795" target="_blank" rel="noopener"><div class="pr-d">Sat 27 Jul 2024</div><div class="pr-v">Ritter Butzke<small>Berlin, DE</small></div><div class="pr-e">House of Pride &mdash; the official Berlin Pride Afterparty</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1945020" target="_blank" rel="noopener"><div class="pr-d">Thu 4 Jul 2024</div><div class="pr-v">Do Not Sit On The Furniture<small>Miami, US</small></div><div class="pr-e">CENKK [Renaissance / Blackrose] &amp; Wolf</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1926591" target="_blank" rel="noopener"><div class="pr-d">Sat 29 Jun 2024</div><div class="pr-v">Colours Hoxton<small>London, UK</small></div><div class="pr-e">HOMOSTASH Pride Rave &amp; Disco</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1934242" target="_blank" rel="noopener"><div class="pr-d">Fri 21 Jun 2024</div><div class="pr-v">MODULE<small>Copenhagen, DK</small></div><div class="pr-e">Fluffy Dancers x Augg&iuml;e x CENKK x SCHAARUP</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1920208" target="_blank" rel="noopener"><div class="pr-d">Fri 7 Jun 2024</div><div class="pr-v">Ritter Butzke<small>Berlin, DE</small></div><div class="pr-e">House of Shimmy &amp; Friends</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1886980" target="_blank" rel="noopener"><div class="pr-d">Fri 31 May 2024</div><div class="pr-v">Colours Hoxton<small>London, UK</small></div><div class="pr-e">Parable presents: Leblanc (UK debut)</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1866736" target="_blank" rel="noopener"><div class="pr-d">Sat 20 Apr 2024</div><div class="pr-v">The Ton of Brix<small>London, UK</small></div><div class="pr-e">Mischief Managed presents: CENKK, Abstraal</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1808711" target="_blank" rel="noopener"><div class="pr-d">Fri 22 Mar 2024</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Stella Bossi, Simina Grigoriu, Lino Fuso</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1856198" target="_blank" rel="noopener"><div class="pr-d">Sat 9 Mar 2024</div><div class="pr-v">Ritter Butzke<small>Berlin, DE</small></div><div class="pr-e">biskuwi w/ Carl Berg&eacute;</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1858288" target="_blank" rel="noopener"><div class="pr-d">Fri 8 Mar 2024</div><div class="pr-v">MODULE<small>Copenhagen, DK</small></div><div class="pr-e">Boombastic x CENKK x Cipy x Baime</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1821743" target="_blank" rel="noopener"><div class="pr-d">Sat 3 Feb 2024</div><div class="pr-v">://about blank<small>Berlin, DE</small></div><div class="pr-e">DESSERT</div><div class="pr-t">RA &#8599;</div></a>
         <div class="yr">2023</div>
-        <div class="pr"><div class="pr-d">Fri 8 Dec 2023</div><div class="pr-v">Ritter Butzke<small>Berlin, DE</small></div><div class="pr-e">Automatik w/ Henri Bergmann, Hardt Antoine, Paride Saraceni</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sat 8 Apr 2023</div><div class="pr-v">://about blank<small>Berlin, DE</small></div><div class="pr-e">DESSERT w/ Marcal &amp; Toto Chiavetta</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Fri 10 Mar 2023</div><div class="pr-v">KitKatClub<small>Berlin, DE</small></div><div class="pr-e">Revolver Party</div><div class="pr-t">Past</div></div>
-        <div class="pr"><div class="pr-d">Sun 1 Jan 2023</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">NYD w/ I Hate Models, Helena Hauff, Ellen Allien, LSDXOXO + more</div><div class="pr-t">Past</div></div>
+        <a class="pr" href="https://ra.co/events/1793615" target="_blank" rel="noopener"><div class="pr-d">Fri 8 Dec 2023</div><div class="pr-v">25 Kingsland Road<small>London, UK</small></div><div class="pr-e">Automatik w/ Henri Bergmann, Hardt Antoine, Paride Saraceni</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1799222" target="_blank" rel="noopener"><div class="pr-d">Fri 24 Nov 2023</div><div class="pr-v">Watergate<small>Berlin, DE</small></div><div class="pr-e">W21 Years presents: Kevin de Vries, Denis Horvat, Annett Gapstream</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1798852" target="_blank" rel="noopener"><div class="pr-d">Thu 9 Nov 2023</div><div class="pr-v">Do Not Sit On The Furniture<small>Miami, US</small></div><div class="pr-e">Muse of 69: Ivory, Nandu, Kate Ozz, CENKK</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1787229" target="_blank" rel="noopener"><div class="pr-d">Tue 31 Oct 2023</div><div class="pr-v">Le Bain<small>New York City, US</small></div><div class="pr-e">Susanne Bartsch presents BOOM! Halloween Berlin Weimar Rave</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1774789" target="_blank" rel="noopener"><div class="pr-d">Thu 19 Oct 2023</div><div class="pr-v">De Ameland (Boat)<small>Amsterdam, NL</small></div><div class="pr-e">Multinotes x ADE invites &Acirc;me Live (Boat Party)</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1695950" target="_blank" rel="noopener"><div class="pr-d">Sat 3 Jun 2023</div><div class="pr-v">://about blank<small>Berlin, DE</small></div><div class="pr-e">DESSERT</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1685721" target="_blank" rel="noopener"><div class="pr-d">Sun 30 Apr 2023</div><div class="pr-v">Egg London<small>London, UK</small></div><div class="pr-e">Recon &amp; Trade pres. Kinky Trade w/ Guy Williams, Pagano, Samantha Togni</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1656057" target="_blank" rel="noopener"><div class="pr-d">Sat 8 Apr 2023</div><div class="pr-v">://about blank<small>Berlin, DE</small></div><div class="pr-e">DESSERT w/ Marcal &amp; Toto Chiavetta</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1662101" target="_blank" rel="noopener"><div class="pr-d">Fri 10 Mar 2023</div><div class="pr-v">KitKatClub<small>Berlin, DE</small></div><div class="pr-e">Revolver Party [March Edition]</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1633751" target="_blank" rel="noopener"><div class="pr-d">Sat 14 Jan 2023</div><div class="pr-v">Colours Hoxton<small>London, UK</small></div><div class="pr-e">HOMOSTASH &mdash; Wet January Rave</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1615380" target="_blank" rel="noopener"><div class="pr-d">Sun 1 Jan 2023</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">NYD w/ I Hate Models, Helena Hauff, Ellen Allien, LSDXOXO</div><div class="pr-t">RA &#8599;</div></a>
+        <div class="yr">2022</div>
+        <a class="pr" href="https://ra.co/events/1581794" target="_blank" rel="noopener"><div class="pr-d">Sat 22 Oct 2022</div><div class="pr-v">E1<small>London, UK</small></div><div class="pr-e">Ben Klock, Robert Hood, TEDKA &amp; Antonio De Angelis</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1573184" target="_blank" rel="noopener"><div class="pr-d">Sat 8 Oct 2022</div><div class="pr-v">://about blank<small>Berlin, DE</small></div><div class="pr-e">DESSERT w/ Toto Chiavetta, Musumeci, Argia</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1529775" target="_blank" rel="noopener"><div class="pr-d">Fri 20 May 2022</div><div class="pr-v">Watergate<small>Berlin, DE</small></div><div class="pr-e">Rauschen: KAS:ST, Hunter/Game, Black Peters, Mona Moore</div><div class="pr-t">RA &#8599;</div></a>
+        <a class="pr" href="https://ra.co/events/1504989" target="_blank" rel="noopener"><div class="pr-d">Sat 9 Apr 2022</div><div class="pr-v">://about blank<small>Berlin, DE</small></div><div class="pr-e">Dessert w/ Toto Chiavetta, Maze &amp; Masters, Joyce Muniz</div><div class="pr-t">RA &#8599;</div></a>
       </div></div>
     </div>
     <div class="shows-foot reveal">
@@ -1380,7 +1437,7 @@ const cityMat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: BVERT, fra
    ===================================================================== */
 const T = { d: 46, w: 16, H: 160, n: 16, z: -230, brk: 9 };
 const LANDMARKS = [
-  { x: 40, z: -70, w: 16, d: 16, h: 46, type: 1, clear: 25 },     // video billboard tower
+  { x: 40, z: -72, w: 24, d: 24, h: 2.5, type: 1, clear: 27 },   // video billboard plinth
   { x: -40, z: -150, w: 14, d: 14, h: 38, type: 1, clear: 16 },   // portrait screen tower
   { x: 31, z: -182, w: 14, d: 14, h: 125, type: 2, clear: 15 },   // neon sign tower
 ];
@@ -1672,9 +1729,15 @@ function videoScreen(src, w, h, boost) {
   return scr;
 }
 {
-  const L1 = LANDMARKS[0];
-  const s1 = videoScreen('cenkk-video-1.mp4', 40, 22.5, 1.25);
-  s1.position.set(L1.x - 4, L1.h + 14, L1.z); s1.rotation.y = -Math.PI / 2 + 0.75; scene.add(s1);
+  // giant freestanding portrait screen — matches the video's 832x1104 frame so nothing is cropped
+  const VH = 50, VW = VH * (832 / 1104), VY = 47;
+  const s1 = videoScreen('cenkk-video-1.mp4', VW, VH, 1.3);
+  s1.position.set(33, VY, -72); s1.rotation.y = -Math.PI / 2 + 0.8; scene.add(s1);
+  const pillarH = VY - VH / 2 + 3;
+  const pillarMat = new THREE.MeshBasicMaterial({ color: 0x0b0908 });
+  [-1, 1].forEach(sd => { const pl = new THREE.Mesh(new THREE.BoxGeometry(1.6, pillarH, 1.6), pillarMat); pl.position.set(sd * VW * 0.32, -VH / 2 - pillarH / 2 + 3, -1.2); s1.add(pl); });
+  const capMat = new THREE.MeshBasicMaterial({ color: HDR(3.0, 0.85, 0.12) });
+  [VH / 2 + 1.1, -VH / 2 - 1.1].forEach(y => { const cap = new THREE.Mesh(new THREE.BoxGeometry(VW + 2.4, 0.35, 0.5), capMat); cap.position.set(0, y, -0.3); s1.add(cap); });
   const L2 = LANDMARKS[1];
   const s2 = imgScreen('photo-mesh-jacket.jpg', 17, 26, 1.3);
   s2.position.set(L2.x + 3, L2.h + 15, L2.z); s2.rotation.y = Math.PI / 2 - 0.7; scene.add(s2);
@@ -1693,7 +1756,7 @@ function drawNeon() {
   const g = neonCanvas.getContext('2d');
   g.clearRect(0, 0, 256, 1100); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 1100);
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '900 175px Unbounded, "Arial Black", sans-serif';
+  g.font = '190px Nero, "Arial Black", sans-serif';
   'CENKK'.split('').forEach((ch, i) => {
     const y = 120 + i * 215;
     g.shadowColor = '#ff5a00'; g.shadowBlur = 44; g.fillStyle = '#ff7a20'; g.fillText(ch, 128, y);
@@ -1702,7 +1765,7 @@ function drawNeon() {
   neonTex.needsUpdate = true;
 }
 drawNeon();
-(document.fonts ? Promise.race([document.fonts.load('900 100px Unbounded'), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(drawNeon).catch(() => {});
+(document.fonts ? Promise.race([document.fonts.load('100px Nero'), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(drawNeon).catch(() => {});
 const neonMat = new THREE.MeshBasicMaterial({ map: neonTex, color: HDR(2.4, 2.4, 2.4), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
 const neon = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 36.5), neonMat);
 { const L3 = LANDMARKS[2]; neon.position.set(L3.x - L3.w / 2 - 4.7, 80, L3.z); scene.add(neon);
