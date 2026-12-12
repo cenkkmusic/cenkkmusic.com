@@ -3,31 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CENKK — Singer, Producer &amp; DJ | Melodic Techno &amp; Electronic Music</title>
-    <meta name="description" content="CENKK is a classically trained countertenor, electronic music producer and DJ. Releases on Automatik, BAU_HAUS, Multinotes, Radikon, Borders of Light and more. Based in Berlin.">
-    <meta name="keywords" content="CENKK, Cenk Karaferya, melodic techno, electronic music, DJ, producer, countertenor, Automatik, BAU_HAUS, Multinotes, Radikon, Berlin DJ, melodic house">
+    <title>CENKK — Producer &amp; DJ | Melodic Techno &amp; Electronic Music</title>
+    <meta name="description" content="CENKK is a classically trained countertenor, electronic music producer and DJ. Releases on Automatik, BAU_HAUS, Multinotes, Radikon, Borders of Light and more.">
+    <meta name="keywords" content="CENKK, Cenk Karaferya, melodic techno, electronic music, DJ, producer, countertenor, Automatik, BAU_HAUS, Multinotes, Radikon, melodic house">
     <meta name="author" content="CENKK">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://cenkkmusic.com/">
-
-    <!-- Open Graph (Facebook, LinkedIn, iMessage, etc.) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CENKK — Singer, Producer &amp; DJ">
-    <meta property="og:description" content="Where opera meets the dancefloor. Classically trained countertenor crafting cinematic electronic music. Releases on Automatik, BAU_HAUS, Multinotes, Radikon and more.">
+    <meta property="og:title" content="CENKK — Producer &amp; DJ">
+    <meta property="og:description" content="Where opera meets the dancefloor. Classically trained countertenor crafting cinematic electronic music.">
     <meta property="og:url" content="https://cenkkmusic.com/">
     <meta property="og:site_name" content="CENKK">
     <meta property="og:image" content="https://cenkkmusic.com/photo-dystopian-city.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="en_GB">
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CENKK — Singer, Producer &amp; DJ">
+    <meta name="twitter:title" content="CENKK — Producer &amp; DJ">
     <meta name="twitter:description" content="Where opera meets the dancefloor. Classically trained countertenor crafting cinematic electronic music.">
     <meta name="twitter:image" content="https://cenkkmusic.com/photo-dystopian-city.jpg">
 
-    <!-- Structured Data (Schema.org) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -44,1147 +38,600 @@
             "https://open.spotify.com/artist/69OiEhfbMPEqYfOWESTi4E",
             "https://www.beatport.com/artist/cenkk/1018195",
             "https://music.apple.com/artist/cenkk/1667791581"
-        ],
-        "member": {
-            "@type": "Person",
-            "name": "Cenk Karaferya",
-            "jobTitle": "Singer, Producer, DJ"
-        }
+        ]
     }
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 3D engine is pure Canvas - no external deps -->
+
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg: #000;
-            --bg-elevated: #0a0a0a;
-            --bg-card: #0d0d0d;
-            --text: #e5e5e5;
-            --text-dim: #999;
-            --text-muted: #555;
-            --white: #fff;
+            --bg: #050507;
+            --bg-elevated: #0a0a0e;
+            --bg-panel: rgba(12,12,16,0.8);
+            --text: #b8b8c0;
+            --text-dim: #5a5a65;
+            --text-muted: #2a2a35;
+            --white: #e8e8ec;
             --accent: #ff6a00;
             --accent-dim: rgba(255,106,0,0.4);
             --accent-glow: rgba(255,106,0,0.15);
-            --border: rgba(255,106,0,0.08);
-            --border-hover: rgba(255,106,0,0.25);
-            --font: 'Inter', -apple-system, system-ui, sans-serif;
-            --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+            --accent-line: rgba(255,106,0,0.2);
+            --border: rgba(255,106,0,0.06);
+            --border-panel: rgba(255,106,0,0.1);
+            --border-hover: rgba(255,106,0,0.35);
+            --mono: 'JetBrains Mono', monospace;
+            --sans: 'Space Grotesk', sans-serif;
+            --panel-blur: blur(20px);
         }
 
-        html {
-            scroll-behavior: smooth;
-            background: var(--bg);
-            color: var(--text);
-        }
-
+        html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
         body {
-            font-family: var(--font);
-            font-weight: 300;
+            font-family: var(--mono);
+            font-weight: 400;
+            font-size: 13px;
             line-height: 1.7;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
-
-        ::selection {
-            background: var(--accent);
-            color: var(--bg);
-        }
-
-        a {
-            color: var(--text);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
+        ::selection { background: var(--accent); color: var(--bg); }
+        a { color: var(--text); text-decoration: none; transition: color 0.3s; }
         a:hover { color: var(--accent); }
 
-        img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        /* ===== ANIMATIONS ===== */
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+        @keyframes pulseGlow {
+            0%,100% { box-shadow: 0 0 8px var(--accent-dim), inset 0 0 8px rgba(255,106,0,0.05); }
+            50% { box-shadow: 0 0 25px var(--accent-dim), inset 0 0 15px rgba(255,106,0,0.1); }
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes glitchShift {
+            0%,100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            10% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 1px); }
+            20% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -1px); }
+            30% { clip-path: inset(0 0 0 0); transform: translate(0); }
+        }
+        @keyframes scanMove { 0%{top:-4px} 100%{top:100%} }
+        @keyframes dataStream { 0%{transform:translateY(0)} 100%{transform:translateY(-50%)} }
+
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== 3D CANVAS ===== */
+        #three-bg {
+            position: fixed; inset: 0; z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== SCANLINE + NOISE ===== */
+        .overlay-scanlines {
+            position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+        }
+        .overlay-noise {
+            position: fixed; inset: 0; z-index: 9997; pointer-events: none; opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .scan-beam {
+            position: fixed; left: 0; right: 0; height: 3px; z-index: 9999; pointer-events: none;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), var(--accent-dim), var(--accent-glow), transparent);
+            animation: scanMove 6s linear infinite;
+            opacity: 0.5;
         }
 
         /* ===== NAV ===== */
         nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 1.8rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.4s ease;
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid transparent;
+            transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
         }
         nav.scrolled {
-            background: rgba(0,0,0,0.92);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,106,0,0.12);
-            padding: 1.2rem 3rem;
+            background: rgba(5,5,7,0.92); backdrop-filter: var(--panel-blur);
+            border-bottom: 1px solid var(--border-panel);
         }
-
+        .nav-brand {
+            display: flex; align-items: center; gap: 12px;
+        }
         .nav-logo {
-            font-family: var(--mono);
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.35em;
-            color: var(--accent);
-            text-shadow: 0 0 20px var(--accent-dim), 0 1px 6px rgba(0,0,0,0.5);
+            font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+            letter-spacing: 0.5em; color: var(--accent);
+            text-shadow: 0 0 30px var(--accent-dim);
         }
-
+        .nav-ver {
+            font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.15em;
+            border: 1px solid var(--border); padding: 2px 8px;
+        }
+        .nav-status {
+            font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.2em; text-transform: uppercase;
+        }
+        .nav-status .dot {
+            display: inline-block; width: 5px; height: 5px; background: var(--accent);
+            border-radius: 50%; margin-right: 6px; animation: blink 2s infinite;
+            box-shadow: 0 0 8px var(--accent);
+        }
         .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
+            display: flex; gap: 2.5rem; list-style: none;
         }
         .nav-links a {
-            color: var(--text-dim);
-            font-size: 0.7rem;
-            font-weight: 400;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+            color: var(--text-dim); font-family: var(--mono); font-size: 0.55rem;
+            letter-spacing: 0.25em; text-transform: uppercase; padding: 4px 0;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+            background: var(--accent); transition: width 0.3s;
         }
         .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
 
-        .nav-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 5px;
-        }
-        .nav-toggle span {
-            display: block;
-            width: 22px;
-            height: 1px;
-            background: var(--accent);
-            transition: all 0.3s ease;
-        }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+        .nav-toggle span { display: block; width: 22px; height: 1px; background: var(--accent); transition: all 0.3s; }
 
         /* ===== HERO ===== */
         .hero {
-            position: relative;
-            height: 100vh;
-            min-height: 700px;
-            display: flex;
-            align-items: flex-end;
+            position: relative; height: 100vh; min-height: 700px;
+            display: flex; align-items: center; justify-content: center;
             overflow: hidden;
         }
-        @media (max-width: 900px) {
-            .hero { min-height: 100svh; }
+        .hero-video-wrap {
+            position: absolute; inset: 0; z-index: 1;
         }
-
-        .hero-image {
-            position: absolute;
-            inset: 0;
+        .hero-video-wrap video {
+            width: 100%; height: 100%; object-fit: cover; object-position: center top;
+            opacity: 0.2; filter: saturate(0.3);
         }
-        .hero-image video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            will-change: transform;
-        }
-        @media (max-width: 900px) and (orientation: portrait) {
-            .hero-image video {
-                object-fit: cover;
-                object-position: center top;
-                background: #000;
-            }
-        }
-        .hero-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-            will-change: transform;
-        }
-        .hero-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
+        .hero-video-wrap::after {
+            content: ''; position: absolute; inset: 0;
             background:
-                linear-gradient(0deg, #000 0%, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.05) 55%, rgba(0,0,0,0.5) 85%, rgba(0,0,0,0.8) 100%),
-                linear-gradient(180deg, transparent 60%, rgba(255,106,0,0.03) 100%);
-            z-index: 1;
+                linear-gradient(180deg, var(--bg) 0%, rgba(5,5,7,0.5) 25%, rgba(5,5,7,0.3) 50%, rgba(5,5,7,0.6) 75%, var(--bg) 100%),
+                radial-gradient(ellipse at center, transparent 20%, var(--bg) 75%);
         }
 
-        #particleCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            pointer-events: none;
-            opacity: 0.6;
-        }
+        .hero-content { position: relative; z-index: 3; text-align: center; padding: 0 2rem; }
 
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            padding: 0 5vw 6rem;
-            width: 100%;
+        .hero-glitch-container {
+            position: relative; display: inline-block; margin-bottom: 1rem;
         }
-
-        .hero-label {
-            font-size: 0.65rem;
-            font-weight: 400;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            animation: fadeUp 0.8s ease 0.2s forwards;
-            text-shadow: 0 1px 8px rgba(0,0,0,0.6);
-        }
-
         .hero-title {
-            font-size: clamp(4rem, 10vw, 9rem);
-            font-weight: 300;
-            letter-spacing: -0.03em;
-            line-height: 0.85;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            animation: fadeUp 0.8s ease 0.4s forwards;
+            font-family: var(--sans); font-size: clamp(5rem, 14vw, 13rem);
+            font-weight: 700; letter-spacing: 0.08em; color: var(--white);
+            line-height: 0.85; position: relative;
+            text-shadow: 0 0 80px var(--accent-dim), 0 0 160px rgba(255,106,0,0.08);
+        }
+        .hero-title-glitch {
+            position: absolute; inset: 0;
+            font-family: var(--sans); font-size: clamp(5rem, 14vw, 13rem);
+            font-weight: 700; letter-spacing: 0.08em; color: var(--accent);
+            line-height: 0.85; opacity: 0;
+        }
+        .hero-glitch-container:hover .hero-title-glitch {
+            animation: glitchShift 0.5s ease infinite;
+            opacity: 0.7;
         }
 
-        .hero-logo {
-            width: clamp(260px, 38vw, 480px);
-            height: auto;
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            animation: fadeUp 0.8s ease 0.4s forwards;
+        .hero-sub {
+            font-family: var(--mono); font-size: 0.6rem; color: var(--text-dim);
+            letter-spacing: 0.4em; text-transform: uppercase;
+            margin: 1.5rem 0 2.5rem;
+        }
+        .hero-sub span { color: var(--accent); }
+
+        .hero-cta {
+            display: inline-block; font-family: var(--mono); font-size: 0.6rem;
+            letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+            border: 1px solid var(--accent-line); padding: 14px 40px;
+            background: rgba(255,106,0,0.03); cursor: pointer;
+            transition: all 0.4s; animation: pulseGlow 4s ease infinite;
+        }
+        .hero-cta:hover {
+            background: rgba(255,106,0,0.1); border-color: var(--accent); color: var(--accent);
+            box-shadow: 0 0 40px var(--accent-dim);
         }
 
-        .hero-subtitle {
-            font-size: 0.95rem;
-            font-weight: 300;
-            color: rgba(255,255,255,0.75);
-            max-width: 440px;
-            line-height: 1.8;
-            opacity: 0;
-            animation: fadeUp 0.8s ease 0.6s forwards;
-            text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+        /* Floating HUD panels */
+        .hud-float {
+            position: absolute; z-index: 2; pointer-events: none;
+            border: 1px solid var(--border-panel); background: var(--bg-panel);
+            backdrop-filter: var(--panel-blur); padding: 14px 18px;
+            font-family: var(--mono); font-size: 0.5rem;
+            color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase;
         }
+        .hud-float .hf-head {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+        }
+        .hud-float .hf-dot {
+            width: 4px; height: 4px; background: var(--accent); display: inline-block;
+            margin-right: 6px; box-shadow: 0 0 6px var(--accent);
+        }
+        .hud-float .hf-lock {
+            width: 7px; height: 9px; border: 1px solid var(--text-muted); border-radius: 1px; position: relative;
+        }
+        .hud-float .hf-lock::before {
+            content: ''; position: absolute; top: -4px; left: 1px;
+            width: 3px; height: 4px; border: 1px solid var(--text-muted);
+            border-bottom: none; border-radius: 2px 2px 0 0;
+        }
+        .hud-float .hf-grid {
+            display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; margin-top: 6px;
+        }
+        .hud-float .hf-cell {
+            aspect-ratio: 1; border: 1px solid var(--border); background: rgba(255,106,0,0.02);
+        }
+        .hud-float .data-line {
+            margin-top: 4px; opacity: 0.6; white-space: nowrap; overflow: hidden;
+        }
+
+        .hero .hf1 { top: 12%; left: 4%; width: 190px; animation: float 9s ease-in-out infinite; }
+        .hero .hf2 { bottom: 18%; right: 4%; width: 210px; animation: float 11s ease-in-out 2s infinite; }
+        .hero .hf3 { top: 22%; right: 10%; width: 150px; animation: float 7s ease-in-out 1s infinite; }
+        .hero .hf4 { bottom: 30%; left: 8%; width: 130px; animation: float 8s ease-in-out 3s infinite; }
+
+        /* Data stream columns */
+        .data-stream {
+            position: absolute; z-index: 1; width: 10px; pointer-events: none;
+            overflow: hidden; opacity: 0.08;
+        }
+        .data-stream-inner {
+            font-family: var(--mono); font-size: 8px; color: var(--accent);
+            writing-mode: vertical-rl; white-space: nowrap; line-height: 10px;
+            animation: dataStream 20s linear infinite;
+        }
+        .hero .ds1 { left: 2%; top: 0; height: 100%; }
+        .hero .ds2 { right: 3%; top: 0; height: 100%; }
+        .hero .ds3 { left: 15%; top: 0; height: 100%; opacity: 0.04; }
+        .hero .ds4 { right: 18%; top: 0; height: 100%; opacity: 0.04; }
 
         /* ===== SECTIONS ===== */
-        section {
-            padding: 7rem 5vw;
-        }
+        section { padding: 8rem 2rem; position: relative; z-index: 1; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
 
-        .section-inner {
-            max-width: 1100px;
-            margin: 0 auto;
+        .section-code {
+            font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted);
+            letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.4rem;
         }
-
         .section-label {
-            font-family: var(--mono);
-            font-size: 0.6rem;
-            font-weight: 400;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-            text-shadow: 0 0 15px var(--accent-dim);
+            font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.35em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+            text-shadow: 0 0 20px var(--accent-dim);
         }
-        .section-label::before {
-            content: '// ';
-            opacity: 0.4;
-        }
-
+        .section-label::before { content: '> '; color: var(--text-muted); }
         .section-title {
-            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-            font-weight: 300;
-            letter-spacing: -0.02em;
-            color: var(--white);
-            margin-bottom: 3rem;
+            font-family: var(--sans); font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 300; letter-spacing: 0.06em; color: var(--white); margin-bottom: 1rem;
+        }
+        .section-line {
+            width: 60px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent);
+            margin: 1rem 0 2rem;
         }
 
         /* ===== BIO ===== */
-        .bio {
-            border-top: 1px solid var(--border);
-        }
-
-        .bio-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: start;
-        }
-
+        .bio { background: var(--bg-elevated); }
+        .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
         .bio-text p {
-            color: var(--text-dim);
-            font-size: 0.92rem;
-            margin-bottom: 1.3rem;
-            line-height: 1.8;
+            font-family: var(--sans); font-size: 0.85rem; font-weight: 300;
+            line-height: 2; color: var(--text); margin-bottom: 1.5rem;
         }
-        .bio-text p:first-of-type {
-            font-size: 1.05rem;
-            color: var(--text);
-        }
-
         .bio-stats {
-            display: flex;
-            gap: 3rem;
-            margin-top: 2.5rem;
-            padding-top: 2.5rem;
+            display: flex; gap: 3rem; margin-top: 2rem; padding-top: 1.5rem;
             border-top: 1px solid var(--border);
         }
+        .stat-val { font-family: var(--sans); font-size: 2.5rem; font-weight: 300; color: var(--accent); text-shadow: 0 0 25px var(--accent-dim); }
+        .stat-lbl { font-family: var(--mono); font-size: 0.5rem; color: var(--text-dim); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.25rem; }
 
-        .stat-value {
-            font-family: var(--mono);
-            font-size: 2rem;
-            font-weight: 400;
-            color: var(--accent);
-            line-height: 1;
-            text-shadow: 0 0 20px var(--accent-dim);
+        .bio-visual {
+            position: relative; border: 1px solid var(--border-panel); overflow: hidden;
         }
-        .stat-label {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-top: 0.4rem;
+        .bio-visual::before {
+            content: 'IMG_SCAN // CENKK.SYS'; position: absolute; top: 12px; left: 14px;
+            font-family: var(--mono); font-size: 0.45rem; color: var(--accent-dim);
+            letter-spacing: 0.2em; z-index: 2; text-transform: uppercase;
         }
+        .bio-visual::after {
+            content: ''; position: absolute; inset: 0; border: 1px solid var(--accent-line);
+            pointer-events: none; z-index: 1;
+        }
+        .bio-visual img {
+            display: block; width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); filter: saturate(0.8);
+        }
+        .bio-visual:hover img { transform: scale(1.04); filter: saturate(1); }
 
-        .bio-image {
-            position: relative;
-            aspect-ratio: 3/4;
-            background: var(--bg-card);
-            overflow: hidden;
-        }
-
-        /* ===== MUSIC ===== */
+        /* ===== RELEASES ===== */
         .releases-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1px;
-            background: var(--border);
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem; margin-top: 2rem;
         }
-
         .release-card {
-            background: var(--bg);
-            padding: 0;
-            transition: background 0.3s ease;
-            overflow: hidden;
-        }
-        .release-card:hover {
-            background: var(--bg-elevated);
-        }
-
-        .release-artwork {
-            width: 100%;
-            aspect-ratio: 1;
-            overflow: hidden;
+            border: 1px solid var(--border-panel); background: var(--bg-panel);
+            backdrop-filter: blur(10px); overflow: hidden; transition: all 0.4s;
             position: relative;
         }
-        .release-artwork img {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        .release-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+            opacity: 0; transition: opacity 0.4s;
         }
-        .release-card:hover .release-artwork img {
-            transform: scale(1.03);
+        .release-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+        .release-card:hover::before { opacity: 1; }
+
+        .release-art {
+            aspect-ratio: 1; overflow: hidden; position: relative; background: var(--bg-elevated);
+        }
+        .release-art img {
+            display: block; width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .release-card:hover .release-art img { transform: scale(1.06); }
+        .release-art .art-fallback {
+            display: none; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--bg-elevated), rgba(255,106,0,0.05));
+            align-items: center; justify-content: center;
+            font-family: var(--mono); font-size: 0.6rem; color: var(--text-muted);
+            letter-spacing: 0.15em;
         }
 
-        .release-info {
-            padding: 1.2rem 1.5rem 1.5rem;
-        }
+        .release-info { padding: 1rem; }
+        .release-year { font-family: var(--mono); font-size: 0.45rem; color: var(--text-muted); letter-spacing: 0.15em; margin-bottom: 0.4rem; text-transform: uppercase; }
+        .release-name { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; color: var(--white); margin-bottom: 0.2rem; }
+        .release-label { font-family: var(--mono); font-size: 0.5rem; color: var(--text-dim); margin-bottom: 0.75rem; }
+        .release-links { display: flex; gap: 1rem; }
+        .release-links a { font-family: var(--mono); font-size: 0.5rem; color: var(--accent); letter-spacing: 0.1em; opacity: 0.7; transition: opacity 0.3s; }
+        .release-links a:hover { opacity: 1; color: var(--accent); }
 
-        .release-year {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.5rem;
-            opacity: 0.7;
+        .platforms-row {
+            margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);
+            display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
         }
-
-        .release-title {
-            font-size: 1.1rem;
-            font-weight: 400;
-            color: var(--white);
-            margin-bottom: 0.2rem;
+        .plat-label { font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.25em; text-transform: uppercase; }
+        .plat-link {
+            font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim);
+            letter-spacing: 0.1em; padding: 6px 16px; border: 1px solid var(--border);
+            transition: all 0.3s;
         }
-
-        .release-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 0.75rem;
-        }
-
-        .release-links {
-            display: flex;
-            gap: 1rem;
-        }
-        .release-links a {
-            font-family: var(--mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            transition: color 0.3s ease;
-        }
-        .release-links a:hover {
-            color: var(--accent);
-        }
-
-        .music-platforms {
-            margin-top: 3rem;
-            padding-top: 2.5rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            align-items: center;
-        }
-
-        .platform-label {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-right: 0.5rem;
-            opacity: 0.6;
-        }
-
-        .platform-link {
-            font-size: 0.72rem;
-            font-weight: 400;
-            color: var(--text-dim);
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-        .platform-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
+        .plat-link:hover { border-color: var(--accent-line); color: var(--accent); }
 
         /* ===== SHOWS ===== */
-        .shows {
-            position: relative;
-            border-top: 1px solid var(--border);
-            overflow: hidden;
+        .shows { position: relative; overflow: hidden; }
+        .shows-vid-bg { position: absolute; inset: 0; z-index: 0; }
+        .shows-vid-bg video { width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0.25; filter: saturate(0.3); }
+        .shows-vid-bg::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(5,5,7,0.8) 10%, rgba(5,5,7,0.8) 90%, var(--bg) 100%);
         }
-        .shows-video-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
+        .shows .section-inner { position: relative; z-index: 1; }
+
+        .shows-grp {
+            font-family: var(--mono); font-size: 0.6rem; font-weight: 500;
+            letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+            margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
         }
-        .shows-video-bg video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            opacity: 0.3;
-        }
-        .shows-video-bg::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, var(--bg) 0%, transparent 15%, transparent 85%, var(--bg) 100%);
-        }
-        .shows .section-inner {
-            position: relative;
-            z-index: 1;
+        .shows-yr {
+            font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted);
+            letter-spacing: 0.2em; margin: 1.5rem 0 0.75rem;
         }
 
-        .shows-group-label {
-            font-family: var(--mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-top: 2.5rem;
-            margin-bottom: 0.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--accent);
+        .show-row {
+            display: grid; grid-template-columns: 150px 1fr auto; gap: 2rem; align-items: center;
+            padding: 1rem 1.5rem; border: 1px solid var(--border); margin-bottom: 4px;
+            background: var(--bg-panel); backdrop-filter: blur(10px);
+            transition: all 0.3s; text-decoration: none; color: inherit;
         }
-        .shows-group-label:first-of-type {
-            margin-top: 0;
-        }
-        .shows-year-label {
-            font-family: var(--mono);
-            font-size: 0.55rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-top: 2rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .show-item {
-            display: grid;
-            grid-template-columns: 100px 1fr auto;
-            align-items: center;
-            gap: 1.5rem;
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .show-date {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            font-weight: 400;
-            line-height: 1.3;
-        }
-
-        .show-event {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 0.2rem;
-            line-height: 1.3;
-        }
-        .show-venue {
-            font-size: 0.92rem;
-            font-weight: 400;
-            color: var(--white);
-        }
-        .show-city {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 0.15rem;
-        }
-
-        .show-status {
-            font-size: 0.55rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            padding: 0.35rem 0.8rem;
+        a.show-row:hover { border-color: var(--border-hover); background: rgba(255,106,0,0.03); color: inherit; }
+        .show-date { font-family: var(--mono); font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.08em; }
+        .show-venue { font-family: var(--sans); font-size: 0.9rem; color: var(--white); font-weight: 400; }
+        .show-city { font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim); margin-top: 2px; }
+        .show-event { font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted); margin-top: 3px; letter-spacing: 0.03em; }
+        .show-tag {
+            font-family: var(--mono); font-size: 0.5rem; letter-spacing: 0.15em;
+            text-transform: uppercase; color: var(--text-muted); padding: 4px 12px;
             border: 1px solid var(--border);
-            color: var(--text-muted);
-            white-space: nowrap;
         }
-        .show-status.upcoming {
-            border-color: var(--accent);
-            color: var(--accent);
-            text-shadow: 0 0 10px var(--accent-dim);
-        }
-        .show-status.sold-out {
-            border-color: var(--text-dim);
-            color: var(--text-dim);
-        }
+        .show-tag.up { color: var(--accent); border-color: var(--accent-line); background: rgba(255,106,0,0.05); }
+        .show-tag.so { color: #e44; border-color: rgba(238,68,68,0.2); }
 
-        a.show-item {
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
+        .shows-ra {
+            display: inline-block; margin-top: 2rem; font-family: var(--mono); font-size: 0.6rem;
+            color: var(--accent); letter-spacing: 0.1em; border-bottom: 1px solid var(--accent-line);
+            padding-bottom: 2px; transition: border-color 0.3s;
         }
-        a.show-item:hover {
-            background: var(--bg-elevated);
-        }
-        a.show-item:hover .show-status.upcoming {
-            background: var(--accent);
-            color: var(--bg);
-            box-shadow: 0 0 15px var(--accent-dim);
-        }
-
+        .shows-ra:hover { border-color: var(--accent); color: var(--accent); }
         .shows-note {
-            margin-top: 2rem;
-            font-size: 0.8rem;
-            color: var(--text-muted);
+            font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim);
+            margin-top: 2rem; padding: 1rem 1.5rem; border: 1px solid var(--border); background: var(--bg-panel);
         }
-        .shows-ra-link {
-            display: inline-block;
-            margin-top: 1.5rem;
-            font-size: 0.7rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.2rem;
-            transition: color 0.3s, border-color 0.3s;
-        }
-        .shows-ra-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
+        .shows-note a { color: var(--accent); }
 
-        /* ===== GALLERY (Horizontal Filmstrip) ===== */
-        #gallery {
-            padding-bottom: 4rem;
-        }
-        #gallery .section-inner {
-            max-width: none;
-            padding: 0 5vw;
-        }
-        .gallery-scroll-wrapper {
-            position: relative;
-            margin: 0 -5vw;
-            overflow: hidden;
-        }
-        .gallery-grid {
-            display: flex;
-            gap: 3px;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            padding: 0 5vw;
-            cursor: grab;
-        }
-        .gallery-grid:active {
-            cursor: grabbing;
-        }
-        .gallery-grid::-webkit-scrollbar { display: none; }
-
+        /* ===== GALLERY ===== */
+        .gallery-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 2rem -2rem 0; padding: 0 2rem; scrollbar-width: none; }
+        .gallery-scroll::-webkit-scrollbar { display: none; }
+        .gallery-flex { display: flex; gap: 1rem; }
         .gallery-item {
-            position: relative;
-            flex: 0 0 auto;
-            height: 55vh;
-            min-height: 350px;
-            max-height: 600px;
-            background: var(--bg-card);
-            overflow: hidden;
-            cursor: pointer;
+            flex: 0 0 320px; height: 480px; border: 1px solid var(--border-panel);
+            overflow: hidden; position: relative; cursor: pointer;
         }
-        .gallery-item img,
-        .gallery-item video {
-            height: 100%;
-            width: auto;
-            min-width: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        .gallery-item::before {
+            content: ''; position: absolute; inset: 0; border: 1px solid var(--accent-line);
+            z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.3s;
         }
-        .gallery-item:hover img,
-        .gallery-item:hover video {
-            transform: scale(1.05);
+        .gallery-item:hover::before { opacity: 1; }
+        .gallery-item img {
+            display: block; width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); filter: saturate(0.7);
         }
-        .gallery-item.tall {
-            aspect-ratio: 3/4;
-        }
-        .gallery-item.wide {
-            aspect-ratio: 16/9;
-        }
-        .gallery-item:not(.tall):not(.wide) {
-            aspect-ratio: 1;
-        }
-        .gallery-nav {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1.5rem;
-            padding: 0 5vw;
-        }
+        .gallery-item:hover img { transform: scale(1.06); filter: saturate(1); }
+        .gallery-nav { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
         .gallery-nav button {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--border);
-            background: none;
-            color: var(--text-dim);
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: var(--font);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 44px; height: 44px; border: 1px solid var(--border-panel);
+            background: var(--bg-panel); color: var(--text-dim); font-size: 1.3rem;
+            cursor: pointer; transition: all 0.3s; font-family: var(--mono);
         }
-        .gallery-nav button:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        /* ===== LIGHTBOX ===== */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 200;
-            background: rgba(0,0,0,0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            align-items: center;
-            justify-content: center;
-        }
-        .lightbox.active {
-            display: flex;
-        }
-        .lightbox-img {
-            max-width: 85vw;
-            max-height: 85vh;
-            object-fit: contain;
-            opacity: 0;
-            transform: scale(0.95);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            border: none;
-            width: auto;
-            height: auto;
-        }
-        .lightbox.active .lightbox-img {
-            opacity: 1;
-            transform: scale(1);
-        }
-        .lightbox-close {
-            position: absolute;
-            top: 1.5rem;
-            right: 2rem;
-            font-size: 1.5rem;
-            color: var(--text-dim);
-            cursor: pointer;
-            z-index: 201;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: color 0.3s;
-            background: none;
-            border: none;
-            font-family: var(--font);
-        }
-        .lightbox-close:hover { color: var(--white); }
-        .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.5rem;
-            color: var(--text-dim);
-            cursor: pointer;
-            z-index: 201;
-            width: 50px;
-            height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: color 0.3s;
-            background: none;
-            border: none;
-            font-family: var(--font);
-        }
-        .lightbox-nav:hover { color: var(--white); }
-        .lightbox-prev { left: 1rem; }
-        .lightbox-next { right: 1rem; }
-        .lightbox-counter {
-            position: absolute;
-            bottom: 1.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: var(--mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.2em;
-            color: var(--accent);
-            opacity: 0.6;
-        }
+        .gallery-nav button:hover { border-color: var(--accent-line); color: var(--accent); }
 
         /* ===== PRESS ===== */
-        .press {
-            border-top: 1px solid var(--border);
-        }
-
-        .press-quotes {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1px;
-            background: var(--border);
-            margin-bottom: 4rem;
-        }
-
+        .press { background: var(--bg-elevated); }
+        .quotes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin: 2rem 0 3rem; }
         .quote-card {
-            background: var(--bg);
-            padding: 2.5rem;
+            border: 1px solid var(--border-panel); background: var(--bg-panel);
+            padding: 2rem; position: relative;
         }
-
+        .quote-card::before {
+            content: '\201C'; font-family: var(--sans); font-size: 4rem;
+            color: var(--accent-dim); position: absolute; top: 5px; left: 14px; line-height: 1;
+        }
         .quote-text {
-            font-size: 0.95rem;
-            font-weight: 300;
-            font-style: italic;
-            color: var(--text);
-            line-height: 1.8;
-            margin-bottom: 1.2rem;
+            font-family: var(--sans); font-size: 0.85rem; font-weight: 300;
+            font-style: italic; line-height: 1.9; color: var(--text);
+            margin-bottom: 1rem; padding-top: 1.2rem;
         }
+        .quote-src { font-family: var(--mono); font-size: 0.5rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; }
 
-        .quote-source {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            opacity: 0.7;
+        .feat-list { display: flex; flex-direction: column; gap: 4px; margin-top: 2rem; }
+        .feat-list h3 {
+            font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim);
+            letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 0.75rem;
         }
+        .feat-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.75rem 1.2rem; border: 1px solid var(--border); background: var(--bg-panel);
+            transition: all 0.3s;
+        }
+        .feat-item:hover { border-color: var(--border-hover); background: rgba(255,106,0,0.03); }
+        .feat-item .outlet { font-family: var(--sans); font-size: 0.8rem; color: var(--white); }
+        .feat-item .type { font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; }
 
-        .press-features {
-            margin-bottom: 3rem;
+        .epk-btn {
+            display: inline-flex; align-items: center; gap: 1rem; margin-top: 2rem;
+            padding: 12px 28px; border: 1px solid var(--accent-line); color: var(--accent);
+            font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em;
+            text-transform: uppercase; transition: all 0.3s;
         }
-        .press-features h3 {
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-list {
-            display: grid;
-            gap: 1px;
-            background: var(--border);
-        }
-        .feature-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 1.5rem;
-            background: var(--bg);
-            transition: background 0.3s ease;
-        }
-        .feature-item:hover {
-            background: var(--bg-elevated);
-        }
-        .feature-item .outlet {
-            font-size: 0.85rem;
-            font-weight: 400;
-            color: var(--text);
-        }
-        .feature-item .type {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--accent);
-            opacity: 0.6;
-        }
-
-        .epk-download {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.85rem 2rem;
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            font-family: var(--mono);
-            font-size: 0.65rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        .epk-download:hover {
-            background: var(--accent);
-            color: var(--bg);
-            box-shadow: 0 0 20px var(--accent-dim);
-        }
+        .epk-btn:hover { background: rgba(255,106,0,0.08); border-color: var(--accent); color: var(--accent); }
 
         /* ===== CONTACT ===== */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            background: var(--border);
+        .contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin: 2rem 0; }
+        .contact-card {
+            border: 1px solid var(--border-panel); background: var(--bg-panel); padding: 2rem;
+            position: relative;
         }
+        .contact-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+        }
+        .contact-card h3 { font-family: var(--sans); font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.4rem; }
+        .contact-role { font-family: var(--mono); font-size: 0.5rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+        .contact-link { margin-bottom: 0.4rem; }
+        .contact-link a { font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim); }
+        .contact-link a:hover { color: var(--accent); }
 
-        .contact-block {
-            padding: 2.5rem;
-            background: var(--bg);
+        .social-row {
+            display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 3rem;
+            padding-top: 2rem; border-top: 1px solid var(--border);
         }
-        .contact-block h3 {
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--white);
-            margin-bottom: 0.3rem;
+        .soc-link {
+            font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim);
+            letter-spacing: 0.1em; padding: 6px 16px; border: 1px solid var(--border);
+            transition: all 0.3s;
         }
-        .contact-role {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 1.2rem;
-            opacity: 0.6;
-        }
-        .contact-detail {
-            font-size: 0.82rem;
-            color: var(--text-dim);
-            margin-bottom: 0.4rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 3rem;
-            padding-top: 2.5rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .social-link {
-            font-size: 0.62rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            transition: color 0.3s ease;
-        }
-        .social-link:hover {
-            color: var(--accent);
-        }
+        .soc-link:hover { border-color: var(--accent-line); color: var(--accent); }
 
         /* ===== FOOTER ===== */
         footer {
-            padding: 2.5rem 5vw;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid var(--border);
+            padding: 2rem 2.5rem 4rem; display: flex; justify-content: space-between;
+            border-top: 1px solid var(--border); font-family: var(--mono);
+            font-size: 0.5rem; color: var(--text-muted); letter-spacing: 0.15em;
+            text-transform: uppercase; position: relative; z-index: 1;
         }
-        .footer-left {
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.3em;
-            color: var(--accent);
-            opacity: 0.6;
-        }
-        .footer-right {
-            font-size: 0.62rem;
-            color: var(--text-muted);
-            letter-spacing: 0.08em;
-        }
+        .foot-brand { color: var(--accent-dim); }
 
-        /* ===== STICKY MUSIC PLAYER ===== */
-        .music-player {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 150;
-            background: rgba(10,10,10,0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(255,106,0,0.15);
-            padding: 0;
-            transform: translateY(100%);
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            align-items: center;
+        /* ===== HUD BAR ===== */
+        .hud-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+            background: rgba(5,5,7,0.95); backdrop-filter: var(--panel-blur);
+            border-top: 1px solid var(--border-panel); padding: 8px 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted);
+            letter-spacing: 0.12em; text-transform: uppercase;
         }
-        .music-player.visible {
-            transform: translateY(0);
-        }
-        .music-player-inner {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            width: 100%;
-            padding: 0 1.5rem;
-            height: 56px;
-        }
-        .music-player-toggle {
-            background: none;
-            border: none;
-            color: var(--accent);
-            cursor: pointer;
-            font-size: 1.2rem;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: opacity 0.3s;
-        }
-        .music-player-toggle:hover { opacity: 0.7; }
-        .music-player-info {
-            flex-shrink: 0;
-            min-width: 0;
-        }
-        .music-player-title {
-            font-size: 0.7rem;
-            font-weight: 400;
-            color: var(--white);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 200px;
-        }
-        .music-player-artist {
-            font-size: 0.58rem;
-            color: var(--text-muted);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-        .music-player-waveform {
-            flex: 1;
-            height: 32px;
-            min-width: 0;
-        }
-        .music-player-waveform canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-        .music-player-time {
-            font-family: var(--mono);
-            font-size: 0.58rem;
-            color: var(--accent);
-            font-variant-numeric: tabular-nums;
-            flex-shrink: 0;
-            letter-spacing: 0.05em;
-            opacity: 0.7;
-        }
-        .music-player-tracks {
-            display: flex;
-            gap: 0.3rem;
-            flex-shrink: 0;
-        }
-        .music-player-track-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 0.85rem;
-            padding: 4px;
-            transition: color 0.3s;
-        }
-        .music-player-track-btn:hover { color: var(--accent); }
-        .music-player-close {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1rem;
-            padding: 4px;
-            margin-left: 0.5rem;
-            flex-shrink: 0;
-            transition: color 0.3s;
-        }
-        .music-player-close:hover { color: var(--white); }
+        .hud-left { display: flex; align-items: center; gap: 16px; }
+        .hud-barcode { font-size: 1.1rem; letter-spacing: -0.05em; color: var(--text-dim); }
+        .hud-time { font-size: 0.75rem; color: var(--text-dim); font-weight: 500; }
+        .hud-mid { display: flex; align-items: center; gap: 8px; }
+        .hud-icon { width: 14px; height: 14px; border: 1px solid var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 0.4rem; }
+        .hud-right { display: flex; align-items: center; gap: 3px; }
+        .hud-block { width: 5px; height: 12px; background: var(--accent); opacity: 0.6; }
+        .hud-block.dim { opacity: 0.12; }
 
-        /* ===== CYBERPUNK EFFECTS ===== */
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: 4;
-            pointer-events: none;
-            background: repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 2px,
-                rgba(0,0,0,0.03) 2px,
-                rgba(0,0,0,0.03) 4px
-            );
-            opacity: 0.5;
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.96);
+            display: none; align-items: center; justify-content: center;
         }
-        .bio-image::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--accent);
-            box-shadow: 0 0 15px var(--accent-dim), 0 0 30px var(--accent-glow);
-        }
-        .bio-image {
-            position: relative;
-            border: 1px solid rgba(255,106,0,0.1);
-        }
-        .quote-card {
-            border-left: 2px solid var(--accent);
-        }
-        .contact-block {
-            border-top: 2px solid transparent;
-            transition: border-color 0.3s;
-        }
-        .contact-block:hover {
-            border-top-color: var(--accent);
-        }
-
-        /* ===== ANIMATIONS ===== */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        /* Staggered children */
-        .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0s; }
-        .reveal-stagger > .reveal:nth-child(2) { transition-delay: 0.08s; }
-        .reveal-stagger > .reveal:nth-child(3) { transition-delay: 0.16s; }
-        .reveal-stagger > .reveal:nth-child(4) { transition-delay: 0.24s; }
-        .reveal-stagger > .reveal:nth-child(5) { transition-delay: 0.32s; }
-        .reveal-stagger > .reveal:nth-child(6) { transition-delay: 0.40s; }
-        .reveal-stagger > .reveal:nth-child(7) { transition-delay: 0.48s; }
-        .reveal-stagger > .reveal:nth-child(8) { transition-delay: 0.56s; }
-
-        /* Parallax utility */
-        .parallax-slow { will-change: transform; }
+        .lightbox.open { display: flex; }
+        .lb-close { position: absolute; top: 2rem; right: 2rem; font-size: 2rem; color: var(--text-dim); background: none; border: none; cursor: pointer; font-family: var(--mono); }
+        .lb-close:hover { color: var(--accent); }
+        .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 2.5rem; color: var(--text-dim); background: none; border: none; cursor: pointer; padding: 1rem; font-family: var(--mono); }
+        .lb-nav:hover { color: var(--accent); }
+        .lb-prev { left: 1rem; }
+        .lb-next { right: 1rem; }
+        .lb-img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+        .lb-counter { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 0.55rem; color: var(--text-muted); letter-spacing: 0.2em; }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 900px) {
-            nav { padding: 1.2rem 1.5rem; }
-            nav.scrolled { padding: 1rem 1.5rem; }
-            .nav-links { display: none; }
-            .nav-links.open {
-                display: flex;
-                flex-direction: column;
-                position: fixed;
-                inset: 0;
-                background: rgba(0,0,0,0.97);
-                backdrop-filter: blur(20px);
-                justify-content: center;
-                align-items: center;
-                gap: 2rem;
-                z-index: 99;
-            }
-            .nav-links.open a {
-                font-size: 1rem;
-                color: var(--white);
-            }
-            .nav-toggle { display: flex; z-index: 101; }
-
-            section { padding: 4.5rem 1.5rem; }
-            .hero-content { padding: 0 1.5rem 4rem; }
-            .bio-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .bio-image { max-height: 500px; }
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; position: fixed; inset: 0; background: rgba(5,5,7,0.98); flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; z-index: 1001; }
+            .nav-links.open { display: flex; }
+            .nav-links a { font-size: 0.75rem; }
+            .nav-toggle { display: flex; }
+            .nav-status, .nav-ver { display: none; }
+            .hero .hud-float { display: none; }
+            .hero .data-stream { display: none; }
+            .bio-grid { grid-template-columns: 1fr; }
+            .bio-visual { max-height: 500px; }
             .releases-grid { grid-template-columns: repeat(2, 1fr); }
-            .show-item { grid-template-columns: 90px 1fr; gap: 1rem; }
-            .show-status { display: none; }
-            .gallery-item { height: 40vh; min-height: 250px; }
-            .press-quotes { grid-template-columns: 1fr; }
+            .show-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1rem; }
+            .show-tag { justify-self: start; }
+            .quotes-grid { grid-template-columns: 1fr; }
             .contact-grid { grid-template-columns: 1fr; }
-            footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+            .gallery-item { flex: 0 0 260px; height: 400px; }
+            .hud-bar .hud-mid { display: none; }
         }
-
-        @media (max-width: 480px) {
-            .hero-title { font-size: 3rem; }
-            .releases-grid { grid-template-columns: 1fr; }
-            .bio-stats { flex-direction: column; gap: 1.5rem; }
-            .social-links { flex-wrap: wrap; }
-            .lightbox-img { max-width: 95vw; max-height: 80vh; }
-            .lightbox-nav { width: 40px; height: 60px; font-size: 1.2rem; }
-            .lightbox-prev { left: 0.3rem; }
-            .lightbox-next { right: 0.3rem; }
-            .gallery-item { height: 35vh; min-height: 220px; }
-            .music-player-waveform { display: none; }
-            .music-player-title { max-width: 120px; }
+        @media (max-width: 600px) {
+            .releases-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+            .release-info { padding: 0.75rem; }
+            .release-name { font-size: 0.75rem; }
+            section { padding: 5rem 1.5rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- 3D Background -->
+    <canvas id="three-bg"></canvas>
+
+    <!-- Overlays -->
+    <div class="overlay-scanlines"></div>
+    <div class="overlay-noise"></div>
+    <div class="scan-beam"></div>
+
     <!-- Nav -->
     <nav id="navbar">
-        <a href="#hero" class="nav-logo">CENKK</a>
+        <div class="nav-brand">
+            <span class="nav-logo">CENKK</span>
+            <span class="nav-ver">V.26</span>
+        </div>
+        <div class="nav-status"><span class="dot"></span>SYSTEM ACTIVE</div>
         <ul class="nav-links" id="navLinks">
             <li><a href="#bio" onclick="closeNav()">Bio</a></li>
             <li><a href="#music" onclick="closeNav()">Music</a></li>
@@ -1193,60 +640,77 @@
             <li><a href="#press" onclick="closeNav()">Press</a></li>
             <li><a href="#contact" onclick="closeNav()">Contact</a></li>
         </ul>
-        <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <div class="nav-toggle" onclick="toggleNav()"><span></span><span></span><span></span></div>
     </nav>
 
     <!-- Hero -->
     <section class="hero" id="hero">
-        <div class="hero-image">
+        <div class="hero-video-wrap">
             <video autoplay muted loop playsinline preload="auto" id="heroVideo" poster="photo-dystopian-city.jpg">
                 <source src="cenkk-video-1.mp4" type="video/mp4">
             </video>
         </div>
-        <canvas id="particleCanvas"></canvas>
+
+        <!-- Data Streams -->
+        <div class="data-stream ds1"><div class="data-stream-inner" id="ds1"></div></div>
+        <div class="data-stream ds2"><div class="data-stream-inner" id="ds2"></div></div>
+        <div class="data-stream ds3"><div class="data-stream-inner" id="ds3"></div></div>
+        <div class="data-stream ds4"><div class="data-stream-inner" id="ds4"></div></div>
+
+        <!-- Floating HUD Panels -->
+        <div class="hud-float hf1">
+            <div class="hf-head"><span><span class="hf-dot"></span>Sector_A/1</span><div class="hf-lock"></div></div>
+            <div class="data-line" id="typeLine1"></div>
+            <div class="hf-grid"><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div></div>
+        </div>
+        <div class="hud-float hf2">
+            <div class="hf-head"><span><span class="hf-dot"></span>Archive_09</span><div class="hf-lock"></div></div>
+            <div class="data-line" id="typeLine2"></div>
+            <div class="hf-grid"><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div><div class="hf-cell"></div></div>
+        </div>
+        <div class="hud-float hf3">
+            <div class="hf-head"><span><span class="hf-dot"></span>Freq_Data</span></div>
+            <div class="data-line" id="typeLine3"></div>
+            <div class="data-line" id="typeLine4"></div>
+        </div>
+        <div class="hud-float hf4">
+            <div class="hf-head"><span><span class="hf-dot"></span>Signal</span></div>
+            <div class="data-line" id="typeLine5"></div>
+        </div>
+
         <div class="hero-content">
+            <div class="hero-glitch-container">
+                <h1 class="hero-title">CENKK</h1>
+                <div class="hero-title-glitch" aria-hidden="true">CENKK</div>
+            </div>
+            <div class="hero-sub">Producer <span>&middot;</span> DJ</div>
+            <a href="#music" class="hero-cta">Enter System</a>
         </div>
     </section>
 
     <!-- Bio -->
     <section class="bio" id="bio">
         <div class="section-inner">
+            <div class="section-header reveal">
+                <div class="section-code">Section_01 // Identity</div>
+                <div class="section-label">About</div>
+                <h2 class="section-title">The Story</h2>
+                <div class="section-line"></div>
+            </div>
             <div class="bio-grid">
                 <div class="bio-text reveal">
-                    <div class="section-label">About</div>
-                    <h2 class="section-title">The Story</h2>
-                    <p>
-                        CENKK is a multidisciplinary electronic artist blending classical training with contemporary club culture. A countertenor trained in opera and classical composition at the Guildhall School of Music &amp; Drama, he integrates precise vocal technique into emotionally charged, atmospheric electronic productions.
-                    </p>
-                    <p>
-                        His distinctive sound has earned support from leading figures in electronic music including Solomun, Adriatique, CamelPhat, BLOND:ISH, and Innellea. Following a standout collaborative release with Henri Bergmann, CENKK is set to release new music on When Stars Align, Simulate, and Kinetika, alongside previous releases on respected labels such as Multinotes, Borders of Light, and Automatik.
-                    </p>
-                    <p>
-                        As a live performer, CENKK continues to build a strong international presence with upcoming shows at Village Underground (Fabric) in London, Floyd at Space Miami, Ritter Butzke in Berlin, and E1 London, showcasing his emotionally immersive and vocally driven performances.
-                    </p>
-                    <p>
-                        Beyond music, CENKK's artistic practice extends into visual and cinematic work. He appeared in the award-winning German short film Icebergs, reinforcing his cross-disciplinary creative identity.
-                    </p>
-                    <p>
-                        Combining classical discipline with forward-thinking electronic production, CENKK offers a singular artistic profile positioned at the intersection of club culture, contemporary art, and fashion.
-                    </p>
+                    <p>CENKK is a multidisciplinary electronic artist blending classical training with contemporary club culture. A countertenor trained in opera and classical composition at the Guildhall School of Music &amp; Drama, he integrates precise vocal technique into emotionally charged, atmospheric electronic productions.</p>
+                    <p>His distinctive sound has earned support from leading figures in electronic music including Solomun, Adriatique, CamelPhat, BLOND:ISH, and Innellea. Following a standout collaborative release with Henri Bergmann, CENKK is set to release new music on When Stars Align, Simulate, and Kinetika, alongside previous releases on respected labels such as Multinotes, Borders of Light, and Automatik.</p>
+                    <p>As a live performer, CENKK continues to build a strong international presence with upcoming shows at Village Underground (Fabric) in London, Floyd at Space Miami, Ritter Butzke in Berlin, and E1 London, showcasing his emotionally immersive and vocally driven performances.</p>
+                    <p>Beyond music, CENKK's artistic practice extends into visual and cinematic work. He appeared in the award-winning German short film Icebergs, reinforcing his cross-disciplinary creative identity.</p>
+                    <p>Combining classical discipline with forward-thinking electronic production, CENKK offers a singular artistic profile positioned at the intersection of club culture, contemporary art, and fashion.</p>
                     <div class="bio-stats">
-                        <div class="stat-item">
-                            <div class="stat-value">6+</div>
-                            <div class="stat-label">Labels</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-value">16</div>
-                            <div class="stat-label">Releases</div>
-                        </div>
+                        <div><div class="stat-val">6+</div><div class="stat-lbl">Labels</div></div>
+                        <div><div class="stat-val">16</div><div class="stat-lbl">Releases</div></div>
                     </div>
                 </div>
-                <div class="bio-image reveal">
-                    <img src="photo-mesh-jacket.jpg" alt="CENKK portrait — cyberpunk aesthetic">
+                <div class="bio-visual reveal">
+                    <img src="photo-mesh-jacket.jpg" alt="CENKK portrait">
                 </div>
             </div>
         </div>
@@ -1255,567 +719,131 @@
     <!-- Music -->
     <section id="music">
         <div class="section-inner">
-            <div class="section-label reveal">Discography</div>
-            <h2 class="section-title reveal">Selected Releases</h2>
+            <div class="section-header reveal">
+                <div class="section-code">Section_02 // Discography</div>
+                <div class="section-label">Releases</div>
+                <h2 class="section-title">Selected Works</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="releases-grid">
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/7c943dee-428a-4090-b172-5082a758c4fd.jpg" alt="Freaky People / In Rio" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Dec 2025</div><h3 class="release-name">Freaky People / In Rio</h3><div class="release-label">Moodyverse</div><div class="release-links"><a href="https://www.beatport.com/release/freaky-people/5631666" target="_blank">Beatport</a><a href="https://open.spotify.com/album/4oZXvj1VXOZ2fTKfRk4tpJ" target="_blank">Spotify</a></div></div></div>
 
-            <div class="releases-grid reveal-stagger">
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/7c943dee-428a-4090-b172-5082a758c4fd.jpg" alt="Freaky People / In Rio">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Dec 2025</div>
-                        <h3 class="release-title">Freaky People / In Rio</h3>
-                        <div class="release-label">Moodyverse</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/freaky-people/5631666" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/4oZXvj1VXOZ2fTKfRk4tpJ" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/ef8ac760-f4a1-4e80-ac3e-8904d5e0fdbc.jpg" alt="Get Together" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Sep 2025</div><h3 class="release-name">Get Together</h3><div class="release-label">Automatik &middot; w/ Henri Bergmann</div><div class="release-links"><a href="https://www.beatport.com/release/get-together/5312597" target="_blank">Beatport</a><a href="https://open.spotify.com/album/0jVG0suPDGpQnrKgdPgCKm" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/ef8ac760-f4a1-4e80-ac3e-8904d5e0fdbc.jpg" alt="Get Together">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Sep 2025</div>
-                        <h3 class="release-title">Get Together</h3>
-                        <div class="release-label">Automatik &middot; w/ Henri Bergmann</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/get-together/5312597" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/0jVG0suPDGpQnrKgdPgCKm" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/94ccf21d-ede4-4fcb-b8ea-b3f49fe08036.jpg" alt="Closer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">May 2025</div><h3 class="release-name">Closer (CENKK Rework)</h3><div class="release-label">Terranova &middot; Rework of soloiist</div><div class="release-links"><a href="https://www.beatport.com/release/closer/5033024" target="_blank">Beatport</a><a href="https://open.spotify.com/album/63yS13j6V64NOZEGYcRApA" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/94ccf21d-ede4-4fcb-b8ea-b3f49fe08036.jpg" alt="Closer">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">May 2025</div>
-                        <h3 class="release-title">Closer (CENKK Rework)</h3>
-                        <div class="release-label">Terranova &middot; Rework of soloiist</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/closer/5033024" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/63yS13j6V64NOZEGYcRApA" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/36ead7a4-d018-4bd6-8e6b-d5a549fca22f.jpg" alt="By My Side" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Aug 2024</div><h3 class="release-name">By My Side</h3><div class="release-label">Radikon</div><div class="release-links"><a href="https://www.beatport.com/release/nokta-ii-phase-2/4681049" target="_blank">Beatport</a><a href="https://open.spotify.com/album/0Ktswf9nySpFW2RxxBa7SP" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/36ead7a4-d018-4bd6-8e6b-d5a549fca22f.jpg" alt="By My Side">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Aug 2024</div>
-                        <h3 class="release-title">By My Side</h3>
-                        <div class="release-label">Radikon</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/nokta-ii-phase-2/4681049" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/0Ktswf9nySpFW2RxxBa7SP" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/01dc099a-2e1b-4f97-9c38-056d500bc68c.jpg" alt="The Beat" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Jun 2024</div><h3 class="release-name">The Beat</h3><div class="release-label">Multinotes &middot; VA &ldquo;All Night Long&rdquo;</div><div class="release-links"><a href="https://www.beatport.com/release/all-night-long/4578360" target="_blank">Beatport</a><a href="https://open.spotify.com/album/7qUCRIWy6yo3MaRKJUQPlc" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/01dc099a-2e1b-4f97-9c38-056d500bc68c.jpg" alt="The Beat">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Jun 2024</div>
-                        <h3 class="release-title">The Beat</h3>
-                        <div class="release-label">Multinotes &middot; VA &ldquo;All Night Long&rdquo;</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/all-night-long/4578360" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/7qUCRIWy6yo3MaRKJUQPlc" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/69bcb17c-5aa6-4112-ab78-967da92a25a7.jpg" alt="Paradise" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Jun 2024</div><h3 class="release-name">Paradise</h3><div class="release-label">Black Rose Recordings &middot; w/ Joone</div><div class="release-links"><a href="https://www.beatport.com/release/paradise/4524788" target="_blank">Beatport</a><a href="https://open.spotify.com/album/1nVh5woP9Bgn8COTWpoRTC" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/69bcb17c-5aa6-4112-ab78-967da92a25a7.jpg" alt="Paradise">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Jun 2024</div>
-                        <h3 class="release-title">Paradise</h3>
-                        <div class="release-label">Black Rose Recordings &middot; w/ Joone</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/paradise/4524788" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/1nVh5woP9Bgn8COTWpoRTC" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/936b337e-7f26-4e3b-a6da-195779d90840.jpg" alt="&amp;techno EP" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">May 2024</div><h3 class="release-name">&amp;techno EP</h3><div class="release-label">BAU_HAUS</div><div class="release-links"><a href="https://www.beatport.com/release/techno-ep/5141967" target="_blank">Beatport</a><a href="https://open.spotify.com/album/6z4JauedBfYmAeSe7ioTLu" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/936b337e-7f26-4e3b-a6da-195779d90840.jpg" alt="&amp;techno EP">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">May 2024</div>
-                        <h3 class="release-title">&amp;techno EP</h3>
-                        <div class="release-label">BAU_HAUS</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/techno-ep/5141967" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/6z4JauedBfYmAeSe7ioTLu" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/7a5f9e5c-c875-4a4d-adb5-71e7b8265d33.jpg" alt="Feel It / Want My Love" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Apr 2024</div><h3 class="release-name">Feel It / Want My Love</h3><div class="release-label">Automatik</div><div class="release-links"><a href="https://www.beatport.com/release/feel-it/4508621" target="_blank">Beatport</a><a href="https://open.spotify.com/album/71vvUoVuWA3mHpdnbhHY9b" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/7a5f9e5c-c875-4a4d-adb5-71e7b8265d33.jpg" alt="Feel It / Want My Love">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Apr 2024</div>
-                        <h3 class="release-title">Feel It / Want My Love</h3>
-                        <div class="release-label">Automatik</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/feel-it/4508621" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/71vvUoVuWA3mHpdnbhHY9b" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/1b437a9e-d36a-4234-a148-41baf86cfa43.jpg" alt="Solitude" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Sep 2023</div><h3 class="release-name">Solitude</h3><div class="release-label">Automatik &middot; VA &ldquo;Interstellar VA&rdquo;</div><div class="release-links"><a href="https://www.beatport.com/release/interstellar-va/4235950" target="_blank">Beatport</a><a href="https://open.spotify.com/album/6Vi9wdOn0zUUkSIknNkAsM" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/1b437a9e-d36a-4234-a148-41baf86cfa43.jpg" alt="Solitude">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Sep 2023</div>
-                        <h3 class="release-title">Solitude</h3>
-                        <div class="release-label">Automatik &middot; VA &ldquo;Interstellar VA&rdquo;</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/interstellar-va/4235950" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/6Vi9wdOn0zUUkSIknNkAsM" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/96f31e80-524b-4658-92bd-26264eec93d5.jpg" alt="Anomaly (CENKK Remix)" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Sep 2023</div><h3 class="release-name">Anomaly (CENKK Remix)</h3><div class="release-label">Awen Records</div><div class="release-links"><a href="https://www.beatport.com/release/anomaly/4240970" target="_blank">Beatport</a><a href="https://open.spotify.com/album/00FhUIGPbgcggR3FXEsmUc" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/96f31e80-524b-4658-92bd-26264eec93d5.jpg" alt="Anomaly (CENKK Remix)">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Sep 2023</div>
-                        <h3 class="release-title">Anomaly (CENKK Remix)</h3>
-                        <div class="release-label">Awen Records &middot; Remix of Uschowa &amp; He&icirc;k</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/anomaly/4240970" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/00FhUIGPbgcggR3FXEsmUc" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/2935ad4e-f42b-4c33-a793-a9de6c6eaf86.jpg" alt="Feelings" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Sep 2023</div><h3 class="release-name">Feelings</h3><div class="release-label">Multinotes</div><div class="release-links"><a href="https://www.beatport.com/track/feelings/18105437" target="_blank">Beatport</a><a href="https://open.spotify.com/album/48uYvLsWYeAKzmAAIRuq11" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/2935ad4e-f42b-4c33-a793-a9de6c6eaf86.jpg" alt="Feelings">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Sep 2023</div>
-                        <h3 class="release-title">Feelings</h3>
-                        <div class="release-label">Multinotes</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/track/feelings/18105437" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/48uYvLsWYeAKzmAAIRuq11" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/57e076c2-94d1-4ca4-9e87-d1cb2b365ce9.jpg" alt="Domine Dirige Nos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Jul 2023</div><h3 class="release-name">Domine Dirige Nos</h3><div class="release-label">Borders Of Light</div><div class="release-links"><a href="https://www.beatport.com/release/roundish-01/4188662" target="_blank">Beatport</a><a href="https://open.spotify.com/album/2Gry4lSpQTK9duxdxlUghe" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/57e076c2-94d1-4ca4-9e87-d1cb2b365ce9.jpg" alt="Domine Dirige Nos">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Jul 2023</div>
-                        <h3 class="release-title">Domine Dirige Nos</h3>
-                        <div class="release-label">Borders Of Light &middot; VA &ldquo;Roundish 01&rdquo;</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/roundish-01/4188662" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/2Gry4lSpQTK9duxdxlUghe" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/20a13b3e-8176-4168-a612-4d052e24e45e.jpg" alt="ANL" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Feb 2023</div><h3 class="release-name">ANL</h3><div class="release-label">DESSERT &middot; Remixes by Alican &amp; Joone</div><div class="release-links"><a href="https://www.beatport.com/release/anl/3999556" target="_blank">Beatport</a><a href="https://open.spotify.com/album/799KRWhpF4kO5uq4NzZcKE" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/20a13b3e-8176-4168-a612-4d052e24e45e.jpg" alt="ANL">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Feb 2023</div>
-                        <h3 class="release-title">ANL</h3>
-                        <div class="release-label">DESSERT &middot; Remixes by Alican &amp; Joone</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/anl/3999556" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/799KRWhpF4kO5uq4NzZcKE" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/46abfa68-6d10-4ead-83e4-eb5759dab2c3.jpg" alt="I Was Lost" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Apr 2022</div><h3 class="release-name">I Was Lost</h3><div class="release-label">Borders Of Light</div><div class="release-links"><a href="https://www.beatport.com/release/i-was-lost/3706066" target="_blank">Beatport</a><a href="https://open.spotify.com/album/4D6119Xtg1a4Ss0bSWxWcC" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/46abfa68-6d10-4ead-83e4-eb5759dab2c3.jpg" alt="I Was Lost">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Apr 2022</div>
-                        <h3 class="release-title">I Was Lost</h3>
-                        <div class="release-label">Borders Of Light &middot; Remixes by Nandu &amp; Toto Chiavetta</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/i-was-lost/3706066" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/4D6119Xtg1a4Ss0bSWxWcC" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://geo-media.beatport.com/image_size/1400x1400/f5e309b2-cd3c-4471-b3f5-1cd9b3014253.jpg" alt="Calling U" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">Nov 2021</div><h3 class="release-name">Calling U</h3><div class="release-label">OMENI</div><div class="release-links"><a href="https://www.beatport.com/release/calling-u/3540164" target="_blank">Beatport</a><a href="https://open.spotify.com/album/4rElZTPk0exVyjycC9Ojm5" target="_blank">Spotify</a></div></div></div>
 
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://geo-media.beatport.com/image_size/1400x1400/f5e309b2-cd3c-4471-b3f5-1cd9b3014253.jpg" alt="Calling U">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">Nov 2021</div>
-                        <h3 class="release-title">Calling U</h3>
-                        <div class="release-label">OMENI &middot; Remixes by Dogus Cihan</div>
-                        <div class="release-links">
-                            <a href="https://www.beatport.com/release/calling-u/3540164" target="_blank">Beatport</a>
-                            <a href="https://open.spotify.com/album/4rElZTPk0exVyjycC9Ojm5" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="release-card reveal">
-                    <div class="release-artwork">
-                        <img src="https://i.scdn.co/image/ab67616d0000b273f213bd42c4a6daacb08b30c8" alt="The Room">
-                    </div>
-                    <div class="release-info">
-                        <div class="release-year">2020</div>
-                        <h3 class="release-title">The Room</h3>
-                        <div class="release-label">Single</div>
-                        <div class="release-links">
-                            <a href="https://open.spotify.com/album/3bdNq5fEKHQsOXTpOHvIR6" target="_blank">Spotify</a>
-                        </div>
-                    </div>
-                </div>
+                <div class="release-card reveal"><div class="release-art"><img src="https://i.scdn.co/image/ab67616d0000b273f213bd42c4a6daacb08b30c8" alt="The Room" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="art-fallback">CENKK</div></div><div class="release-info"><div class="release-year">2020</div><h3 class="release-name">The Room</h3><div class="release-label">Single</div><div class="release-links"><a href="https://open.spotify.com/album/3bdNq5fEKHQsOXTpOHvIR6" target="_blank">Spotify</a></div></div></div>
             </div>
 
-            <div class="music-platforms">
-                <span class="platform-label">Listen on</span>
-                <a href="https://open.spotify.com/artist/7is6F8lENDaS4DaNGFXSeu" target="_blank" class="platform-link">Spotify</a>
-                <a href="https://music.apple.com/us/artist/cenkk/1522091676" target="_blank" class="platform-link">Apple Music</a>
-                <a href="https://soundcloud.com/cenkk" target="_blank" class="platform-link">SoundCloud</a>
-                <a href="https://www.beatport.com/artist/cenkk/1018195" target="_blank" class="platform-link">Beatport</a>
-                <a href="https://www.traxsource.com/artist/641672/cenkk" target="_blank" class="platform-link">Traxsource</a>
+            <div class="platforms-row reveal">
+                <span class="plat-label">Listen on</span>
+                <a href="https://open.spotify.com/artist/7is6F8lENDaS4DaNGFXSeu" target="_blank" class="plat-link">Spotify</a>
+                <a href="https://music.apple.com/us/artist/cenkk/1522091676" target="_blank" class="plat-link">Apple Music</a>
+                <a href="https://soundcloud.com/cenkk" target="_blank" class="plat-link">SoundCloud</a>
+                <a href="https://www.beatport.com/artist/cenkk/1018195" target="_blank" class="plat-link">Beatport</a>
+                <a href="https://www.traxsource.com/artist/641672/cenkk" target="_blank" class="plat-link">Traxsource</a>
             </div>
         </div>
     </section>
 
     <!-- Shows -->
     <section class="shows" id="shows">
-        <div class="shows-video-bg">
-            <video autoplay muted loop playsinline>
+        <div class="shows-vid-bg">
+            <video muted loop playsinline id="showsVideo">
                 <source src="cenkk-video-2.mp4" type="video/mp4">
             </video>
         </div>
         <div class="section-inner">
-            <div class="section-label reveal">Live</div>
-            <h2 class="section-title reveal">Shows</h2>
-
-            <!-- UPCOMING -->
-            <div class="shows-group-label reveal">Upcoming</div>
-
-            <a href="https://ra.co/events/2359474" target="_blank" class="show-item reveal">
-                <div class="show-date">Fri 6 Mar 2026</div>
-                <div class="show-info">
-                    <div class="show-venue">Village Underground</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Henri Bergmann Invites: Sainte Vie (Live), CENKK, Pattn</div>
-                </div>
-                <div class="show-status upcoming">Tickets</div>
-            </a>
-
-            <a href="https://ra.co/events/2357757" target="_blank" class="show-item reveal">
-                <div class="show-date">Sat 4 Apr 2026</div>
-                <div class="show-info">
-                    <div class="show-venue">Ritter Butzke</div>
-                    <div class="show-city">Berlin, DE</div>
-                    <div class="show-event">Avaion w/ AVAION, Jil Tanner, CENKK</div>
-                </div>
-                <div class="show-status upcoming">Tickets</div>
-            </a>
-
-            <a href="https://ra.co/events/2363270" target="_blank" class="show-item reveal">
-                <div class="show-date">Sat 30 May 2026</div>
-                <div class="show-info">
-                    <div class="show-venue">E1</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Recondite (live) w/ Recondite, Lehar, CENKK</div>
-                </div>
-                <div class="show-status upcoming">Tickets</div>
-            </a>
-
-            <!-- PAST — 2025 -->
-            <div class="shows-group-label reveal">Past Shows</div>
-            <div class="shows-year-label reveal">2025</div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 5 Dec 2025</div>
-                <div class="show-info">
-                    <div class="show-venue">MODULE</div>
-                    <div class="show-city">Copenhagen, DK</div>
-                    <div class="show-event">CIRCUIT presents Enai (Afterlife, Siamese)</div>
-                </div>
-                <div class="show-status">Past</div>
+            <div class="section-header reveal">
+                <div class="section-code">Section_03 // Live Events</div>
+                <div class="section-label">Live</div>
+                <h2 class="section-title">Shows</h2>
+                <div class="section-line"></div>
             </div>
 
-            <div class="show-item reveal">
-                <div class="show-date">Sat 22 Nov 2025</div>
-                <div class="show-info">
-                    <div class="show-venue">E1</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">KAS:ST (Afterlife)</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
+            <div class="shows-grp reveal">Upcoming</div>
+            <a href="https://ra.co/events/2359474" target="_blank" class="show-row reveal"><div class="show-date">Fri 6 Mar 2026</div><div><div class="show-venue">Village Underground</div><div class="show-city">London, UK</div><div class="show-event">Henri Bergmann Invites: Sainte Vie (Live), CENKK, Pattn</div></div><div class="show-tag up">Tickets</div></a>
+            <a href="https://ra.co/events/2357757" target="_blank" class="show-row reveal"><div class="show-date">Sat 4 Apr 2026</div><div><div class="show-venue">Ritter Butzke</div><div class="show-city">Berlin, DE</div><div class="show-event">Avaion w/ AVAION, Jil Tanner, CENKK</div></div><div class="show-tag up">Tickets</div></a>
+            <a href="https://ra.co/events/2363270" target="_blank" class="show-row reveal"><div class="show-date">Sat 30 May 2026</div><div><div class="show-venue">E1</div><div class="show-city">London, UK</div><div class="show-event">Recondite (live) w/ Recondite, Lehar, CENKK</div></div><div class="show-tag up">Tickets</div></a>
 
-            <div class="show-item reveal">
-                <div class="show-date">Fri 15 Aug 2025</div>
-                <div class="show-info">
-                    <div class="show-venue">KOKO</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">KOKO Electronic: Summer Party w/ Cedric Gervais</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
+            <div class="shows-grp reveal">Past Shows</div>
+            <div class="shows-yr reveal">2025</div>
+            <div class="show-row reveal"><div class="show-date">Fri 5 Dec 2025</div><div><div class="show-venue">MODULE</div><div class="show-city">Copenhagen, DK</div><div class="show-event">CIRCUIT presents Enai (Afterlife, Siamese)</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 22 Nov 2025</div><div><div class="show-venue">E1</div><div class="show-city">London, UK</div><div class="show-event">KAS:ST (Afterlife)</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 15 Aug 2025</div><div><div class="show-venue">KOKO</div><div class="show-city">London, UK</div><div class="show-event">KOKO Electronic: Summer Party w/ Cedric Gervais</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 9 Aug 2025</div><div><div class="show-venue">The Cross</div><div class="show-city">London, UK</div><div class="show-event">Secret Encounters</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 11 Jul 2025</div><div><div class="show-venue">E1</div><div class="show-city">London, UK</div><div class="show-event">19:26 (Afterlife)</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 3 May 2025</div><div><div class="show-venue">E1</div><div class="show-city">London, UK</div><div class="show-event">Lilly Palmer</div></div><div class="show-tag so">Sold Out</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 21 Feb 2025</div><div><div class="show-venue">E1</div><div class="show-city">London, UK</div><div class="show-event">Deborah De Luca (Extended Set)</div></div><div class="show-tag">Past</div></div>
 
-            <div class="show-item reveal">
-                <div class="show-date">Sat 9 Aug 2025</div>
-                <div class="show-info">
-                    <div class="show-venue">The Cross</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Secret Encounters</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
+            <div class="shows-yr reveal">2024</div>
+            <div class="show-row reveal"><div class="show-date">Sat 23 Nov 2024</div><div><div class="show-venue">Culture Box</div><div class="show-city">Copenhagen, DK</div><div class="show-event">Automatik</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 18 Oct 2024</div><div><div class="show-venue">TBA — Eivissa Boat Venue</div><div class="show-city">Amsterdam, NL</div><div class="show-event">Multinotes Showcase ADE — Boat Party w/ Lehar, Musumeci</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 31 Aug 2024</div><div><div class="show-venue">Basing House</div><div class="show-city">London, UK</div><div class="show-event">MIND HOUSE presents CENKK, Kate Moss, Yashar</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 22 Jun 2024</div><div><div class="show-venue">MODULE</div><div class="show-city">Copenhagen, DK</div><div class="show-event">CIRCUIT</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 7 Jun 2024</div><div><div class="show-venue">Ritter Butzke</div><div class="show-city">Berlin, DE</div><div class="show-event">House of Shimmy &amp; Friends</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 31 May 2024</div><div><div class="show-venue">Colours Hoxton</div><div class="show-city">London, UK</div><div class="show-event">Parable presents: Leblanc (UK debut)</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 20 Apr 2024</div><div><div class="show-venue">The Ton of Brix</div><div class="show-city">London, UK</div><div class="show-event">Mischief Managed presents: CENKK, Abstraal</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 22 Mar 2024</div><div><div class="show-venue">E1</div><div class="show-city">London, UK</div><div class="show-event">Stella Bossi, Simina Grigoriu, Lino Fuso</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 9 Mar 2024</div><div><div class="show-venue">Ritter Butzke</div><div class="show-city">Berlin, DE</div><div class="show-event">biskuwi w/ biskuwi, CENKK, Carl Berg&eacute;</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 8 Mar 2024</div><div><div class="show-venue">MODULE</div><div class="show-city">Copenhagen, DK</div><div class="show-event">Boombastic X CENKK X Cipy X Baime</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 3 Feb 2024</div><div><div class="show-venue">://about blank</div><div class="show-city">Berlin, DE</div><div class="show-event">DESSERT</div></div><div class="show-tag">Past</div></div>
 
-            <div class="show-item reveal">
-                <div class="show-date">Fri 11 Jul 2025</div>
-                <div class="show-info">
-                    <div class="show-venue">E1</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">19:26 (Afterlife)</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
+            <div class="shows-yr reveal">2023</div>
+            <div class="show-row reveal"><div class="show-date">Fri 8 Dec 2023</div><div><div class="show-venue">Ritter Butzke</div><div class="show-city">Berlin, DE</div><div class="show-event">Automatik w/ Henri Bergmann, Hardt Antoine, Paride Saraceni</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sat 8 Apr 2023</div><div><div class="show-venue">://about blank</div><div class="show-city">Berlin, DE</div><div class="show-event">DESSERT w/ Marcal &amp; Toto Chiavetta</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Fri 10 Mar 2023</div><div><div class="show-venue">KitKatClub</div><div class="show-city">Berlin, DE</div><div class="show-event">Revolver Party</div></div><div class="show-tag">Past</div></div>
+            <div class="show-row reveal"><div class="show-date">Sun 1 Jan 2023</div><div><div class="show-venue">E1</div><div class="show-city">London, UK</div><div class="show-event">NYD w/ I Hate Models, Helena Hauff, Ellen Allien, LSDXOXO + more</div></div><div class="show-tag">Past</div></div>
 
-            <div class="show-item reveal">
-                <div class="show-date">Sat 3 May 2025</div>
-                <div class="show-info">
-                    <div class="show-venue">E1</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Lilly Palmer</div>
-                </div>
-                <div class="show-status sold-out">Sold Out</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 21 Feb 2025</div>
-                <div class="show-info">
-                    <div class="show-venue">E1</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Deborah De Luca (Extended Set)</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <!-- PAST — 2024 -->
-            <div class="shows-year-label reveal">2024</div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sat 23 Nov 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">Culture Box</div>
-                    <div class="show-city">Copenhagen, DK</div>
-                    <div class="show-event">Automatik</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 18 Oct 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">TBA — Eivissa Boat Venue</div>
-                    <div class="show-city">Amsterdam, NL</div>
-                    <div class="show-event">Multinotes Showcase ADE — Boat Party w/ Lehar, Musumeci</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sat 31 Aug 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">Basing House</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">MIND HOUSE presents CENKK, Kate Moss, Yashar</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sat 22 Jun 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">MODULE</div>
-                    <div class="show-city">Copenhagen, DK</div>
-                    <div class="show-event">CIRCUIT</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 7 Jun 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">Ritter Butzke</div>
-                    <div class="show-city">Berlin, DE</div>
-                    <div class="show-event">House of Shimmy &amp; Friends</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 31 May 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">Colours Hoxton</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Parable presents: Leblanc (UK debut)</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sat 20 Apr 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">The Ton of Brix</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Mischief Managed presents: CENKK, Abstraal</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 22 Mar 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">E1</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">Stella Bossi, Simina Grigoriu, Lino Fuso</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sat 9 Mar 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">Ritter Butzke</div>
-                    <div class="show-city">Berlin, DE</div>
-                    <div class="show-event">biskuwi w/ biskuwi, CENKK, Carl Bergé</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 8 Mar 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">MODULE</div>
-                    <div class="show-city">Copenhagen, DK</div>
-                    <div class="show-event">Boombastic X CENKK X Cipy X Baime</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sat 3 Feb 2024</div>
-                <div class="show-info">
-                    <div class="show-venue">://about blank</div>
-                    <div class="show-city">Berlin, DE</div>
-                    <div class="show-event">DESSERT</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <!-- PAST — 2023 -->
-            <div class="shows-year-label reveal">2023</div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 8 Dec 2023</div>
-                <div class="show-info">
-                    <div class="show-venue">Ritter Butzke</div>
-                    <div class="show-city">Berlin, DE</div>
-                    <div class="show-event">Automatik w/ Henri Bergmann, Hardt Antoine, Paride Saraceni</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sat 8 Apr 2023</div>
-                <div class="show-info">
-                    <div class="show-venue">://about blank</div>
-                    <div class="show-city">Berlin, DE</div>
-                    <div class="show-event">DESSERT w/ Marcal &amp; Toto Chiavetta</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Fri 10 Mar 2023</div>
-                <div class="show-info">
-                    <div class="show-venue">KitKatClub</div>
-                    <div class="show-city">Berlin, DE</div>
-                    <div class="show-event">Revolver Party</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <div class="show-item reveal">
-                <div class="show-date">Sun 1 Jan 2023</div>
-                <div class="show-info">
-                    <div class="show-venue">E1</div>
-                    <div class="show-city">London, UK</div>
-                    <div class="show-event">NYD w/ I Hate Models, Helena Hauff, Ellen Allien, LSDXOXO + more</div>
-                </div>
-                <div class="show-status">Past</div>
-            </div>
-
-            <a href="https://ra.co/dj/cenkk/past-events" target="_blank" class="shows-ra-link reveal">Full history on Resident Advisor →</a>
-
-            <p class="shows-note reveal">
-                For booking enquiries, please contact <a href="mailto:conor@nd-mg.com">NEO Digital</a> or <a href="mailto:valdano@illuminateaa.com">Illuminate Artists Agency</a> (N/S Americas).
-            </p>
+            <a href="https://ra.co/dj/cenkk/past-events" target="_blank" class="shows-ra reveal">Full history on Resident Advisor &rarr;</a>
+            <p class="shows-note reveal">For booking enquiries, please contact <a href="mailto:conor@nd-mg.com">NEO Digital</a> or <a href="mailto:valdano@illuminateaa.com">Illuminate Artists Agency</a> (N/S Americas).</p>
         </div>
     </section>
 
     <!-- Gallery -->
     <section id="gallery">
         <div class="section-inner">
-            <div class="section-label reveal" style="padding: 0 5vw;">Visual</div>
-            <h2 class="section-title reveal" style="padding: 0 5vw;">Gallery</h2>
-
-            <div class="gallery-scroll-wrapper">
-                <div class="gallery-grid" id="galleryScroll">
-                    <div class="gallery-item tall">
-                        <img src="photo-dystopian-city.jpg" alt="CENKK in dystopian city setting">
-                    </div>
-                    <div class="gallery-item tall">
-                        <img src="photo-mesh-jacket.jpg" alt="CENKK cyberpunk portrait">
-                    </div>
-                    <div class="gallery-item tall">
-                        <img src="photo-dark-stairs.jpg" alt="CENKK on dark stairs">
-                    </div>
-                    <div class="gallery-item tall">
-                        <img src="photo-transmission.jpg" alt="CENKK transmission incoming">
-                    </div>
+            <div class="section-header reveal">
+                <div class="section-code">Section_04 // Visual Archive</div>
+                <div class="section-label">Visual</div>
+                <h2 class="section-title">Gallery</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="gallery-scroll">
+                <div class="gallery-flex" id="galleryFlex">
+                    <div class="gallery-item"><img src="photo-dystopian-city.jpg" alt="CENKK dystopian city"></div>
+                    <div class="gallery-item"><img src="photo-mesh-jacket.jpg" alt="CENKK portrait"></div>
+                    <div class="gallery-item"><img src="photo-dark-stairs.jpg" alt="CENKK dark stairs"></div>
+                    <div class="gallery-item"><img src="photo-transmission.jpg" alt="CENKK transmission"></div>
                 </div>
             </div>
             <div class="gallery-nav reveal">
-                <button id="galleryPrev" aria-label="Previous">&#8249;</button>
-                <button id="galleryNext" aria-label="Next">&#8250;</button>
+                <button id="gPrev">&#8249;</button>
+                <button id="gNext">&#8250;</button>
             </div>
         </div>
     </section>
@@ -1823,692 +851,450 @@
     <!-- Press -->
     <section class="press" id="press">
         <div class="section-inner">
-            <div class="section-label reveal">Press</div>
-            <h2 class="section-title reveal">Electronic Press Kit</h2>
-
-            <div class="press-quotes reveal">
-                <div class="quote-card">
-                    <p class="quote-text">"One of the rising stars in the electronic music scene, supported by the likes of Solomun, Adriatique, &Acirc;me, and many more."</p>
-                    <div class="quote-source">Deep House Amsterdam</div>
-                </div>
-                <div class="quote-card">
-                    <p class="quote-text">"CENKK balances dancefloor pressure and cinematic detail with a sound that's entirely his own."</p>
-                    <div class="quote-source">Feeling Sounds</div>
-                </div>
-                <div class="quote-card">
-                    <p class="quote-text">"Building identity through groove and atmosphere &mdash; a unique voice in electronic music, literally and figuratively."</p>
-                    <div class="quote-source">Techno Station</div>
-                </div>
+            <div class="section-header reveal">
+                <div class="section-code">Section_05 // Media Coverage</div>
+                <div class="section-label">Press</div>
+                <h2 class="section-title">Electronic Press Kit</h2>
+                <div class="section-line"></div>
             </div>
-
-            <div class="press-features reveal">
+            <div class="quotes-grid reveal">
+                <div class="quote-card"><p class="quote-text">"One of the rising stars in the electronic music scene, supported by the likes of Solomun, Adriatique, &Acirc;me, and many more."</p><div class="quote-src">Deep House Amsterdam</div></div>
+                <div class="quote-card"><p class="quote-text">"CENKK balances dancefloor pressure and cinematic detail with a sound that's entirely his own."</p><div class="quote-src">Feeling Sounds</div></div>
+                <div class="quote-card"><p class="quote-text">"Building identity through groove and atmosphere &mdash; a unique voice in electronic music, literally and figuratively."</p><div class="quote-src">Techno Station</div></div>
+            </div>
+            <div class="feat-list reveal">
                 <h3>Featured In</h3>
-                <div class="feature-list">
-                    <a href="https://dancingastronaut.com/2025/09/dancing-astronauts-new-music-friday-adam-ten-rafael-genesi-henri-bergmann-cenkk-villa-and-more-september-12-2025/" target="_blank" class="feature-item">
-                        <span class="outlet">Dancing Astronaut</span>
-                        <span class="type">New Music Friday</span>
-                    </a>
-                    <a href="https://www.deephouseamsterdam.com/london/deep-house-amsterdam-interview-with-cenkk/" target="_blank" class="feature-item">
-                        <span class="outlet">Deep House Amsterdam</span>
-                        <span class="type">Interview</span>
-                    </a>
-                    <a href="https://www.technostation.tv/cenkk-on-building-identity-through-groove-and-atmosphere/" target="_blank" class="feature-item">
-                        <span class="outlet">Techno Station</span>
-                        <span class="type">Feature</span>
-                    </a>
-                    <a href="https://electronicgroove.com/series/premieres/cenkk-let-me-tell-you-bau_haus/" target="_blank" class="feature-item">
-                        <span class="outlet">Electronic Groove</span>
-                        <span class="type">Premiere</span>
-                    </a>
-                    <a href="https://www.feeling-sounds.com/press/cenkk-balances-dancefloor-pressure-and-cinematic-detail-on-moodyverse/" target="_blank" class="feature-item">
-                        <span class="outlet">Feeling Sounds</span>
-                        <span class="type">Press Release</span>
-                    </a>
-                    <a href="https://plus.inflyteapp.com/lets-talk-cenkk/" target="_blank" class="feature-item">
-                        <span class="outlet">Inflyte Plus</span>
-                        <span class="type">Interview</span>
-                    </a>
-                </div>
+                <a href="https://dancingastronaut.com/2025/09/dancing-astronauts-new-music-friday-adam-ten-rafael-genesi-henri-bergmann-cenkk-villa-and-more-september-12-2025/" target="_blank" class="feat-item"><span class="outlet">Dancing Astronaut</span><span class="type">New Music Friday</span></a>
+                <a href="https://www.deephouseamsterdam.com/london/deep-house-amsterdam-interview-with-cenkk/" target="_blank" class="feat-item"><span class="outlet">Deep House Amsterdam</span><span class="type">Interview</span></a>
+                <a href="https://www.technostation.tv/cenkk-on-building-identity-through-groove-and-atmosphere/" target="_blank" class="feat-item"><span class="outlet">Techno Station</span><span class="type">Feature</span></a>
+                <a href="https://electronicgroove.com/series/premieres/cenkk-let-me-tell-you-bau_haus/" target="_blank" class="feat-item"><span class="outlet">Electronic Groove</span><span class="type">Premiere</span></a>
+                <a href="https://www.feeling-sounds.com/press/cenkk-balances-dancefloor-pressure-and-cinematic-detail-on-moodyverse/" target="_blank" class="feat-item"><span class="outlet">Feeling Sounds</span><span class="type">Press Release</span></a>
+                <a href="https://plus.inflyteapp.com/lets-talk-cenkk/" target="_blank" class="feat-item"><span class="outlet">Inflyte Plus</span><span class="type">Interview</span></a>
             </div>
-
-            <a href="#contact" class="epk-download reveal">
-                <span>Request Full EPK</span>
-                <span>&rarr;</span>
-            </a>
+            <a href="#contact" class="epk-btn reveal"><span>Request Full EPK</span><span>&rarr;</span></a>
         </div>
     </section>
 
     <!-- Contact -->
     <section id="contact">
         <div class="section-inner">
-            <div class="section-label reveal">Connect</div>
-            <h2 class="section-title reveal">Get in Touch</h2>
-
-            <div class="contact-grid reveal">
-                <div class="contact-block">
-                    <h3>NEO Digital</h3>
-                    <div class="contact-role">Management &amp; Booking</div>
-                    <div class="contact-detail">
-                        <a href="mailto:conor@nd-mg.com">conor@nd-mg.com</a>
-                    </div>
-                    <div class="contact-detail">
-                        <a href="https://neodigitalmusic.com" target="_blank">neodigitalmusic.com</a>
-                    </div>
-                </div>
-                <div class="contact-block">
-                    <h3>Illuminate Artists Agency</h3>
-                    <div class="contact-role">N/S Americas Booking</div>
-                    <div class="contact-detail">
-                        <a href="mailto:valdano@illuminateaa.com">valdano@illuminateaa.com</a>
-                    </div>
-                </div>
-                <div class="contact-block">
-                    <h3>Jukebox PR</h3>
-                    <div class="contact-role">Press &amp; PR</div>
-                    <div class="contact-detail">
-                        <a href="mailto:pete@jukeboxpr.co.uk">pete@jukeboxpr.co.uk</a>
-                    </div>
-                </div>
+            <div class="section-header reveal">
+                <div class="section-code">Section_06 // Network</div>
+                <div class="section-label">Connect</div>
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="section-line"></div>
             </div>
-
-            <div class="social-links reveal">
-                <a href="https://www.instagram.com/cenkkmusic/" target="_blank" class="social-link">Instagram</a>
-                <a href="https://soundcloud.com/cenkk" target="_blank" class="social-link">SoundCloud</a>
-                <a href="https://open.spotify.com/artist/7is6F8lENDaS4DaNGFXSeu" target="_blank" class="social-link">Spotify</a>
-                <a href="https://www.beatport.com/artist/cenkk/1018195" target="_blank" class="social-link">Beatport</a>
-                <a href="https://ra.co/dj/cenkk" target="_blank" class="social-link">Resident Advisor</a>
-                <a href="https://music.apple.com/us/artist/cenkk/1522091676" target="_blank" class="social-link">Apple Music</a>
+            <div class="contact-grid reveal">
+                <div class="contact-card"><h3>NEO Digital</h3><div class="contact-role">Management &amp; Booking</div><div class="contact-link"><a href="mailto:conor@nd-mg.com">conor@nd-mg.com</a></div><div class="contact-link"><a href="https://neodigitalmusic.com" target="_blank">neodigitalmusic.com</a></div></div>
+                <div class="contact-card"><h3>Illuminate Artists Agency</h3><div class="contact-role">N/S Americas Booking</div><div class="contact-link"><a href="mailto:valdano@illuminateaa.com">valdano@illuminateaa.com</a></div></div>
+                <div class="contact-card"><h3>Jukebox PR</h3><div class="contact-role">Press &amp; PR</div><div class="contact-link"><a href="mailto:pete@jukeboxpr.co.uk">pete@jukeboxpr.co.uk</a></div></div>
+            </div>
+            <div class="social-row reveal">
+                <a href="https://www.instagram.com/cenkkmusic/" target="_blank" class="soc-link">Instagram</a>
+                <a href="https://soundcloud.com/cenkk" target="_blank" class="soc-link">SoundCloud</a>
+                <a href="https://open.spotify.com/artist/7is6F8lENDaS4DaNGFXSeu" target="_blank" class="soc-link">Spotify</a>
+                <a href="https://www.beatport.com/artist/cenkk/1018195" target="_blank" class="soc-link">Beatport</a>
+                <a href="https://ra.co/dj/cenkk" target="_blank" class="soc-link">Resident Advisor</a>
+                <a href="https://music.apple.com/us/artist/cenkk/1522091676" target="_blank" class="soc-link">Apple Music</a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="footer-left">CENKK</div>
-        <div class="footer-right">&copy; 2026 CENKK. All rights reserved.</div>
+        <div class="foot-brand">[ CENKK ] // V.2026</div>
+        <div>&copy; 2026 CENKK. All rights reserved.</div>
     </footer>
 
-    <!-- Music Player -->
-    <div class="music-player" id="musicPlayer">
-        <div class="music-player-inner">
-            <button class="music-player-toggle" id="playerPlayPause" aria-label="Play/Pause">&#9654;</button>
-            <div class="music-player-info">
-                <div class="music-player-title" id="playerTitle">Feel It</div>
-                <div class="music-player-artist">CENKK</div>
-            </div>
-            <div class="music-player-waveform">
-                <canvas id="waveformCanvas"></canvas>
-            </div>
-            <div class="music-player-time" id="playerTime">0:00</div>
-            <div class="music-player-tracks">
-                <button class="music-player-track-btn" id="playerPrev" aria-label="Previous track">&#8249;</button>
-                <button class="music-player-track-btn" id="playerNext" aria-label="Next track">&#8250;</button>
-            </div>
-            <button class="music-player-close" id="playerClose" aria-label="Close player">&times;</button>
+    <!-- HUD Bar -->
+    <div class="hud-bar">
+        <div class="hud-left">
+            <div class="hud-barcode">&#9612;&#9608;&#9612;&#9608;&#9612;&#9612;&#9608;&#9612;&#9608;&#9608;&#9612;&#9612;</div>
+            <div class="hud-time" id="hudTime">00:00</div>
+        </div>
+        <div class="hud-mid">
+            <div class="hud-icon">&#9674;</div>
+            <div>CENKK SYSTEM V2026 // ACTIVE</div>
+        </div>
+        <div class="hud-right">
+            <div class="hud-block"></div><div class="hud-block"></div><div class="hud-block"></div><div class="hud-block"></div><div class="hud-block"></div>
+            <div class="hud-block dim"></div><div class="hud-block dim"></div><div class="hud-block dim"></div><div class="hud-block dim"></div><div class="hud-block dim"></div>
         </div>
     </div>
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
-        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
-        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="">
-        <div class="lightbox-counter" id="lightboxCounter"></div>
+        <button class="lb-close" id="lbClose">&times;</button>
+        <button class="lb-nav lb-prev" id="lbPrev">&#8249;</button>
+        <button class="lb-nav lb-next" id="lbNext">&#8250;</button>
+        <img class="lb-img" id="lbImg" src="" alt="">
+        <div class="lb-counter" id="lbCounter"></div>
     </div>
 
     <script>
-        // ===== NAV =====
-        const navbar = document.getElementById('navbar');
-        const navLinks = document.getElementById('navLinks');
-
-        function toggleNav() {
-            navLinks.classList.toggle('open');
-            document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+    // ===== PURE CANVAS 3D CITYSCAPE =====
+    (function() {
+        const canvas = document.getElementById('three-bg');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
         }
-        function closeNav() {
-            navLinks.classList.remove('open');
-            document.body.style.overflow = '';
-        }
+        resize();
+        window.addEventListener('resize', resize);
 
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
+        // Camera state
+        let camX = 0, camY = 18, camZ = 50;
+        let mouseX = 0, mouseY = 0;
+        let scrollAmt = 0;
+        document.addEventListener('mousemove', e => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
         });
+        window.addEventListener('scroll', () => { scrollAmt = window.scrollY; });
 
-        // ===== HERO VIDEO AUTOPLAY FALLBACK =====
-        (function() {
-            const video = document.getElementById('heroVideo');
-            if (!video) return;
+        // 3D projection
+        const FL = 600; // focal length
+        function project(x, y, z) {
+            const rx = x - camX;
+            const ry = y - camY;
+            const rz = z - camZ;
+            if (rz >= -1) return null;
+            const scale = FL / -rz;
+            return { x: W / 2 + rx * scale, y: H / 2 - ry * scale, s: scale, z: rz };
+        }
 
-            // Force play on load
-            function tryPlay() {
-                const p = video.play();
-                if (p !== undefined) {
-                    p.catch(() => {
-                        // Autoplay blocked — try again on first user interaction
-                        const events = ['touchstart', 'click', 'scroll'];
-                        function playOnInteraction() {
-                            video.play();
-                            events.forEach(e => document.removeEventListener(e, playOnInteraction));
-                        }
-                        events.forEach(e => document.addEventListener(e, playOnInteraction, { once: true, passive: true }));
-                    });
+        // Generate buildings
+        const buildings = [];
+        for (let i = 0; i < 150; i++) {
+            const w = 1.5 + Math.random() * 5;
+            const d = 1.5 + Math.random() * 5;
+            const h = 3 + Math.random() * 40;
+            const radius = 6 + Math.random() * 70;
+            const angle = Math.random() * Math.PI * 2;
+            const bx = Math.cos(angle) * radius + (Math.random() - 0.5) * 15;
+            const bz = Math.sin(angle) * radius + (Math.random() - 0.5) * 15;
+            const tiltZ = Math.random() > 0.8 ? (Math.random() - 0.5) * 0.12 : 0;
+            const glow = Math.random() > 0.85;
+            const hasEdge = Math.random() > 0.5;
+            const windowRows = Math.floor(h / 2);
+            const windowCols = Math.floor(w / 1.2);
+            buildings.push({ x: bx, z: -bz, w, d, h, tiltZ, glow, hasEdge, windowRows, windowCols,
+                speed: 0.5 + Math.random() * 1.5, offset: Math.random() * Math.PI * 2 });
+        }
+
+        // Particles
+        const particles = [];
+        for (let i = 0; i < 250; i++) {
+            particles.push({
+                x: (Math.random() - 0.5) * 160,
+                y: Math.random() * 65,
+                z: -(Math.random() * 120),
+                vy: 0.01 + Math.random() * 0.04,
+                size: 0.5 + Math.random() * 1.5,
+                alpha: 0.2 + Math.random() * 0.5
+            });
+        }
+
+        // Grid lines
+        const gridLines = [];
+        for (let i = -80; i <= 80; i += 4) {
+            gridLines.push({ x1: i, z1: -120, x2: i, z2: 20 });
+            gridLines.push({ x1: -80, z1: i * 1.5, x2: 80, z2: i * 1.5 });
+        }
+
+        // Wireframe rings
+        function ringPoints(cx, cy, cz, r, segments, tilt) {
+            const pts = [];
+            for (let i = 0; i <= segments; i++) {
+                const a = (i / segments) * Math.PI * 2;
+                const px = cx + Math.cos(a) * r;
+                const py = cy + Math.sin(a) * r * Math.cos(tilt);
+                const pz = cz + Math.sin(a) * r * Math.sin(tilt);
+                pts.push({ x: px, y: py, z: pz });
+            }
+            return pts;
+        }
+
+        function drawLine3D(p1, p2, color, alpha) {
+            const a = project(p1.x, p1.y, p1.z);
+            const b = project(p2.x, p2.y, p2.z);
+            if (!a || !b) return;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+        }
+
+        function drawBuilding(b, t) {
+            const sway = Math.sin(t * b.speed + b.offset) * 0.3;
+            const by = sway;
+            const tilt = b.tiltZ;
+
+            // 8 corners of the box
+            const hw = b.w / 2, hd = b.d / 2;
+            const corners = [
+                { x: b.x - hw + tilt * b.h, y: by + b.h, z: b.z - hd },
+                { x: b.x + hw + tilt * b.h, y: by + b.h, z: b.z - hd },
+                { x: b.x + hw + tilt * b.h, y: by + b.h, z: b.z + hd },
+                { x: b.x - hw + tilt * b.h, y: by + b.h, z: b.z + hd },
+                { x: b.x - hw, y: by, z: b.z - hd },
+                { x: b.x + hw, y: by, z: b.z - hd },
+                { x: b.x + hw, y: by, z: b.z + hd },
+                { x: b.x - hw, y: by, z: b.z + hd },
+            ];
+
+            const projected = corners.map(c => project(c.x, c.y, c.z));
+            if (projected.some(p => !p)) return;
+            if (projected.every(p => p.x < -100 || p.x > W + 100 || p.y < -100 || p.y > H + 100)) return;
+
+            const avgZ = projected.reduce((s, p) => s + p.z, 0) / 8;
+            const fog = Math.min(1, Math.max(0, 1 - (-avgZ - 5) / 100));
+            if (fog < 0.02) return;
+
+            // Determine visible faces (front, right, top based on camera position)
+            const faces = [
+                { verts: [0, 1, 5, 4], shade: 0.4 },  // front
+                { verts: [1, 2, 6, 5], shade: 0.25 },  // right
+                { verts: [0, 3, 7, 4], shade: 0.25 },  // left
+                { verts: [0, 1, 2, 3], shade: 0.55 },  // top
+            ];
+
+            faces.forEach(face => {
+                const pts = face.verts.map(i => projected[i]);
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+                ctx.closePath();
+
+                const baseR = b.glow ? 25 : 10;
+                const baseG = b.glow ? 12 : 10;
+                const baseB = b.glow ? 5 : 16;
+                const r = Math.floor(baseR * face.shade);
+                const g = Math.floor(baseG * face.shade);
+                const bl = Math.floor(baseB * face.shade);
+                ctx.fillStyle = `rgba(${r},${g},${bl},${fog})`;
+                ctx.fill();
+
+                // Edge wireframe
+                if (b.hasEdge) {
+                    ctx.strokeStyle = `rgba(255,106,0,${0.1 * fog})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
                 }
-            }
+            });
 
-            if (video.readyState >= 3) {
-                tryPlay();
-            } else {
-                video.addEventListener('canplay', tryPlay, { once: true });
-            }
-        })();
-
-        // ===== SHOWS VIDEO BACKGROUND AUTOPLAY =====
-        (function() {
-            const showsVideo = document.querySelector('.shows-video-bg video');
-            if (!showsVideo) return;
-
-            function tryPlayShows() {
-                const p = showsVideo.play();
-                if (p !== undefined) {
-                    p.catch(() => {
-                        // Autoplay blocked — try on user interaction
-                        const events = ['touchstart', 'click', 'scroll'];
-                        function playOnInteraction() {
-                            showsVideo.play();
-                            events.forEach(e => document.removeEventListener(e, playOnInteraction));
-                        }
-                        events.forEach(e => document.addEventListener(e, playOnInteraction, { once: true, passive: true }));
-                    });
-                }
-            }
-
-            // Use IntersectionObserver to play when visible, pause when not
-            const showsObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        tryPlayShows();
-                    } else {
-                        showsVideo.pause();
+            // Window lights on front face
+            if (b.windowRows > 0 && fog > 0.15) {
+                const f0 = projected[0], f1 = projected[1], f4 = projected[4], f5 = projected[5];
+                for (let r = 0; r < Math.min(b.windowRows, 12); r++) {
+                    for (let c = 0; c < Math.min(b.windowCols, 4); c++) {
+                        if (Math.random() > 0.6) continue; // some windows off
+                        const fy = (r + 0.5) / b.windowRows;
+                        const fx = (c + 0.5) / Math.max(b.windowCols, 1);
+                        const wx = f4.x + (f5.x - f4.x) * fx + (f0.x - f4.x) * fy;
+                        const wy = f4.y + (f5.y - f4.y) * fx + (f0.y - f4.y) * fy;
+                        const ws = Math.max(1, 2 * fog);
+                        ctx.fillStyle = `rgba(255,106,0,${0.15 * fog})`;
+                        ctx.fillRect(wx - ws / 2, wy - ws / 2, ws, ws * 1.5);
                     }
-                });
-            }, { threshold: 0.1 });
-
-            showsObserver.observe(showsVideo.parentElement);
-
-            // Also try on first scroll as fallback
-            document.addEventListener('scroll', function onScroll() {
-                tryPlayShows();
-                document.removeEventListener('scroll', onScroll);
-            }, { once: true, passive: true });
-        })();
-
-        // ===== PARTICLE CANVAS (Hero) =====
-        (function() {
-            const canvas = document.getElementById('particleCanvas');
-            const ctx = canvas.getContext('2d');
-            let w, h, particles = [], mouse = { x: -1000, y: -1000 };
-            const PARTICLE_COUNT = 80;
-            const CONNECTION_DIST = 150;
-
-            function resize() {
-                const hero = canvas.parentElement;
-                w = canvas.width = hero.offsetWidth;
-                h = canvas.height = hero.offsetHeight;
+                }
             }
+        }
 
-            function createParticles() {
-                particles = [];
-                for (let i = 0; i < PARTICLE_COUNT; i++) {
-                    particles.push({
-                        x: Math.random() * w,
-                        y: Math.random() * h,
-                        vx: (Math.random() - 0.5) * 0.4,
-                        vy: (Math.random() - 0.5) * 0.4,
-                        r: Math.random() * 1.5 + 0.5,
-                        alpha: Math.random() * 0.5 + 0.2
-                    });
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = performance.now() * 0.001;
+
+            // Update camera
+            camX += (mouseX * 8 - camX) * 0.015;
+            camY += (18 - mouseY * 4 - camY) * 0.015;
+            camZ = 50 + scrollAmt * 0.02;
+
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = '#050507';
+            ctx.fillRect(0, 0, W, H);
+
+            // Draw grid
+            gridLines.forEach(gl => {
+                drawLine3D(
+                    { x: gl.x1, y: 0, z: gl.z1 },
+                    { x: gl.x2, y: 0, z: gl.z2 },
+                    'rgba(255,106,0,1)', 0.04
+                );
+            });
+
+            // Sort buildings by distance (painter's algorithm)
+            const sorted = buildings.slice().sort((a, b) => {
+                const da = (a.x - camX) ** 2 + (a.z - camZ) ** 2;
+                const db = (b.x - camX) ** 2 + (b.z - camZ) ** 2;
+                return db - da;
+            });
+
+            sorted.forEach(b => drawBuilding(b, t));
+
+            // Draw particles
+            particles.forEach(p => {
+                p.y += p.vy;
+                if (p.y > 65) p.y = 0;
+                const pp = project(p.x, p.y, p.z);
+                if (!pp) return;
+                const fog = Math.min(1, Math.max(0, 1 - (-pp.z - 5) / 100));
+                const sz = p.size * pp.s * 0.5;
+                if (sz < 0.3 || fog < 0.05) return;
+                ctx.beginPath();
+                ctx.arc(pp.x, pp.y, Math.min(sz, 3), 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,106,0,${p.alpha * fog * 0.6})`;
+                ctx.fill();
+            });
+
+            // Draw wireframe rings
+            const ring1 = ringPoints(18, 22 + Math.sin(t * 0.3) * 2, -25, 10, 48, t * 0.4);
+            const ring2 = ringPoints(18, 22 + Math.sin(t * 0.3) * 2, -25, 7, 48, -t * 0.6 + 1);
+            [ring1, ring2].forEach(ring => {
+                for (let i = 0; i < ring.length - 1; i++) {
+                    drawLine3D(ring[i], ring[i + 1], 'rgba(255,106,0,1)', 0.12);
+                }
+            });
+
+            // Draw wireframe icosphere-like shape
+            const sc = { x: -15, y: 20 + Math.sin(t * 0.5) * 1.5, z: -18 };
+            const sr = 6;
+            const slices = 8, stacks = 6;
+            for (let i = 0; i < stacks; i++) {
+                const phi1 = (i / stacks) * Math.PI;
+                const phi2 = ((i + 1) / stacks) * Math.PI;
+                for (let j = 0; j < slices; j++) {
+                    const theta1 = (j / slices) * Math.PI * 2 + t * 0.2;
+                    const theta2 = ((j + 1) / slices) * Math.PI * 2 + t * 0.2;
+                    const p1 = { x: sc.x + sr * Math.sin(phi1) * Math.cos(theta1), y: sc.y + sr * Math.cos(phi1), z: sc.z + sr * Math.sin(phi1) * Math.sin(theta1) };
+                    const p2 = { x: sc.x + sr * Math.sin(phi1) * Math.cos(theta2), y: sc.y + sr * Math.cos(phi1), z: sc.z + sr * Math.sin(phi1) * Math.sin(theta2) };
+                    const p3 = { x: sc.x + sr * Math.sin(phi2) * Math.cos(theta1), y: sc.y + sr * Math.cos(phi2), z: sc.z + sr * Math.sin(phi2) * Math.sin(theta1) };
+                    drawLine3D(p1, p2, 'rgba(255,106,0,1)', 0.07);
+                    drawLine3D(p1, p3, 'rgba(255,106,0,1)', 0.07);
                 }
             }
 
-            function drawParticles(time) {
-                ctx.clearRect(0, 0, w, h);
-                const pulse = Math.sin(time * 0.001) * 0.15 + 0.85;
-
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-
-                    // Soft bounce
-                    if (p.x < 0 || p.x > w) p.vx *= -1;
-                    if (p.y < 0 || p.y > h) p.vy *= -1;
-
-                    // Mouse repulsion
-                    const dx = p.x - mouse.x;
-                    const dy = p.y - mouse.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 120) {
-                        const force = (120 - dist) / 120 * 0.02;
-                        p.vx += dx * force;
-                        p.vy += dy * force;
-                    }
-
-                    // Dampen velocity
-                    p.vx *= 0.99;
-                    p.vy *= 0.99;
-
-                    // Draw particle
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(255,106,0,' + (p.alpha * pulse) + ')';
-                    ctx.fill();
-
-                    // Draw connections
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const p2 = particles[j];
-                        const ddx = p.x - p2.x;
-                        const ddy = p.y - p2.y;
-                        const d = Math.sqrt(ddx * ddx + ddy * ddy);
-                        if (d < CONNECTION_DIST) {
-                            const alpha = (1 - d / CONNECTION_DIST) * 0.12 * pulse;
-                            ctx.beginPath();
-                            ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = 'rgba(255,106,0,' + alpha + ')';
-                            ctx.lineWidth = 0.5;
-                            ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(drawParticles);
-            }
-
-            canvas.parentElement.addEventListener('mousemove', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                mouse.x = e.clientX - rect.left;
-                mouse.y = e.clientY - rect.top;
+            // Orange glow spots (volumetric light feel)
+            const glows = [
+                { x: 10, y: 25, z: -15, r: 120, a: 0.04 + Math.sin(t * 0.5) * 0.015 },
+                { x: -15, y: 20, z: -20, r: 80, a: 0.03 + Math.sin(t * 0.7 + 1) * 0.01 },
+                { x: 5, y: 10, z: -30, r: 60, a: 0.02 },
+            ];
+            glows.forEach(g => {
+                const pp = project(g.x, g.y, g.z);
+                if (!pp) return;
+                const sr2 = g.r * pp.s * 0.5;
+                if (sr2 < 5) return;
+                const grad = ctx.createRadialGradient(pp.x, pp.y, 0, pp.x, pp.y, sr2);
+                grad.addColorStop(0, `rgba(255,106,0,${g.a})`);
+                grad.addColorStop(1, 'rgba(255,106,0,0)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(pp.x - sr2, pp.y - sr2, sr2 * 2, sr2 * 2);
             });
-            canvas.parentElement.addEventListener('mouseleave', () => {
-                mouse.x = -1000; mouse.y = -1000;
-            });
+        }
+        animate();
+    })();
 
-            window.addEventListener('resize', () => { resize(); createParticles(); });
-            resize();
-            createParticles();
-            requestAnimationFrame(drawParticles);
-        })();
+    // ===== NAV =====
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.getElementById('navLinks');
+    function toggleNav() { navLinks.classList.toggle('open'); document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : ''; }
+    function closeNav() { navLinks.classList.remove('open'); document.body.style.overflow = ''; }
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) { e.preventDefault(); const t = document.querySelector(this.getAttribute('href')); if(t) t.scrollIntoView({ behavior: 'smooth' }); });
+    });
 
-        // ===== SCROLL: Nav, Parallax, Reveals =====
-        (function() {
-            const heroImg = document.getElementById('heroVideo');
-            let ticking = false;
+    // ===== HUD TIME =====
+    function updateTime() {
+        const n = new Date();
+        document.getElementById('hudTime').textContent = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+    }
+    updateTime(); setInterval(updateTime, 10000);
 
-            window.addEventListener('scroll', () => {
-                if (!ticking) {
-                    requestAnimationFrame(() => {
-                        const scrollY = window.scrollY;
+    // ===== VIDEO AUTOPLAY =====
+    (function() {
+        const v = document.getElementById('heroVideo');
+        if (!v) return;
+        function tp() { const p=v.play(); if(p) p.catch(()=>{ ['touchstart','click','scroll'].forEach(e=>document.addEventListener(e,()=>v.play(),{once:true,passive:true})); }); }
+        v.readyState >= 3 ? tp() : v.addEventListener('canplay', tp, {once:true});
+    })();
+    (function() {
+        const v = document.getElementById('showsVideo');
+        if (!v) return;
+        function tp() { const p=v.play(); if(p) p.catch(()=>{ ['touchstart','click','scroll'].forEach(e=>document.addEventListener(e,()=>v.play(),{once:true,passive:true})); }); }
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { entry.isIntersecting ? tp() : v.pause(); });
+        }, { threshold: 0.1 });
+        obs.observe(v.parentElement);
+        document.addEventListener('scroll', function f() { tp(); document.removeEventListener('scroll', f); }, { once: true, passive: true });
+    })();
 
-                        // Nav
-                        navbar.classList.toggle('scrolled', scrollY > 80);
+    // ===== REVEAL ON SCROLL =====
+    const revObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.06, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
-                        // Hero parallax
-                        if (scrollY < window.innerHeight) {
-                            heroImg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px) scale(' + (1 + scrollY * 0.0002) + ')';
-                        }
+    // ===== GALLERY =====
+    const gf = document.getElementById('galleryFlex');
+    document.getElementById('gPrev').addEventListener('click', () => gf.parentElement.scrollBy({left:-340,behavior:'smooth'}));
+    document.getElementById('gNext').addEventListener('click', () => gf.parentElement.scrollBy({left:340,behavior:'smooth'}));
 
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            }, { passive: true });
+    // ===== LIGHTBOX =====
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCounter = document.getElementById('lbCounter');
+    const gImgs = Array.from(document.querySelectorAll('.gallery-item img'));
+    let curLb = 0;
+    gImgs.forEach((img,i) => { img.parentElement.addEventListener('click', () => { curLb = i; openLb(); }); });
+    function openLb() { lbImg.src = gImgs[curLb].src; lbCounter.textContent = (curLb+1)+' / '+gImgs.length; lb.classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeLb() { lb.classList.remove('open'); document.body.style.overflow=''; }
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', () => { curLb = (curLb-1+gImgs.length)%gImgs.length; openLb(); });
+    document.getElementById('lbNext').addEventListener('click', () => { curLb = (curLb+1)%gImgs.length; openLb(); });
+    lb.addEventListener('click', e => { if(e.target===lb) closeLb(); });
 
-            // Reveal observer
-            const reveals = document.querySelectorAll('.reveal');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) entry.target.classList.add('visible');
-                });
-            }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-            reveals.forEach(el => observer.observe(el));
-        })();
-
-        // ===== GALLERY: Horizontal Filmstrip Drag Scroll =====
-        (function() {
-            const scroll = document.getElementById('galleryScroll');
-            let isDown = false, startX, scrollLeft, clickPrevented = false;
-
-            scroll.addEventListener('mousedown', (e) => {
-                isDown = true;
-                clickPrevented = false;
-                startX = e.pageX - scroll.offsetLeft;
-                scrollLeft = scroll.scrollLeft;
-                scroll.style.scrollBehavior = 'auto';
-            });
-            scroll.addEventListener('mouseleave', () => { isDown = false; });
-            scroll.addEventListener('mouseup', () => { isDown = false; scroll.style.scrollBehavior = 'smooth'; });
-            scroll.addEventListener('mousemove', (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - scroll.offsetLeft;
-                const walk = (x - startX) * 1.5;
-                if (Math.abs(walk) > 5) clickPrevented = true;
-                scroll.scrollLeft = scrollLeft - walk;
-            });
-
-            // Prevent click on gallery items after drag
-            scroll.addEventListener('click', (e) => {
-                if (clickPrevented) { e.stopPropagation(); e.preventDefault(); }
-            }, true);
-
-            // Arrow nav
-            const scrollAmount = 400;
-            document.getElementById('galleryPrev').addEventListener('click', () => {
-                scroll.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            });
-            document.getElementById('galleryNext').addEventListener('click', () => {
-                scroll.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            });
-        })();
-
-        // ===== LIGHTBOX =====
-        (function() {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightboxImg');
-            const lightboxCounter = document.getElementById('lightboxCounter');
-            const galleryItems = document.querySelectorAll('.gallery-item img');
-            const images = Array.from(galleryItems).map(img => img.src);
-            let currentIndex = 0;
-
-            function openLightbox(index) {
-                currentIndex = index;
-                updateLightbox();
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
+    // ===== TYPING DATA LINES =====
+    const typeTargets = [
+        { id: 'typeLine1', texts: ['MAPPING NEURAL SIGNATURES...', 'SYSTEM INITIALIZED >> OK', 'SECTOR A SCAN COMPLETE'] },
+        { id: 'typeLine2', texts: ['SYNCHRONIZING WITH CENKK SYSTEM...', 'ARCHIVE LOADED // 16 ENTRIES', 'NODE ACTIVE >> FREQ 440Hz'] },
+        { id: 'typeLine3', texts: ['BPM 124 // KEY Am', 'WAVEFORM >> ACTIVE', 'SIGNAL LOCKED // 48kHz'] },
+        { id: 'typeLine4', texts: ['AUDIO STREAM NOMINAL', 'LATENCY 0.4ms // OK', 'DSP CHAIN >> ONLINE'] },
+        { id: 'typeLine5', texts: ['SIGNAL_STRENGTH: 97.3%', 'UPLINK >> STABLE', 'PKT LOSS: 0.00%'] },
+    ];
+    typeTargets.forEach((cfg, ci) => {
+        const el = document.getElementById(cfg.id);
+        if (!el) return;
+        let ti = 0, ci2 = 0;
+        function typeNext() {
+            const str = cfg.texts[ti % cfg.texts.length];
+            el.textContent = '';
+            ci2 = 0;
+            function ch() {
+                if (ci2 < str.length) { el.textContent += str[ci2]; ci2++; setTimeout(ch, 35 + Math.random() * 50); }
+                else { ti++; setTimeout(typeNext, 3000 + Math.random() * 3000); }
             }
-            function closeLightbox() {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-            function updateLightbox() {
-                lightboxImg.style.opacity = '0';
-                lightboxImg.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    lightboxImg.src = images[currentIndex];
-                    lightboxImg.alt = galleryItems[currentIndex].alt;
-                    lightboxCounter.textContent = (currentIndex + 1) + ' / ' + images.length;
-                    lightboxImg.style.opacity = '1';
-                    lightboxImg.style.transform = 'scale(1)';
-                }, 150);
-            }
-            function nextImage() { currentIndex = (currentIndex + 1) % images.length; updateLightbox(); }
-            function prevImage() { currentIndex = (currentIndex - 1 + images.length) % images.length; updateLightbox(); }
+            ch();
+        }
+        setTimeout(typeNext, ci * 800);
+    });
 
-            galleryItems.forEach((img, i) => {
-                img.parentElement.addEventListener('click', () => openLightbox(i));
-            });
-            document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-            document.getElementById('lightboxNext').addEventListener('click', nextImage);
-            document.getElementById('lightboxPrev').addEventListener('click', prevImage);
-            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-            document.addEventListener('keydown', (e) => {
-                if (!lightbox.classList.contains('active')) return;
-                if (e.key === 'Escape') closeLightbox();
-                if (e.key === 'ArrowRight') nextImage();
-                if (e.key === 'ArrowLeft') prevImage();
-            });
-            let touchStartX = 0;
-            lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-            lightbox.addEventListener('touchend', (e) => {
-                const diff = touchStartX - e.changedTouches[0].screenX;
-                if (Math.abs(diff) > 50) { diff > 0 ? nextImage() : prevImage(); }
-            }, { passive: true });
-        })();
-
-        // ===== MUSIC PLAYER (SoundCloud Widget API — Trax Playlist) =====
-        (function() {
-            const player = document.getElementById('musicPlayer');
-            const playPauseBtn = document.getElementById('playerPlayPause');
-            const titleEl = document.getElementById('playerTitle');
-            const timeEl = document.getElementById('playerTime');
-            const waveCanvas = document.getElementById('waveformCanvas');
-            const waveCtx = waveCanvas.getContext('2d');
-
-            const PLAYLIST_URL = 'https://soundcloud.com/cenkk/sets/trax';
-            let currentTrack = 0;
-            let trackCount = 0;
-            let isPlaying = false;
-            let playerShown = false;
-            let widgetReady = false;
-
-            // Generate waveform data for visual display
-            const waveformData = [];
-            for (let i = 0; i < 100; i++) {
-                waveformData.push(Math.random() * 0.6 + 0.2 + Math.sin(i * 0.15) * 0.15);
-            }
-
-            function resizeWaveCanvas() {
-                const rect = waveCanvas.parentElement.getBoundingClientRect();
-                waveCanvas.width = rect.width * window.devicePixelRatio;
-                waveCanvas.height = rect.height * window.devicePixelRatio;
-                waveCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
-                drawWaveform(0);
-            }
-
-            function drawWaveform(progress) {
-                const w = waveCanvas.width / window.devicePixelRatio;
-                const h = waveCanvas.height / window.devicePixelRatio;
-                waveCtx.clearRect(0, 0, w, h);
-                const barCount = waveformData.length;
-                const barWidth = w / barCount;
-                for (let i = 0; i < barCount; i++) {
-                    const val = waveformData[i];
-                    const barH = val * h * 0.85;
-                    const x = i * barWidth;
-                    const y = (h - barH) / 2;
-                    const isPast = i / barCount < progress;
-                    waveCtx.fillStyle = isPast ? 'rgba(255,106,0,0.85)' : 'rgba(255,106,0,0.15)';
-                    waveCtx.fillRect(x + 0.5, y, barWidth - 1, barH);
-                }
-            }
-
-            function formatTime(s) {
-                if (!s || isNaN(s)) return '0:00';
-                const m = Math.floor(s / 60);
-                const sec = Math.floor(s % 60);
-                return m + ':' + (sec < 10 ? '0' : '') + sec;
-            }
-
-            function showPlayer() {
-                if (!playerShown) {
-                    player.classList.add('visible');
-                    playerShown = true;
-                    resizeWaveCanvas();
-                }
-            }
-
-            // Create the iframe widget once with the full playlist
-            function initPlaylist() {
-                if (document.getElementById('scWidget')) return;
-                const iframe = document.createElement('iframe');
-                iframe.id = 'scWidget';
-                iframe.style.display = 'none';
-                iframe.allow = 'autoplay';
-                const encoded = encodeURIComponent(PLAYLIST_URL);
-                iframe.src = 'https://w.soundcloud.com/player/?url=' + encoded + '&auto_play=false&show_artwork=false&visual=false';
-                document.body.appendChild(iframe);
-
-                // Load the SC Widget API script
-                const script = document.createElement('script');
-                script.src = 'https://w.soundcloud.com/player/api.js';
-                script.onload = () => bindWidget();
-                document.body.appendChild(script);
-            }
-
-            function bindWidget() {
-                const widget = SC.Widget(document.getElementById('scWidget'));
-                window.scWidgetAPI = widget;
-
-                widget.bind(SC.Widget.Events.READY, () => {
-                    widgetReady = true;
-                    // Get the number of tracks in the playlist
-                    widget.getSounds((sounds) => {
-                        trackCount = sounds.length;
-                        if (sounds.length > 0) {
-                            titleEl.textContent = cleanTitle(sounds[0].title);
-                        }
-                    });
-                    widget.getDuration((dur) => {
-                        timeEl.textContent = '0:00 / ' + formatTime(dur / 1000);
-                    });
-                });
-
-                widget.bind(SC.Widget.Events.PLAY_PROGRESS, (data) => {
-                    const current = data.currentPosition / 1000;
-                    widget.getDuration((dur) => {
-                        const total = dur / 1000;
-                        timeEl.textContent = formatTime(current) + ' / ' + formatTime(total);
-                        drawWaveform(current / total);
-                    });
-                });
-
-                widget.bind(SC.Widget.Events.PLAY, () => {
-                    isPlaying = true;
-                    playPauseBtn.innerHTML = '&#9646;&#9646;';
-                    // Update current track index and title
-                    widget.getCurrentSoundIndex((idx) => {
-                        currentTrack = idx;
-                        widget.getCurrentSound((sound) => {
-                            if (sound) titleEl.textContent = cleanTitle(sound.title);
-                        });
-                    });
-                });
-
-                widget.bind(SC.Widget.Events.PAUSE, () => {
-                    isPlaying = false;
-                    playPauseBtn.innerHTML = '&#9654;';
-                });
-
-                widget.bind(SC.Widget.Events.FINISH, () => {
-                    // Widget auto-advances in playlist mode
-                    // Update track info when next track starts
-                    widget.getCurrentSoundIndex((idx) => {
-                        currentTrack = idx;
-                        widget.getCurrentSound((sound) => {
-                            if (sound) titleEl.textContent = cleanTitle(sound.title);
-                        });
-                    });
-                });
-            }
-
-            function cleanTitle(title) {
-                // Remove common prefixes like "PREMIERE: " or "premiere | " and artist names
-                return title
-                    .replace(/^PREMIERE:\s*/i, '')
-                    .replace(/^premiere\s*\|\s*/i, '')
-                    .replace(/^FREE DL:\s*/i, '')
-                    .replace(/^CENKK\s*[-–—]\s*/i, '')
-                    .replace(/^Cenkk\s*[-–—]\s*/i, '')
-                    .replace(/^Cenkk\s*[-–—]\s*/i, '')
-                    .trim();
-            }
-
-            function togglePlay() {
-                if (!widgetReady) {
-                    initPlaylist();
-                    showPlayer();
-                    // Wait for widget to be ready, then play
-                    const waitAndPlay = setInterval(() => {
-                        if (widgetReady && window.scWidgetAPI) {
-                            clearInterval(waitAndPlay);
-                            window.scWidgetAPI.play();
-                        }
-                    }, 300);
-                    return;
-                }
-                window.scWidgetAPI.isPaused((paused) => {
-                    if (paused) {
-                        window.scWidgetAPI.play();
-                    } else {
-                        window.scWidgetAPI.pause();
-                    }
-                });
-            }
-
-            // Wire up controls
-            playPauseBtn.addEventListener('click', togglePlay);
-
-            document.getElementById('playerPrev').addEventListener('click', () => {
-                if (!widgetReady) return;
-                window.scWidgetAPI.prev();
-                // Small delay to let the widget switch tracks
-                setTimeout(() => {
-                    window.scWidgetAPI.getCurrentSoundIndex((idx) => {
-                        currentTrack = idx;
-                        window.scWidgetAPI.getCurrentSound((sound) => {
-                            if (sound) titleEl.textContent = cleanTitle(sound.title);
-                        });
-                    });
-                    window.scWidgetAPI.getDuration((dur) => {
-                        timeEl.textContent = '0:00 / ' + formatTime(dur / 1000);
-                    });
-                }, 500);
-            });
-
-            document.getElementById('playerNext').addEventListener('click', () => {
-                if (!widgetReady) return;
-                window.scWidgetAPI.next();
-                setTimeout(() => {
-                    window.scWidgetAPI.getCurrentSoundIndex((idx) => {
-                        currentTrack = idx;
-                        window.scWidgetAPI.getCurrentSound((sound) => {
-                            if (sound) titleEl.textContent = cleanTitle(sound.title);
-                        });
-                    });
-                    window.scWidgetAPI.getDuration((dur) => {
-                        timeEl.textContent = '0:00 / ' + formatTime(dur / 1000);
-                    });
-                }, 500);
-            });
-
-            document.getElementById('playerClose').addEventListener('click', () => {
-                if (window.scWidgetAPI) window.scWidgetAPI.pause();
-                isPlaying = false;
-                playPauseBtn.innerHTML = '&#9654;';
-                player.classList.remove('visible');
-                playerShown = false;
-            });
-
-            // Click waveform to seek
-            waveCanvas.parentElement.addEventListener('click', (e) => {
-                if (!window.scWidgetAPI) return;
-                const rect = waveCanvas.parentElement.getBoundingClientRect();
-                const progress = (e.clientX - rect.left) / rect.width;
-                window.scWidgetAPI.getDuration((dur) => {
-                    window.scWidgetAPI.seekTo(dur * progress);
-                });
-            });
-            waveCanvas.parentElement.style.cursor = 'pointer';
-
-            // Show player when user scrolls past the music section
-            const musicSection = document.getElementById('music');
-            const musicObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting && window.scrollY > 400 && !playerShown) {
-                        showPlayer();
-                        initPlaylist();
-                    }
-                });
-            }, { threshold: 0 });
-            musicObserver.observe(musicSection);
-
-            window.addEventListener('resize', resizeWaveCanvas);
-        })();
+    // ===== DATA STREAMS =====
+    ['ds1','ds2','ds3','ds4'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let str = '';
+        for (let i = 0; i < 500; i++) str += String.fromCharCode(33 + Math.floor(Math.random() * 90));
+        el.textContent = str + str;
+    });
     </script>
+
 </body>
 </html>
